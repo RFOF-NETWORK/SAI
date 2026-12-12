@@ -63,6 +63,8 @@
 | Paket + Recht | `pyproject.toml`, `LICENSE` | ✓ Stdlib-only, `sai`-Befehl, alle Rechte vorbehalten |
 | Tact-Contracts (Schicht 1, fremd) | `contracts/*.tact` | ✓ Bridge, Jetton Master/Wallet (TEP-74 + Custom 8×12,5%-Split), 18 Pairs + LP, Vermietung (100\|100\|50/50, Stufen 0–4), CELL (decimals 9), SAI-0 Zell-Token (decimals 44) — 30 Spec-Tests, Abgleich eigen⟷fremd |
 | KI-Autopilot (Bau-Regeln, Abwesenheit) | `autopilot.py` + `kombi/` + `bautagebuch.md` | ✓ scan → plan (deterministisch) → baue (parallel, gebatcht) → heile (`sai scan`) → protokoll · INDEX-Registry: nie zweimal bauen · 10 Kombi-Module aus 5 Bausteinen, echte Identitäten M=∏r, Δr=b, Δb=b², Motor≡M, zunahme=ΔM, t*, zyklus_rate=r(3k−1), APY exakt fallend — `python -m sai auto` |
+| SAI.qc (qc = QuellCode, eigen Codesprache) | `quellcode.py` + `SAI.qc` | ✓ 7 .md's + ueber 1:1 gewrappt (Erhaltungsheilung) · vier Optionen roundtrip-exakt: wrap, unwrap, parse, unparse — gegenseitig anwendbar, alle gleich funktional · JK-Flipflop-Takt: 4 Zustaende parallel paritätisch (halten·setzen·ruecksetzen·kippen), gebunden 1..64 |
+| Multi-CLI (CI/CD, kein Server) | `multi_cli.py` + `cli/` | ✓ die EINE CI/CD (`sai qc`) deployed pro Sektion ein eigen-CLI (stdlib-only, offline) · jedes CLI enthält Inhalt 1:1 + alle vier Optionen + JK-Takt + --netz · vernetzt via cli/INDEX.json (8 CLIs) · Ersetzungsheilung nur bei Abweichung, sonst nie wieder anfassen |
 | N33/N34 Sammlungen | .md-Dateien (Spec-Ebene) | ✓ alle_ascii_grafiken_sammlung.md, vollstaendige_sammlung.md |
 
 ## Regel des Bauprozesses

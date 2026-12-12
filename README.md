@@ -1,6 +1,6 @@
 # SAI — Super Autonomous Intelligence
 
-![Dateien](https://img.shields.io/badge/Dateien-132-blue)
+![Dateien](https://img.shields.io/badge/Dateien-145-blue)
 ![Umfang](https://img.shields.io/badge/Umfang-~3_MB-informational)
 ![Hash](https://img.shields.io/badge/Git-SHA_256-8A2BE2)
 ![Status](https://img.shields.io/badge/Motor-geschlossen_·_dual_·_parallel_·_fertig-brightgreen)
@@ -33,7 +33,8 @@
 | 16 | [contracts/](contracts/) | **Tact-Contracts (Schicht 1, fremd)** 1:1 nach ReadyPlayerOneTON-SAI.md: Jetton Master/Wallet (TEP-74, Custom 8×12,5%-Split), Bridge (SAI 10), 18 Pairs + LP, Vermietung (100\|100\|50/50), CELL (decimals 9), SAI-0 Zell-Token (decimals 44) |
 | 16 | [umsetzung.md](umsetzung.md) | **Umsetzungs-Matrix** — jede Spec ↔ Code-Modul, 1:1 abgeglichen |
 | 17 | [bautagebuch.md](bautagebuch.md) | **KI-Autopilot-Bautagebuch** — autonom gebaute Kombi-Module (`python -m sai auto`), Bau-Regeln, INDEX-Registry |
-| 18 | [ReadyPlayerOneTON-SAI.md](ReadyPlayerOneTON-SAI.md) | **Master-Spec** — Side Chain Logik (SAI 0 ↔ SAI 10 auf TON) · Jettons (TEP-74) · Cell-Token mit Haltung/Anwendung/Vermietung/Remieten/Revermiete |
+| 18 | [SAI.qc](SAI.qc) · [cli/](cli/) | **qc = QuellCode** — die .md's 1:1 gewrappt (vier Optionen: wrap · unwrap · parse · unparse, JK-Takt parallel paritätisch) + **Multi-CLI-Deploy**: die EINE CI/CD (`sai qc`) deployed 8 eigen-CLIs, vernetzt via cli/INDEX.json, ohne Server |
+| 19 | [ReadyPlayerOneTON-SAI.md](ReadyPlayerOneTON-SAI.md) | **Master-Spec** — Side Chain Logik (SAI 0 ↔ SAI 10 auf TON) · Jettons (TEP-74) · Cell-Token mit Haltung/Anwendung/Vermietung/Remieten/Revermiete |
 
 ---
 
@@ -99,6 +100,16 @@
 │   ├── richtung_rechenraum.md
 │   ├── tonne.md
 │   └── zirkel_mandala.md
+├── cli/
+│   ├── INDEX.json
+│   ├── crossover_t_star.py
+│   ├── dualer_motor.py
+│   ├── genesis_9_chains.py
+│   ├── heilung_ci_cd.py
+│   ├── kern.py
+│   ├── ki_system.py
+│   ├── tonne.py
+│   └── ueber.py
 ├── sai/
 │   ├── adapters/
 │   │   ├── __init__.py
@@ -181,6 +192,7 @@
 ├── kern.md
 ├── pyproject.toml
 ├── reihenfolge_analyse.md
+├── SAI.qc
 ├── sai_0_bis_10_ton_side_chain.md
 ├── sai_ton_usdt_extension.md
 ├── statistik_0_bis_10_sai.md
@@ -263,6 +275,8 @@ Die .md-Spezifikation ist umgesetzt als Python-Paket (`sai/`) — **Stdlib-only*
 | [umsetzung.md](umsetzung.md) | Die Spec↔Code-Matrix — was wo 1:1 umgesetzt ist |
 | `sai/core/abgleich.py` | Deep-Secure-Abgleichs-Scanning — SHA-256-Inventar, LINT, Spec-Tests, 1:1 — gebatcht, 8 Threads |
 | `sai/core/autopilot.py` | **KI-Autopilot**: scan → plan (deterministisch) → baue (parallel, gebatcht) → heile → protokoll · Bau-Regeln · INDEX-Registry |
+| `sai/core/quellcode.py` | **SAI.qc-Format (qc = QuellCode)**: wrap/unwrap/parse/unparse 1:1 roundtrip + JK-Flipflop-Takt (halten·setzen·ruecksetzen·kippen, 4 Banken parallel, Parität) |
+| `sai/core/multi_cli.py` | **Multi-CLI-Deployer**: die EINE CI/CD (`sai qc`) deployed pro Sektion ein eigen-CLI (stdlib-only, offline, kein Server), Netz via cli/INDEX.json |
 | `sai/core/kombi/` | **Autonom gebaute Kombi-Module (10, aus 5 Bausteinen)** mit echten Identitäten: M(t) = ∏r(i) · r(t+1)−r(t) = b(t) · b(t+1)−b(t) = b²(t) · Motor ≡ M · zunahme = ΔM · t* · zyklus_rate = r(3k−1) · APY exakt fallend |
 | `sai/ports.py` + `sai/adapters/` | Ports (eigen ⟷ fremd) + Adapter (lokal offline-first) |
 | `sai/__main__.py` | Ein CLI-Artefakt (Viele Dateien, ein CLI) |

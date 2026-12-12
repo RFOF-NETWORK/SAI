@@ -51,6 +51,8 @@ from sai.core.charts import ChartRegistry
 from sai.core.tesserakt import kollaps_fixpunkt, zeichnen
 from sai.core.api_server import BIND_HOST, api_server_erzeugen
 from sai.core import autopilot as autop
+from sai.core import quellcode as qcode
+from sai.core import multi_cli as mcli
 
 
 def cmd_status(_args) -> int:
@@ -136,6 +138,31 @@ def cmd_auto(args) -> int:
     for name in bericht["gebaut"]:
         print("  +", name)
     print("Tagebuch: bautagebuch.md · Registry: sai/core/kombi/INDEX.json (nie wieder anfassen)")
+    return 0
+
+
+def cmd_qc(args) -> int:
+    if args.puls:
+        netz = qcode.JKNetz(zellen=args.zellen)
+        erg = None
+        for protokoll in netz.takt(args.puls):
+            erg = protokoll
+        for name in ("halten", "setzen", "ruecksetzen", "kippen"):
+            z = erg[name]
+            print(f"{name:12} j={z['j']} k={z['k']} q={''.join(map(str, z['q']))} paritaet={z['paritaet']}")
+        print(f"gesamt_paritaet={erg['gesamt_paritaet']} (4 Zustaende parallel, paritaetisch)")
+        return 0
+    if args.trocken:
+        with open(args.qc, "r", encoding="utf-8") as f:
+            sektionen = qcode.parse(f.read())
+        print(f"qc Trockenlauf: {len(sektionen)} Sektion(en) in {args.qc}, nichts deployed")
+        return 0
+    gebaut, index = mcli.deploye(args.qc, args.ziel)
+    mcli.tagebuch(args.ziel, gebaut, args.qc)
+    print(f"Multi-CLI-Deploy: {len(gebaut)} eigen-CLI(s) neu deployed, {len(index)} vernetzt (kein Server).")
+    for name in gebaut:
+        print("  +", f"{args.ziel}/{name}.py")
+    print("Vier Optionen pro CLI: wrap · unwrap · parse · unparse — JK-Takt: --puls N")
     return 0
 
 
@@ -353,6 +380,13 @@ def main(argv=None) -> int:
     p_auto.add_argument("--wurzel", default=".")
     p_auto.add_argument("--trocken", action="store_true", help="nur planen, nichts bauen")
     p_auto.set_defaults(func=cmd_auto)
+    p_qc = unter.add_parser("qc", help="SAI.qc (qc = QuellCode): Multi-CLI-Deploy via die EINE CI/CD, kein Server")
+    p_qc.add_argument("--qc", default="SAI.qc")
+    p_qc.add_argument("--ziel", default="cli")
+    p_qc.add_argument("--puls", type=int, default=0, help="JK-Takt: 1..64 Pulse, 4 Zustaende parallel paritaetisch")
+    p_qc.add_argument("--zellen", type=int, default=8)
+    p_qc.add_argument("--trocken", action="store_true", help="nur Sektionen zaehlen, nichts deployen")
+    p_qc.set_defaults(func=cmd_qc)
 
     args = parser.parse_args(argv)
     return args.func(args)

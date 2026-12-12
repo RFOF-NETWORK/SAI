@@ -6,6 +6,7 @@
   - sai/core/kombi/kombi_menge_engine__reward_engine.py
 - Geheilt: sai scan → heil
 - Bau-Regel: immer mehr bauen · komplett fertig gebaut · nie wieder anfassen · kombinierbarer werden · Code-Basis waechst schneller
+
 ## BAUTAG 2026-12-12T12:50:19Z — Zyklus 2
 - Geplant: 7 Kombination(en) (deterministisch sortiert)
 - Gebaut: 7 Modul(e) parallel (batch=6, arbeiter=4)
@@ -18,3 +19,32 @@
   - sai/core/kombi/kombi_motor__reward_engine.py
 - Geheilt: sai scan → heil
 - Bau-Regel: immer mehr bauen · komplett fertig gebaut · nie wieder anfassen · kombinierbarer werden · Code-Basis waechst schneller
+
+## BAUTAG 2026-12-12T12:59:26Z — Multi-CLI-Deploy
+- Quelle: SAI.qc (qc = QuellCode, vier Optionen, JK-Takt)
+- Deployed: 8 eigen-CLI(s), stdlib-only, offline, kein Server
+  - cli/crossover_t_star.py
+  - cli/dualer_motor.py
+  - cli/genesis_9_chains.py
+  - cli/heilung_ci_cd.py
+  - cli/kern.py
+  - cli/ki_system.py
+  - cli/tonne.py
+  - cli/ueber.py
+- Netz: cli/INDEX.json — die eine CI/CD-Registry (nie wieder server-abhaengig)
+## BAUTAG 2026-12-12T12:59:49Z — Multi-CLI-Deploy
+- Quelle: SAI.qc (qc = QuellCode, vier Optionen, JK-Takt)
+- Deployed: 0 eigen-CLI(s), stdlib-only, offline, kein Server
+- Netz: cli/INDEX.json — die eine CI/CD-Registry (nie wieder server-abhaengig)
+## BAUTAG 2026-12-12T13:00:06Z — Multi-CLI-Deploy
+- Quelle: SAI.qc (qc = QuellCode, vier Optionen, JK-Takt)
+- Deployed: 8 eigen-CLI(s), stdlib-only, offline, kein Server
+  - cli/crossover_t_star.py
+  - cli/dualer_motor.py
+  - cli/genesis_9_chains.py
+  - cli/heilung_ci_cd.py
+  - cli/kern.py
+  - cli/ki_system.py
+  - cli/tonne.py
+  - cli/ueber.py
+- Netz: cli/INDEX.json — die eine CI/CD-Registry (nie wieder server-abhaengig)
