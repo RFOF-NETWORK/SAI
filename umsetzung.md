@@ -49,7 +49,7 @@
 | RP1 Part 2 Jettons (TEP-74) | `jettons.py` | ✓ 10 Jettons SAI 0–9, SAI 10 kein Jetton, Mint nur Bridge 1:1, Burn gegen Unlock, Custom 8×12,5%-Split, Gas-Tabelle |
 | RP1 Part 3 Cell-Token: Haltung/Anwendung/Vermietung/Remieten/Revermiete/Hierarchie | `cell_kette.py` | ✓ Stufen 0–4, Eigentum Stufe 1, Marge pro Stufe, Zustände FREI/LOCKED/VERMIETET/EINGEFROREN, Modi 100\|100\|50/50 |
 | RP1 Part 4 SAI 0 ROOT version (Zell-Token) | `cell_kette.py` + `cell_cloud.py` | ✓ gleiche Hierarchie nativ auf SAI 0, ZELL decimals 44 |
-| api_endpoints.md | `api_server.py` | ✓ alle GET-Endpoints + POST user/mode, Stdlib http.server, nur Loopback |
+| api_endpoints.md | `api_server.py` | ✓ alle 24 Endpoints (GET status/chains/chains:id/blocks/chains:id/coins/coins/lock/rewards/pow/pos/crossover/ki/rate/acceleration/charts/single/pairs/lp/genesis/tonne/user + POST user/mode, lock/unite, rent), Stdlib http.server, nur Loopback — live verifiziert |
 | fullstack/frontend/ui_*.md (9 Specs) | `ui.py` | ✓ 9 Ansichten aus live Engine-Werten, fullstack_verbindung |
 | Chart-Modell 81 alt + 37 neu | `charts.py` | ✓ 118 total, 117 ohne SAI-0-Single, JSON-Export |
 | Cell-Cloud-Persistenz | `persistenz.py` + `cell_cloud.zustand()` | ✓ 1:1 speichern/laden über StoragePort |

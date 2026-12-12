@@ -122,6 +122,30 @@ class ApiServerTest(unittest.TestCase):
         code, ki = self._get("/api/ki")
         self.assertEqual(code, 200)
         self.assertEqual(ki["rate"], "9^t")
+
+    def test_chain_blocks_und_coins(self):
+        code, blocks = self._get("/api/chains/1/blocks")
+        self.assertEqual(code, 200)
+        self.assertEqual(blocks["chain"], 1)
+        self.assertGreaterEqual(len(blocks["bloecke"]), 1)
+        self.assertTrue(blocks["bloecke"][0]["genesis"])
+        code, coins = self._get("/api/chains/1/coins")
+        self.assertEqual(code, 200)
+        self.assertIn("25% Supply", coins["coins"]["split"])
+
+    def test_lock_unite_und_rent(self):
+        code, unite = self._post("/api/coins/1/lock/unite", {})
+        self.assertEqual(code, 200)
+        self.assertEqual(unite["nutzbar"], "1/4")
+        code, rent = self._post("/api/coins/1/rent", {"zyklus": 1})
+        self.assertEqual(code, 200)
+        self.assertEqual(rent["modus"], "100%")
+        code, rent3 = self._post("/api/coins/2/rent", {"zyklus": 3})
+        self.assertEqual(code, 200)
+        self.assertEqual(rent3["modus"], "50/50")
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            self._post("/api/coins/1/rent", {"zyklus": 4})
+        self.assertEqual(ctx.exception.code, 400)
         code, acc = self._get("/api/ki/acceleration")
         self.assertEqual(code, 200)
         self.assertEqual(acc["erste"], str(8 * 9**9))
