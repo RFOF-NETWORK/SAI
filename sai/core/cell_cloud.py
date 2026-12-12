@@ -92,3 +92,22 @@ class CellCloudEngine:
     def eigen_faellt_nie(self) -> bool:
         """Invarianten-Check über alle User: Eigentum ist monoton wachsend."""
         return all(b >= 0 for b in self._eigen.values())
+
+    def zustand(self) -> dict[str, object]:
+        """Kompletter Zustand als JSON-fähiges Dokument (für persistenz.speichern)."""
+        return {
+            "pool": self._pool,
+            "sperrungen": self._sperrungen,
+            "mieten": self._mieten,
+            "eigen": dict(self._eigen),
+            "uebertrag": {u: str(v) for u, v in self._uebertrag.items()},
+            "lock_block": self._lock.block,
+        }
+
+    def setze_zustand(self, zustand: dict[str, object]) -> None:
+        """Zustand aus einem persistenz-Dokument wiederherstellen (1:1)."""
+        self._pool = int(zustand["pool"])
+        self._sperrungen = int(zustand["sperrungen"])
+        self._mieten = int(zustand["mieten"])
+        self._eigen = {u: int(v) for u, v in zustand["eigen"].items()}
+        self._uebertrag = {u: Fraction(v) for u, v in zustand["uebertrag"].items()}

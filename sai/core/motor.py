@@ -21,13 +21,27 @@ CYCLE_DATA = {
 """Spec-Referenzdaten (Zyklus → (Endmenge in u, Rate r))."""
 
 
+FORMELN = ("summe", "produkt")
+"""Zwei Spec-Formeln, beide erhalten (Erhaltungsheilung):
+  summe   — Supply = 9 + Σ 9^t (ordner/dualer_motor.md, Zyklen-Daten)
+  produkt — Supply = u·9^(t(t+1)/2) (ordner/ki_rate_engine.md, superexponentiell)
+Die Entscheidung, welche gilt, bleibt beim USER — der Motor fährt beide."""
+
+
 class DualerMotor:
     """R ⟷ M — geschlossen, dual, parallel. Supply wächst nur (kein Burning)."""
 
-    def __init__(self) -> None:
+    def __init__(self, formel: str = "summe") -> None:
+        if formel not in FORMELN:
+            raise ValueError(f"formel muss einer von {FORMELN} sein")
+        self._formel = formel
         self._t = 0
         self._menge_u = 9  # Genesis: 9u ≡ 1 Tonne
         self._gesichte = []
+
+    @property
+    def formel(self) -> str:
+        return self._formel
 
     @property
     def t(self) -> int:
@@ -38,10 +52,14 @@ class DualerMotor:
         return self._menge_u
 
     def schritt(self) -> tuple:
-        """Ein Motor-Schritt: R → M → R. Gibt (t, rate, menge) zurück."""
+        """Ein Motor-Schritt: R → M → R. Gibt (t, rate, menge) zurück.
+        formel "summe": menge += 9^t · formel "produkt": menge = 9^(t(t+1)/2)."""
         self._t += 1
         rate = reward_rate(self._t)
-        self._menge_u += rate
+        if self._formel == "produkt":
+            self._menge_u = 9 ** (self._t * (self._t + 1) // 2)
+        else:
+            self._menge_u += rate
         self._gesichte.append((self._t, rate, self._menge_u))
         return (self._t, rate, self._menge_u)
 

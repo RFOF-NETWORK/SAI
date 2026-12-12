@@ -46,6 +46,10 @@ from sai.core.side_chain import (
 )
 from sai.core.jettons import CUSTOM_SPLIT, GAS_TABELLE, jettons_bauen, lp_jettons
 from sai.core.cell_kette import MAX_STUFE, CellKette
+from sai.core.ui import ANSICHTEN, alle_ansichten, ansicht
+from sai.core.charts import ChartRegistry
+from sai.core.tesserakt import kollaps_fixpunkt, zeichnen
+from sai.core.api_server import BIND_HOST, api_server_erzeugen
 
 
 def cmd_status(_args) -> int:
@@ -231,6 +235,47 @@ def cmd_kette(_args) -> int:
     return 0
 
 
+def cmd_ui(args) -> int:
+    if args.name == "alle":
+        print(alle_ansichten())
+        return 0
+    if args.name not in ANSICHTEN:
+        print(f"Unbekannte Ansicht {args.name!r} — verfügbar: {', '.join(ANSICHTEN)} oder 'alle'")
+        return 1
+    print("\n".join(ansicht(args.name)))
+    return 0
+
+
+def cmd_charts(_args) -> int:
+    r = ChartRegistry()
+    b = r.bilanz()
+    print("Chart-Datenmodell — 81 alt + 37 neu = 118")
+    print(f"  ALT: {b['alt_single']} Single + {b['alt_paar']} Paar + {b['alt_lp']} LP (SAI 1–9 untereinander)")
+    print(f"  NEU: {b['neu']} = 18 Paare (SAI 0–8 × USDT/GRAM) + 18 LP + 1 SAI 0/USD")
+    print(f"  TOTAL: {b['total']} · ohne SAI-0-Single: {b['alt'] + b['neu_ohne_sai0_single']} · JSON: r.als_json()")
+    return 0
+
+
+def cmd_tesserakt(_args) -> int:
+    print("Tesserakt 4D — 16 Ecken · 32 Kanten · Kollaps-Regel")
+    print(f"  {kollaps_fixpunkt()}")
+    print(zeichnen({"xt": 0.5}))
+    return 0
+
+
+def cmd_api(args) -> int:
+    server = api_server_erzeugen(port=args.port)
+    port = server.server_address[1]
+    print(f"SAI-API läuft NUR auf {BIND_HOST}:{port} (Loopback, nie öffentlich) — Strg+C beendet")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+    return 0
+
+
 def cmd_manifest(_args) -> int:
     anzahl = ab.schreibe_manifest(".")
     print(f"✓ 1:1-Manifest geschrieben: {anzahl} Datei(en) in gesendet/MANIFEST.sha256")
@@ -276,6 +321,14 @@ def main(argv=None) -> int:
     unter.add_parser("bridge", help="Side-Chain-Logik SAI 0 ⟷ SAI 10 (Bridge-Regeln 1–5)").set_defaults(func=cmd_bridge)
     unter.add_parser("jettons", help="SAI Jettons auf TON (TEP-74): 10 Jettons + 18 LP + Gas").set_defaults(func=cmd_jettons)
     unter.add_parser("kette", help="Cell-Kette: Vermietung · Remieten · Revermiete (Stufen 0–4)").set_defaults(func=cmd_kette)
+    p_ui = unter.add_parser("ui", help="Frontend-Ansichten (9 Specs): dashboard|chains|coins|lock_vermietung|rewards|ki_status|charts_81|user|ux_flows|alle")
+    p_ui.add_argument("name", nargs="?", default="dashboard")
+    p_ui.set_defaults(func=cmd_ui)
+    unter.add_parser("charts", help="Chart-Datenmodell: 81 alt + 37 neu = 118").set_defaults(func=cmd_charts)
+    unter.add_parser("tesserakt", help="Tesserakt 4D (dimensionen.md)").set_defaults(func=cmd_tesserakt)
+    p_api = unter.add_parser("api", help="HTTP-API nach api_endpoints.md — NUR 127.0.0.1 (Loopback)")
+    p_api.add_argument("--port", type=int, default=0)
+    p_api.set_defaults(func=cmd_api)
 
     args = parser.parse_args(argv)
     return args.func(args)

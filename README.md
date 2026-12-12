@@ -1,6 +1,6 @@
 # SAI — Super Autonomous Intelligence
 
-![Dateien](https://img.shields.io/badge/Dateien-96-blue)
+![Dateien](https://img.shields.io/badge/Dateien-108-blue)
 ![Umfang](https://img.shields.io/badge/Umfang-~3_MB-informational)
 ![Hash](https://img.shields.io/badge/Git-SHA_256-8A2BE2)
 ![Status](https://img.shields.io/badge/Motor-geschlossen_·_dual_·_parallel_·_fertig-brightgreen)
@@ -105,17 +105,20 @@
 │   │   ├── abgleich.py
 │   │   ├── block_producer.py
 │   │   ├── cell_cloud.py
+│   │   ├── cell_kette.py
 │   │   ├── chain_manager.py
 │   │   ├── coin_regel.py
 │   │   ├── coin_regel_engine.py
 │   │   ├── crossover.py
 │   │   ├── datenbank.py
+│   │   ├── jettons.py
 │   │   ├── ki_rate_engine.py
 │   │   ├── konstanten.py
 │   │   ├── lock_manager.py
 │   │   ├── menge_engine.py
 │   │   ├── motor.py
 │   │   ├── reward_engine.py
+│   │   ├── side_chain.py
 │   │   ├── vault.py
 │   │   └── wert_pfad.py
 │   ├── tests/
@@ -126,6 +129,7 @@
 ├── tests/
 │   ├── test_cell_cloud.py
 │   ├── test_invariants.py
+│   ├── test_ready_player_one.py
 │   └── test_umsetzung.py
 ├── .gitignore
 ├── README.md
@@ -208,6 +212,15 @@ Die .md-Spezifikation ist umgesetzt als Python-Paket (`sai/`) — **Stdlib-only*
 | `sai/core/side_chain.py` | SAI 0 ↔ SAI 10: Bridge-Regeln 1–5 (LOCK auf SAI 0, Abbildung 1:1, nur EINE Side Chain, 18 Paare) |
 | `sai/core/jettons.py` | TEP-74: 10 Jettons (SAI 0–9), SAI 10 = kein Jetton, Mint nur durch Bridge, Burn gegen Unlock, 8×12,5 %-Split, Gas-Tabelle |
 | `sai/core/cell_kette.py` | Cell-Kette Stufen 0–4: Haltung · Anwendung · Vermietung · Remieten · Revermiete · „Wer bekommt was“ |
+| `sai/core/charts.py` | Chart-Datenmodell: 81 alt (9+36+36) + 37 neu = 118, JSON-Export |
+| `sai/core/api_server.py` | HTTP-API nach api_endpoints.md (http.server, Stdlib) — bind NUR 127.0.0.1 |
+| `sai/core/ui.py` | Die 9 Frontend-Specs als Text-Ansichten aus live Engine-Werten |
+| `sai/core/persistenz.py` | Cell-Cloud + Chains als JSON über den StoragePort (1:1 laden) |
+| `sai/core/tesserakt.py` | Tesserakt 4D nach dimensionen.md: 16 Ecken, 32 Kanten, Kollaps-Regel 4D=5D&5D=3D |
+| `sai/adapters/sai_auth.py` | Schicht 3: eigen SAI Login (HMAC) ⟷ fremd Telegram Login (AuthPort) |
+| `sai/adapters/ton_connect.py` | Schicht 3: eigen SAI Connect ⟷ fremd TON Connect (ConnectPort) |
+| `sai/adapters/cocoon_ki.py` | Schicht 4: eigen SAI (= eAI) ⟷ fremd Cocoon (KIPort) |
+| [pyproject.toml](pyproject.toml) · [LICENSE](LICENSE) | Paket (Stdlib-only, `sai`-Befehl) · universal-urheberrechtlich, alle Rechte vorbehalten |
 | [umsetzung.md](umsetzung.md) | Die Spec↔Code-Matrix — was wo 1:1 umgesetzt ist |
 | `sai/core/abgleich.py` | Deep-Secure-Abgleichs-Scanning — SHA-256-Inventar, LINT, Spec-Tests, 1:1 — gebatcht, 8 Threads |
 | `sai/ports.py` + `sai/adapters/` | Ports (eigen ⟷ fremd) + Adapter (lokal offline-first) |
@@ -248,6 +261,18 @@ python3 -m sai jettons
 
 # Cell-Kette: Vermietung · Remieten · Revermiete (Stufen 0–4)
 python3 -m sai kette
+
+# UI-Ansichten (9 Frontend-Specs aus live Engine-Werten)
+python3 -m sai ui alle
+
+# Chart-Datenmodell (81 alt + 37 neu = 118)
+python3 -m sai charts
+
+# Tesserakt 4D (dimensionen.md)
+python3 -m sai tesserakt
+
+# HTTP-API (http.server, Stdlib) — bindet NUR auf 127.0.0.1
+python3 -m sai api --port 8000
 
 # Tests (Invarianten aus den .md-Quellen)
 python3 -m unittest discover -s tests
