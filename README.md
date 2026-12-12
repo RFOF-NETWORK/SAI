@@ -1,6 +1,6 @@
 # SAI — Super Autonomous Intelligence
 
-![Dateien](https://img.shields.io/badge/Dateien-108-blue)
+![Dateien](https://img.shields.io/badge/Dateien-109-blue)
 ![Umfang](https://img.shields.io/badge/Umfang-~3_MB-informational)
 ![Hash](https://img.shields.io/badge/Git-SHA_256-8A2BE2)
 ![Status](https://img.shields.io/badge/Motor-geschlossen_·_dual_·_parallel_·_fertig-brightgreen)
@@ -26,7 +26,7 @@
 | 9 | [gesamter_chatverlauf.md](gesamter_chatverlauf.md) | Gesamter Chatverlauf, 34 Nachrichten, zusammengeführt |
 | 10 | [zusammenfuehrung.md](zusammenfuehrung.md) | Vollständige Zusammenführung: alle Grafiken, nichts geheilt |
 | 11 | [cell_cloud.md](cell_cloud.md) | **Cell Cloud** — Speicher-Schaffung durch Liquiditätssperre, Miete erschafft ewiges Eigentum |
-| 12 | [gesendet/](gesendet/) | **Alles Gesendete wörtlich 1:1** (00–06) + eine durchgezogene Gesamtnachricht |
+| 12 | [gesendet/](gesendet/) | **Alles Gesendete wörtlich 1:1** (00–06: Nachricht + 6 eingefügte Dateien, 07: alle meine Chat-Nachrichten) |
 | 13 | [sai_ton_usdt_extension.md](sai_ton_usdt_extension.md) | **SAI → TON → USDT Extension** — N29+30+31+32 wörtlich, in dieser Reihenfolge |
 | 14 | [sai_0_bis_10_ton_side_chain.md](sai_0_bis_10_ton_side_chain.md) · [wert_pfad_pro_tx.md](wert_pfad_pro_tx.md) · [statistik_0_bis_10_sai.md](statistik_0_bis_10_sai.md) · [reihenfolge_analyse.md](reihenfolge_analyse.md) | Die 4 Einzeldateien aus N29–32 (SAI 0–10 + TON Side Chain + 18 Paare, Wert-Pfad pro TX, Statistik, Reihenfolge) |
 | 15 | [alle_ascii_grafiken_sammlung.md](alle_ascii_grafiken_sammlung.md) · [vollstaendige_sammlung.md](vollstaendige_sammlung.md) | N33 (ASCII-Grafiken-Sammlung) + N34 (die vollständige aktuelle Nachricht) |
@@ -77,7 +77,8 @@
 │   ├── gesendet_03_repo_struktur.txt
 │   ├── gesendet_04_gesamtes_system_user_ki.txt
 │   ├── gesendet_05_vollstaendige_zusammenfuehrung.txt
-│   └── gesendet_06_gesamter_chatverlauf.txt
+│   ├── gesendet_06_gesamter_chatverlauf.txt
+│   └── gesendet_07_meine_nachrichten_chat.md
 ├── ordner/
 │   ├── 81_charts.md
 │   ├── anhang.md
