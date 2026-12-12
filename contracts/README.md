@@ -1,6 +1,30 @@
 # Contracts — Tact (Schicht 1, fremd)
 
-Umsetzung der ReadyPlayerOneTON-SAI.md: die echten Contracts auf TON. Der Python-Kern (`sai/core/`) bleibt unabhängig (stdlib-only); hier liegt die **fremde** Seite der Dualität (Schicht 1 fremd: Tact), angebunden über die Spec — der Kern importiert nie Tact direkt.
+**Nicht produktionsreif; nicht deployen oder mit Vermögen verwenden.** Die
+nachstehende Tabelle beschreibt die beabsichtigte Umsetzung, keine nachgewiesenen
+Deployments oder funktionierenden Transaktionen. Die vorhandenen Python-Tests
+prüfen überwiegend Text, nicht die Ausführung der Contracts.
+
+Mit Tact 1.6.13 und `tact --check contracts/DATEI.tact` scheitern fünf der sechs
+Dateien bereits einzeln an Syntax- oder Typfehlern: `bridge.tact` und
+`sai0_zell_token.tact` an `??`, `jetton.tact` und `cell_token.tact` am Feld
+`stateInit`, `pair.tact` am unbekannten Typ `MintAnMaster`. Nur
+`vermietung.tact` bestand diese isolierte Syntax-/Typprüfung. Dies ist **kein**
+Beleg für sichere oder vollständige Vertragslogik. Insbesondere verbucht der
+Pair-Entwurf Beträge, ohne Token-Ein- und Auszahlungen umzusetzen. Eine
+projektweite Tact-Konfiguration und funktionale Sandbox-Transaktionstests
+fehlen. Vor einem Deployment müssen Implementierung, Nachrichtenformate,
+Berechtigungen, Rückabwicklung und Sicherheitsaudit vollständig geklärt werden.
+
+Ein isolierter Sandbox-Test des gebauten Mietvertrags zeigte: Miete anlegen
+und berechtigt beenden funktionieren; unberechtigtes Beenden und ungültiger
+Modus werden abgelehnt. Der Entwurf akzeptiert jedoch eine Mietanfrage mit
+0 Zellen und 0 Tagen sowie 0,1 TON Nachrichtenwert bei konfigurierten
+10 TON Miete pro Zelle/Tag. Preis- und Zahlungsdurchsetzung fehlen damit;
+der Sandbox-Test belegt keine Bereitstellung von Speicher oder Auszahlung.
+
+Die Dateien beziehen sich auf `ReadyPlayerOneTON-SAI.md`. Der Python-Kern
+(`sai/core/`) ist davon unabhängig.
 
 | Spec (ReadyPlayerOneTON-SAI.md) | Contract | Inhalt |
 |---|---|---|
@@ -40,4 +64,6 @@ Umsetzung der ReadyPlayerOneTON-SAI.md: die echten Contracts auf TON. Der Python
 
 ## Verifikation
 
-Die Tests in `tests/test_contracts.py` gleichen jeden Contract statisch gegen die Spec ab (Ops, Split-Konstanten, Decimals, Paar-Regeln, Stufen, Modi) und laufen in der CI. Bauen/Deployen erfolgt extern mit dem Tact-Toolchain (`tact build`, Migrator) — das Repo hält den Contract-Code 1:1 nach der Spec.
+Die Tests in `tests/test_contracts.py` gleichen Quellen statisch gegen
+ausgewählte Spec-Angaben ab. Sie kompilieren oder deployen keine Contracts und
+beweisen weder vollständige Spec-Erfüllung noch funktionierende Transaktionen.

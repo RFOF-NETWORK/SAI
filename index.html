@@ -269,7 +269,7 @@
 
 <!-- ═════════════ BRIDGE LIVE ═════════════ -->
 <section>
-  <h2>Bridge SAI 0 ⟷ SAI 10 — Live-Register (echte Blöcke, nicht Text)</h2>
+  <h2>Bridge SAI 0 ⟷ SAI 10 — lokales Register (Simulation)</h2>
   <div class="zahlen">
     <div class="zahl"><div class="l">Vorgänge in bridge/REGISTER.json (SAH-256-Kette)</div><div class="w" id="bridgeBloecke">…</div></div>
     <div class="zahl"><div class="l">Regel</div><div class="w">Lock statt Burning</div></div>
@@ -277,7 +277,7 @@
     <div class="zahl"><div class="l">Paarung</div><div class="w">nur SAI 0–8 → 18 Paare</div></div>
   </div>
   <div class="status" id="bridgeStatus">Lade Register … (live von dieser Seite, offline-fähig mit Hinweis)</div>
-  <div class="unter">Regeln 1–5: Lock statt Burning · Rückweg nur bei bestätigtem Gegenwert · SAI 10 ohne eigenen Supply (reine 1:1-Abbildung) · SAI 9/10 nicht gepaart · nur SAI 0–8 → 18 Paare.</div>
+  <div class="unter">Das Register simuliert Regeln 1–5; es belegt weder einen On-chain-Lock noch einen Gegenwert oder eine Transaktion.</div>
 </section>
 
 <!-- ═════════════ TON-VIEWER-SCAN ═════════════ -->
@@ -601,8 +601,8 @@ function startLive() {
       var bloecke = (reg.bloecke || reg.blocks || []).length;
       document.getElementById("bridgeBloecke").textContent = bloecke;
       var letzter = (reg.bloecke || reg.blocks || [])[bloecke - 1] || {};
-      document.getElementById("bridgeStatus").innerHTML =
-        '<span class="ok">LIVE:</span> ' + bloecke + " Block/Blöcke · letzter: " +
+      document.getElementById("bridgeStatus").textContent =
+        "Lokales Register: " + bloecke + " Block/Blöcke · letzter: " +
         (letzter.id || letzter.hash || "Genesis-Bereitschaft");
     })
     .catch(function () {

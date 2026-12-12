@@ -31,6 +31,27 @@ Pool-Contracts sind nicht produktionsreif. Interner Handel, Futures,
 GitHub-Login und Repo-Bearbeitung sind nicht implementiert. KI kann keine verlustfreien
 Geschäfte garantieren.
 
+### Transaktionsstatus
+
+| Vorgang | Status |
+|---|---|
+| TON senden | TonConnect-Anfrage oder Tonkeeper-Link; Wallet-Bestätigung nötig. Nur simuliert getestet, kein On-chain-Nachweis. |
+| TON empfangen | Adresse anzeigen; kein Nachweis einer eingegangenen Transaktion. |
+| Jetton-Guthaben | TonAPI-Abfrage; Metadaten und Identität nicht verifiziert. |
+| Jetton-Transfer, Mint, Burn, Custom-Split | Contract-Entwürfe; kein nutzbarer und sicher getesteter Transaktionsweg. |
+| SAI-Bridge Lock/Mint und Burn/Unlock | Lokales Register simuliert Vorgänge; keine TON-Bridge oder nachgewiesener Gegenwert. |
+| Swap, Liquidität, LP, Futures | Kein interner realer Handel. STON.fi und DeDust sind lediglich externe Links. |
+| Miete/Remiete, Cloud-Zellen, GitHub-Tokenisierung | Kein nachgewiesener produktiver Zahlungs- oder Tokenisierungsweg. |
+
+Der Python-Bridge-Zustand wird beim Laden aus dem lokalen Register rekonstruiert
+und auf Plausibilität geprüft; dies beweist keinen On-chain-Wert. Schreibzugriffe
+werden lokal gesperrt und bei veraltetem Stand abgelehnt. Eine nach Abbruch
+verbliebene Sperre `bridge/.bridge-lock` nur entfernen, wenn sicher kein
+Bridge-Schreiber mehr aktiv ist. Die Contract-Build-Befunde stehen in
+[`contracts/README.md`](contracts/README.md).
+Ein isolierter TON-Sandbox-Test bestätigte Miet- und Kündigungsnachrichten,
+zeigte aber auch akzeptierte Null-Laufzeiten und fehlende Mietpreisprüfung.
+
 Der QR-Scanner nutzt nur nach ausdrücklichem Start die Kamera und die
 `BarcodeDetector`-API des Browsers. Er übernimmt ausschließlich reine
 TON-Adressen, löscht einen eventuell eingetragenen Betrag und löst keine
