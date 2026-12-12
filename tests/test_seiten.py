@@ -172,6 +172,35 @@ class ReadmeLiveTest(unittest.TestCase):
         leer = tempfile.mkdtemp()
         self.assertEqual(readme_aktualisieren(leer), {"aktualisiert": False, "grund": "kein README"})
 
+    def test_zuletzt_verankert_zeile(self):
+        kette = [{"nummer": 0, "zeit": "2026-12-12T14:00:00Z", "hash": "a" * 64},
+                 {"nummer": 1, "zeit": "2026-12-12T15:48:14Z", "hash": "b" * 64}]
+        with open(os.path.join(self.basis, "historie", "kette_C1.json"), "w", encoding="utf-8") as d:
+            json.dump(kette, d)
+        live = readme_aktualisieren(self.basis)
+        self.assertEqual(live["verankert"], "2026-12-12T15:48:14Z")
+        text = open(os.path.join(self.basis, "README.md"), encoding="utf-8").read()
+        self.assertIn("**Zuletzt verankert:** 2026-12-12T15:48:14Z (UTC)", text)
+        self.assertIn("echte Block-Zeit aus C1\u2013C9", text)
+        nochmal = readme_aktualisieren(self.basis)
+        self.assertFalse(nochmal["aktualisiert"])
+        text2 = open(os.path.join(self.basis, "README.md"), encoding="utf-8").read()
+        self.assertEqual(text2.count("**Zuletzt verankert:**"), 1)
+
+    def test_verankert_zeile_wird_nur_aktualisiert(self):
+        kette = [{"nummer": 0, "zeit": "2026-12-12T14:00:00Z", "hash": "a" * 64},
+                 {"nummer": 1, "zeit": "2026-12-12T16:30:00Z", "hash": "b" * 64}]
+        with open(os.path.join(self.basis, "historie", "kette_C1.json"), "w", encoding="utf-8") as d:
+            json.dump(kette, d)
+        readme_aktualisieren(self.basis)
+        kette[1]["zeit"] = "2026-12-12T17:00:00Z"
+        with open(os.path.join(self.basis, "historie", "kette_C1.json"), "w", encoding="utf-8") as d:
+            json.dump(kette, d)
+        readme_aktualisieren(self.basis)
+        text = open(os.path.join(self.basis, "README.md"), encoding="utf-8").read()
+        self.assertIn("**Zuletzt verankert:** 2026-12-12T17:00:00Z (UTC)", text)
+        self.assertEqual(text.count("**Zuletzt verankert:**"), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

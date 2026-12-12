@@ -2,19 +2,19 @@
  "README.md": {
   "s-0be8967fe646": {
    "ebene": 2,
-   "hash": "1d0b5ad55c671ac609756d43c2ee688b7a1c615e915f5d3e648e81bf65de5e7d",
-   "status": "aktiv",
+   "hash": "2884a5f04d9c0cc6117cee2a26d84ba11b224f7cdcdda80f3417db180921e6cc",
+   "status": "aktualisiert",
    "titel": "## 🧠 Code — SAI ausführen",
-   "updates": 5,
-   "zeile": 356
+   "updates": 8,
+   "zeile": 361
   },
   "s-171fad6278fc": {
    "ebene": 2,
-   "hash": "cf2b313a4534802dee3c3a5db77dd30e9754fb588b34de0574a6a12186025d87",
+   "hash": "b869b9fddd9f88de869d9e12ac39068de3d4f1d8256162c9f8a07036b335c429",
    "status": "aktualisiert",
    "titel": "## 👑 SAI 0 & SAI 10 — Souveränitäts-Matrix (wer was wo, schon jetzt)",
-   "updates": 14,
-   "zeile": 290
+   "updates": 20,
+   "zeile": 294
   },
   "s-2db4eb34d560": {
    "ebene": 1,
@@ -66,10 +66,10 @@
   },
   "s-85252c1cd43e": {
    "ebene": 1,
-   "hash": "45bb8299271f922315c074fe084a9b75a3c41cb0efaa00d718ac9d6d10074dd3",
+   "hash": "8cb37521957f666e21e6678b58b553e7cffafd392ca8efd262be2ff94ae0322e",
    "status": "aktiv",
    "titel": "# SAI — Super Autonomous Intelligence",
-   "updates": 2,
+   "updates": 4,
    "zeile": 1
   },
   "s-8c5e1218df21": {
@@ -178,18 +178,18 @@
   },
   "s-f5638d55e761": {
    "ebene": 2,
-   "hash": "41f4cc6fd61dc62868bfe2e44cc8f6a080227a18c57e535402ed2a3b8c272aec",
+   "hash": "f67e58a6a27f09f1e2a210b8b82fa56c95bc03831a00563c8ab0c9564597216a",
    "status": "aktiv",
    "titel": "## 🗂 Repo-Struktur",
-   "updates": 4,
-   "zeile": 47
+   "updates": 6,
+   "zeile": 48
   },
   "s-fcd9c743c64c": {
    "ebene": 2,
-   "hash": "082440a59247791297e9de5e3680a0b0a3de04f2f9c9f01e8dee1643dc3190da",
+   "hash": "2d3af4a1bd25fd14e68e05b3fe9f5fe55040ac905cb4fb1c4e84a5d63b5cf574",
    "status": "aktiv",
    "titel": "## 📖 Inhaltsverzeichnis",
-   "updates": 3,
+   "updates": 5,
    "zeile": 14
   }
  },
@@ -284,6 +284,14 @@
    "titel": "## BAUTAG 2026-12-12T14:59:39Z — Zyklus 48",
    "updates": 0,
    "zeile": 249
+  },
+  "s-1e0dd82be73a": {
+   "ebene": 2,
+   "hash": "d48577618c244ff6af1b1cf2e29cac43fc45f039149d4c4523afc141fea8731e",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T15:48:13Z — Zyklus 59",
+   "updates": 0,
+   "zeile": 300
   },
   "s-1ff0a097cb9a": {
    "ebene": 2,
@@ -445,6 +453,14 @@
    "updates": 0,
    "zeile": 98
   },
+  "s-68f1f4632844": {
+   "ebene": 2,
+   "hash": "ce52a53763c6d40143440d2bb745dd3c4e87e1215090a68ba3656e1954ba0f12",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T15:39:08Z — Zyklus 54",
+   "updates": 0,
+   "zeile": 277
+  },
   "s-7f2551c52674": {
    "ebene": 2,
    "hash": "625f61db93d4a3eb6fe9dcb716bc16e511aa137e14f09dc18da8af45a3d80181",
@@ -485,6 +501,14 @@
    "updates": 0,
    "zeile": 93
   },
+  "s-8af1e584a912": {
+   "ebene": 2,
+   "hash": "bd27b768b95ec5e2756674882b2f3a7324eb53f612318967354790d0fd7bce15",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T15:39:09Z — Zyklus 56",
+   "updates": 0,
+   "zeile": 286
+  },
   "s-8c367ea971cc": {
    "ebene": 2,
    "hash": "abd3e924833b8158ef0781f72ee155aff017266fb05c6166acaa907fd58db26a",
@@ -509,6 +533,14 @@
    "updates": 0,
    "zeile": 254
   },
+  "s-8e0c6f2869d0": {
+   "ebene": 2,
+   "hash": "cbdf0aa67940c1b9f226fb7853a59432f0cfeacbd12eab39658391be1fb7571a",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T15:48:13Z — Multi-CLI-Deploy",
+   "updates": 0,
+   "zeile": 296
+  },
   "s-8e551b041eae": {
    "ebene": 2,
    "hash": "b2d107875ccfd19051b848f5868b02f8abbaae75d6822475b99543ad8d804515",
@@ -532,6 +564,14 @@
    "titel": "## BAUTAG 2026-12-12T13:53:09Z — Multi-CLI-Deploy",
    "updates": 0,
    "zeile": 198
+  },
+  "s-906907597229": {
+   "ebene": 2,
+   "hash": "08b388953bb2566284fa3359315ca03d927f7f478b118dbfe6a85b0669943309",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T15:48:12Z — Zyklus 57",
+   "updates": 0,
+   "zeile": 291
   },
   "s-91ee97b340fe": {
    "ebene": 2,
@@ -596,6 +636,14 @@
    "titel": "## BAUTAG 2026-12-12T14:20:07Z — Multi-CLI-Deploy",
    "updates": 0,
    "zeile": 226
+  },
+  "s-e341c0e5c8e9": {
+   "ebene": 2,
+   "hash": "f67d364edcda924b55099a52c2c4e277fca8e024e89f39f4f12013929d6c0935",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T15:39:08Z — Multi-CLI-Deploy",
+   "updates": 0,
+   "zeile": 282
   },
   "s-e54bf13d0ead": {
    "ebene": 2,
@@ -1302,10 +1350,10 @@
  "lauf_register.md": {
   "s-7946aa54bbf2": {
    "ebene": 1,
-   "hash": "6ca82dc6b8a8a93a6064282ec3abe59160edeb6d2d7acf7efccc74128db4f89a",
+   "hash": "73abe064ae98be41c627905e8138df3dd16cab03bd5befa47b49c13a65b40642",
    "status": "aktiv",
    "titel": "# LAUF-REGISTER — jeder Befehl, der etwas zum Laufen gebracht hat",
-   "updates": 12,
+   "updates": 16,
    "zeile": 1
   }
  },
@@ -1538,10 +1586,10 @@
   },
   "s-b71337bfd919": {
    "ebene": 2,
-   "hash": "1e88d736d8c2b160afbf240c547854e03de73e2738fcc359db540aa58bb05b45",
-   "status": "aktiv",
+   "hash": "2db6ac48a8499b5fa3410bf101c6b359658c4194f4f16dd69dc95410ca0aefa5",
+   "status": "aktualisiert",
    "titel": "## Nachrichten-Specs → Code",
-   "updates": 5,
+   "updates": 9,
    "zeile": 38
   },
   "s-d19cd1915ed1": {

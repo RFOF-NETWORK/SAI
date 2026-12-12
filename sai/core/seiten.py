@@ -114,6 +114,25 @@ def _deutsch(x: Fraction) -> str:
     return f"{float(x):.2e}".replace(".", ",")
 
 
+def verankert_zeit(wurzel: str = ".") -> str:
+    """Frischeste echte Block-Zeit über alle Ketten C1–C9 (UTC, aus den
+    Kettendateien) — der Zeitstempel der LIVE-Zeile in README.md.
+    Offline, deterministisch, ohne Netz; leer, wenn noch kein Block."""
+    neueste = ""
+    for nr in range(1, 10):
+        pfad = os.path.join(wurzel, "historie", f"kette_C{nr}.json")
+        if not os.path.exists(pfad):
+            continue
+        with open(pfad, encoding="utf-8") as d:
+            kette = json.load(d)
+        bloecke = kette if isinstance(kette, list) else kette.get("bloecke", [])
+        if bloecke:
+            zeit = str(bloecke[-1].get("zeit", ""))
+            if zeit > neueste:
+                neueste = zeit
+    return neueste
+
+
 def readme_aktualisieren(wurzel: str = ".") -> dict:
     """LIVE-BLÖCKE: README.md zeigt den wievielten Block je Chain —
     Matrix-Zeilen, GESAMT-Zeile und Statistik-Grafik werden bei jedem Lauf
@@ -138,10 +157,23 @@ def readme_aktualisieren(wurzel: str = ".") -> dict:
     gesamt_usdt = sum((k["usdt"] for k in b["ketten"]), Fraction(0))
     gesamt_eur = sum((k["eur"] for k in b["ketten"]), Fraction(0))
     muster_gesamt = re.compile(r"\*\*GESAMT \(SAI 0–8\): \d+ Blöcke · \d+u · USDT [0-9,]+e-[0-9]+ · EUR [0-9,]+e-[0-9]+\*\*")
-    neu = muster_gesamt.sub(
-        f"**GESAMT (SAI 0–8): {gesamt_block} Blöcke · {gesamt_supply.numerator}u · USDT {_deutsch(gesamt_usdt)} · EUR {_deutsch(gesamt_eur)}**",
-        neu,
-    )
+    ersatz_gesamt = f"**GESAMT (SAI 0–8): {gesamt_block} Blöcke · {gesamt_supply.numerator}u · USDT {_deutsch(gesamt_usdt)} · EUR {_deutsch(gesamt_eur)}**"
+    neu = muster_gesamt.sub(ersatz_gesamt, neu)
+
+    verankert = verankert_zeit(wurzel)
+    if verankert:
+        zeile_verankert = f"**Zuletzt verankert:** {verankert} (UTC) · echte Block-Zeit aus C1–C9 · nur `sai historie` schreibt sie neu"
+        zeilen_v = neu.splitlines()
+        stelle = next((i for i, z in enumerate(zeilen_v) if z.startswith("**Zuletzt verankert:**")), None)
+        if stelle is not None:
+            zeilen_v[stelle] = zeile_verankert
+        else:
+            gesamt_stelle = next((i for i, z in enumerate(zeilen_v) if z.startswith("**GESAMT (SAI 0–8):")), None)
+            if gesamt_stelle is not None:
+                zeilen_v.insert(gesamt_stelle + 1, zeile_verankert)
+                stelle = -1
+        if stelle is not None:
+            neu = "\n".join(zeilen_v) + ("\n" if text.endswith("\n") else "")
 
     zeilen = neu.splitlines()
     try:
@@ -171,4 +203,5 @@ def readme_aktualisieren(wurzel: str = ".") -> dict:
         "bloecke": {k["chain"]: k["block"] for k in b["ketten"]},
         "gesamt": gesamt_block,
         "grafik": grafik_gefunden,
+        "verankert": verankert,
     }
