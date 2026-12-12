@@ -29,14 +29,14 @@ class ChatServerTests(unittest.TestCase):
         finally:
             connection.close()
 
-    def post(self, payload, **overrides):
+    def post(self, payload, path="/api/chat", **overrides):
         headers = {
             "Origin": self.server.origin,
             "X-SAI-Token": self.server.token,
             "Content-Type": "application/json",
         }
         headers.update(overrides)
-        return self.request("POST", "/api/chat", json.dumps(payload).encode(), headers)
+        return self.request("POST", path, json.dumps(payload).encode(), headers)
 
     def test_assets_are_allowlisted_and_host_is_checked(self):
         self.assertEqual(self.request("GET", "/")[0], 200)
@@ -80,6 +80,30 @@ class ChatServerTests(unittest.TestCase):
             status, body = self.post({"model": "model", "messages": [{"role": "user", "content": "Hallo"}]})
         self.assertEqual(status, 502)
         self.assertIn("offline", json.loads(body)["error"])
+
+    def test_tgram_proxy_is_explicit_and_never_forwards_session_token(self):
+        class FakeResponse:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                pass
+
+            def read(self, _limit):
+                return b'{"ok":true,"answer":"TGRAM antwortet"}'
+
+        payload = {"prompt": "Hallo", "kind": "ai"}
+        self.assertEqual(self.post(payload, path="/api/tgram", Origin="https://evil.example")[0], 403)
+        with patch("sai.core.chat_server.build_opener") as opener:
+            opener.return_value.open.return_value = FakeResponse()
+            status, body = self.post(payload, path="/api/tgram")
+            self.assertEqual(status, 200)
+            self.assertEqual(json.loads(body), {"ok": True, "answer": "TGRAM antwortet"})
+            request = opener.return_value.open.call_args.args[0]
+            self.assertEqual(request.full_url, "https://tgram-tau.vercel.app/api/copilot")
+            self.assertNotIn("X-sai-token", request.headers)
+            self.assertEqual(json.loads(request.data), payload)
+        self.assertEqual(self.post({"prompt": "x" * 4001}, path="/api/tgram")[0], 400)
 
 
 if __name__ == "__main__":

@@ -121,17 +121,30 @@
       <div id="balanceStatus" class="status" role="status">Abfrage über TonAPI; dabei wird deine Wallet-Adresse an TonAPI gesendet.</div>
     </div>
     <div class="zeile">
-      <button type="button" disabled>Senden</button>
+      <a class="portal-link" href="#senden">Senden</a>
       <a class="portal-link" href="#dex">Swap</a>
       <a class="portal-link" href="#empfangen">Empfangen</a>
       <button type="button" disabled>QR-Code scannen</button>
     </div>
-    <p class="status">Senden und QR-Scanner sind noch nicht implementiert. Externe Swaps erfolgen ausschließlich beim jeweiligen Anbieter.</p>
+    <p class="status">TON kann über die verbundene Wallet gesendet werden. QR-Scanner und interne Swaps sind noch nicht implementiert.</p>
     <div class="zahlen">
       <div class="zahl"><strong>SAI Netz</strong><div class="status">Kein bestätigter Kontostand oder handelbarer Pool angebunden.</div></div>
       <div class="zahl"><strong>TON</strong><div class="status">Das native TON-Guthaben kann oben abgefragt werden. Jettons sind noch nicht angebunden.</div></div>
       <div class="zahl"><strong>GitHub</strong><div class="status">Keine Währung, Tokenisierung oder Kontoverknüpfung verfügbar.</div></div>
     </div>
+  </section>
+  <section id="senden" data-page hidden>
+    <h2>TON senden</h2>
+    <p>Die Transaktion wird in deiner verbundenen Wallet angezeigt und muss dort bestätigt werden. Netzwerk, Adresse, Betrag und Gebühren vor der Bestätigung prüfen; Überweisungen können nicht rückgängig gemacht werden.</p>
+    <label for="sendAdresse">Empfänger (TON-Adresse, 48 Zeichen)</label>
+    <input id="sendAdresse" type="text" autocomplete="off" spellcheck="false" maxlength="48">
+    <label for="sendBetrag">Betrag in TON (maximal 9 Nachkommastellen)</label>
+    <input id="sendBetrag" type="text" inputmode="decimal" autocomplete="off" placeholder="0.1">
+    <div class="zeile"><button id="sendStart" type="button" disabled>Hier mit TonConnect prüfen</button>
+      <button id="sendExtern" type="button" disabled>Extern mit Tonkeeper öffnen (Mainnet)</button>
+      <a class="portal-link" href="#wallet">Zurück</a></div>
+    <p class="status">Die externe Auswahl verlässt SAI und übermittelt Empfänger und Betrag an Tonkeeper. Beide Wege benötigen eine Bestätigung in der Wallet.</p>
+    <div id="sendStatus" class="status" role="status">Bitte Wallet verbinden.</div>
   </section>
   <section id="empfangen" data-page hidden>
     <h2>TON empfangen</h2>
@@ -141,7 +154,10 @@
   </section>
   <section id="ki-chat" data-page hidden>
     <h2>SAI KI Chat</h2>
-    <p>Chat über dein lokales Ollama. Nutze ein lokal ausgeführtes Modell; bei Cloud-Modellen kann Ollama Daten weiterleiten. Kein automatischer Dateizugriff oder Schreibzugriff; Ausgaben vor Verwendung prüfen.</p>
+    <label for="chatAnbieter">KI auswählen</label>
+    <select id="chatAnbieter"><option value="lokal">Lokal: Ollama</option><option value="tgram">Extern: TGRAM Copilot (Gast)</option></select>
+    <p>Ollama nutzt deinen lokalen Dienst; bei Cloud-Modellen kann Ollama Daten weiterleiten. TGRAM erhält die Nachricht und den bisherigen Gesprächsverlauf und kann Drittanbieter verwenden. Keine Zugangsdaten oder privaten Inhalte senden.</p>
+    <p>Kein automatischer Dateizugriff oder Schreibzugriff; Ausgaben vor Verwendung prüfen. Die TGRAM-Gastverbindung ist keine Wallet- oder Telegram-Anmeldung.</p>
     <label for="chatModell">Lokal installiertes Ollama-Modell</label>
     <input id="chatModell" type="text" value="qwen2.5-coder:7b" maxlength="120">
     <div id="chatVerlauf" aria-live="polite"></div>
@@ -150,7 +166,7 @@
     <div class="zeile"><button id="chatSenden" type="button" disabled>Nachricht senden</button>
       <button id="chatLeeren" type="button">Gespräch löschen</button></div>
     <p class="status" id="chatStatus" role="status">Lokaler Chat ist auf dieser Seite nicht verfügbar. Starte <code>python -m sai chat-server</code> und öffne die angezeigte lokale Adresse.</p>
-    <p class="status">GitHub-Anmeldung, automatische Repo-Bearbeitung und ein Cloud-Kontingent sind nicht implementiert. Die Motor-Blöcke führen keine KI-Inferenz aus.</p>
+    <p class="status">GitHub-Anmeldung, automatische Repo-Bearbeitung und ein SAI-Cloud-Kontingent sind nicht implementiert. Die Motor-Blöcke führen keine KI-Inferenz aus.</p>
     <p><a href="https://github.com/RFOF-NETWORK/SAI" target="_blank" rel="noopener noreferrer">SAI-Repository auf GitHub öffnen</a></p>
   </section>
   <section id="dex" data-page hidden>
@@ -328,6 +344,7 @@
 <script src="vendor/tonconnect-ui.min.js"></script>
 <script src="portal.js" defer></script>
 <script src="chat.js" defer></script>
+<script src="wallet-transfer.js" defer></script>
 <script>
 "use strict";
 

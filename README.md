@@ -18,11 +18,14 @@ Klick fragt die Wallet das native TON-Guthaben über TonAPI ab; dabei wird die
 verbundene Adresse an TonAPI übertragen. Mainnet und Testnet werden getrennt
 abgefragt. Die Anzeige ist weder ein Eigentumsnachweis noch eine Gesamtbewertung.
 
-STON.fi und DeDust öffnen ihre eigenen Handelsoberflächen; ein SAI-Pool, seine
+Native TON können innerhalb des Portals über TonConnect an eine gültige
+netzwerkspezifische TON-Adresse gesendet werden; die verbundene Wallet muss
+die Transaktion bestätigen. Alternativ öffnet ein separater Button dieselben
+Empfänger- und Betragsdaten extern in Tonkeeper (nur Mainnet). Ein erfolgreicher Wallet-Dialog ist noch kein
+Nachweis einer On-chain-Bestätigung. STON.fi und DeDust öffnen ihre eigenen Handelsoberflächen; ein SAI-Pool, seine
 Liquidität und ein Tausch SAI↔TON werden hier nicht bestätigt. Die vorhandenen
-Pool-Contracts sind nicht produktionsreif. Senden, QR-Scanner, Jetton-Guthaben,
-interner Handel, Futures, KI-Chat auf GitHub Pages, GitHub-Login und
-Repo-Bearbeitung sind nicht implementiert. KI kann keine verlustfreien
+Pool-Contracts sind nicht produktionsreif. QR-Scanner, Jetton-Guthaben,
+interner Handel, Futures, GitHub-Login und Repo-Bearbeitung sind nicht implementiert. KI kann keine verlustfreien
 Geschäfte garantieren.
 
 Für den **lokalen Ollama-Chat** zunächst Ollama starten und ein Modell
@@ -31,7 +34,7 @@ installieren (z. B. `ollama pull qwen2.5-coder:7b`). Danach im Repository
 öffnen. Das funktioniert mit Python auf Windows, Linux und Termux, sofern
 Ollama und das Modell auf dem Gerät laufen. Der Server lauscht nur lokal,
 akzeptiert Chat-Anfragen nur vom eigenen Ursprung mit Sitzungstoken und sendet
-Nachrichten an `127.0.0.1:11434`; der Gesprächsverlauf bleibt im Browser.
+Nachrichten an `127.0.0.1:11434`.
 Ein lokal installiertes Modell verwenden: Ollama kann je nach gewähltem Modell
 und Konfiguration Daten an externe Dienste weiterleiten.
 Code kann eingefügt und Antworten können kopiert werden. Der Chat liest,
@@ -39,6 +42,16 @@ verändert und veröffentlicht keine Dateien und meldet niemanden bei GitHub an.
 Auf GitHub Pages ist dieser lokale Chat nicht verfügbar. Modell-Downloads
 benötigen Internet; die Wallet-Auswahl benötigt ebenfalls Internet.
 Rechenleistung und Speicherplatz sind nicht unbegrenzt.
+
+Alternativ ist **TGRAM Copilot** als externer Gastanbieter auswählbar. Bei
+jedem Senden gehen Nachricht und bisheriger Verlauf an dessen API und
+möglicherweise weitere KI-Anbieter; keine Geheimnisse eingeben. Ein Wechsel
+überträgt nicht automatisch Daten, erst ein Klick auf Senden. TGRAM kann die
+Verfügbarkeit und Preise ändern; die Verbindung ist keine Telegram- oder
+Wallet-Anmeldung. Der gemeinsam verwendete Verlauf bleibt nur bis zum
+Neuladen der Seite im Browser und ist auf 4000 Zeichen für TGRAM begrenzt.
+Im lokalen Portal leitet der geschützte lokale Server die TGRAM-Anfrage weiter;
+GitHub Pages ruft die API direkt auf.
 
 ## Motor-Block und CLI-Netz
 

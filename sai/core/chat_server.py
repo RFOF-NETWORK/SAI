@@ -7,7 +7,7 @@ import secrets
 import socket
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import ProxyHandler, Request, build_opener
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -16,6 +16,7 @@ ASSETS = {
     "/index.html": "index.html",
     "/portal.js": "portal.js",
     "/chat.js": "chat.js",
+    "/wallet-transfer.js": "wallet-transfer.js",
     "/vendor/tonconnect-ui.min.js": "vendor/tonconnect-ui.min.js",
     "/tonconnect-manifest.json": "tonconnect-manifest.json",
     "/tonconnect-icon.png": "tonconnect-icon.png",
@@ -80,7 +81,7 @@ class ChatHandler(BaseHTTPRequestHandler):
                 or not token.isascii() or not hmac.compare_digest(token, self.server.token)):
             self._json(403, {"error": "Anfrage nicht autorisiert"})
             return
-        if self.path != "/api/chat":
+        if self.path not in ("/api/chat", "/api/tgram"):
             self._json(404, {"error": "Nicht gefunden"})
             return
         if self.headers.get_content_type() != "application/json":
@@ -93,6 +94,22 @@ class ChatHandler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(length))
             if not isinstance(data, dict):
                 raise ValueError("JSON-Objekt erforderlich")
+            if self.path == "/api/tgram":
+                prompt = data.get("prompt")
+                if not isinstance(prompt, str) or not 1 <= len(prompt) <= 4000:
+                    raise ValueError("TGRAM-Nachricht muss 1 bis 4000 Zeichen lang sein")
+                body = json.dumps({"prompt": prompt, "kind": "ai"}).encode()
+                request = Request("https://tgram-tau.vercel.app/api/copilot", body, {"Content-Type": "application/json"})
+                with build_opener(ProxyHandler({})).open(request, timeout=120) as response:
+                    raw = response.read(MAX_RESPONSE + 1)
+                if len(raw) > MAX_RESPONSE:
+                    raise ValueError("TGRAM-Antwort zu groß")
+                result = json.loads(raw)
+                answer = result.get("answer") if isinstance(result, dict) and result.get("ok") is True else None
+                if not isinstance(answer, str) or not answer:
+                    raise ValueError("TGRAM lieferte keine gültige Antwort")
+                self._json(200, {"ok": True, "answer": answer})
+                return
             model, messages = data.get("model"), data.get("messages")
             if not isinstance(model, str) or not model.strip() or len(model) > 120 or any(ord(c) < 32 for c in model):
                 raise ValueError("Ungültiger Modellname")
@@ -121,8 +138,12 @@ class ChatHandler(BaseHTTPRequestHandler):
             self._json(200, {"content": content})
         except (ValueError, UnicodeDecodeError, KeyError) as error:
             self._json(400, {"error": str(error)})
+        except HTTPError as error:
+            dienst = "TGRAM" if self.path == "/api/tgram" else "Ollama"
+            self._json(502, {"error": f"{dienst} meldet HTTP {error.code}"})
         except (OSError, URLError, socket.timeout) as error:
-            self._json(502, {"error": f"Ollama nicht erreichbar oder Modell nicht verfügbar: {error}"})
+            dienst = "TGRAM" if self.path == "/api/tgram" else "Ollama"
+            self._json(502, {"error": f"{dienst} nicht erreichbar oder Anfrage fehlgeschlagen: {error}"})
 
 
 def serve(port: int = 0) -> None:
