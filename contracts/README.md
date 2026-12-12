@@ -1,6 +1,41 @@
 # Contracts — Tact (Schicht 1, fremd)
 
-Umsetzung der ReadyPlayerOneTON-SAI.md: die echten Contracts auf TON. Der Python-Kern (`sai/core/`) bleibt unabhängig (stdlib-only); hier liegt die **fremde** Seite der Dualität (Schicht 1 fremd: Tact), angebunden über die Spec — der Kern importiert nie Tact direkt.
+**Nicht produktionsreif; nicht deployen oder mit Vermögen verwenden.** Die
+nachstehende Tabelle beschreibt die beabsichtigte Umsetzung, keine nachgewiesenen
+Deployments oder funktionierenden Transaktionen. Die vorhandenen Python-Tests
+prüfen überwiegend Text, nicht die Ausführung der Contracts.
+
+Mit Tact 1.6.13 und `tact --check contracts/DATEI.tact` scheitern fünf der sechs
+Dateien bereits einzeln an Syntax- oder Typfehlern: `bridge.tact` und
+`sai0_zell_token.tact` an `??`, `jetton.tact` und `cell_token.tact` am Feld
+`stateInit`, `pair.tact` am unbekannten Typ `MintAnMaster`. Nur
+`vermietung.tact` bestand diese isolierte Syntax-/Typprüfung. Dies ist **kein**
+Beleg für sichere oder vollständige Vertragslogik. Insbesondere verbucht der
+Pair-Entwurf Beträge, ohne Token-Ein- und Auszahlungen umzusetzen. Eine
+projektweite Tact-Konfiguration und vollständige Sandbox-Transaktionstests
+fehlen. Vor einem Deployment müssen Implementierung, Nachrichtenformate,
+Berechtigungen, Rückabwicklung und Sicherheitsaudit vollständig geklärt werden.
+Für den eigenen Pool sind 0,3 % Handelsgebühr pro Swap vorgesehen: 0,15 % des
+Swap-Betrags für den Pool und 0,15 % für die SAI-Treasury. Der Pair-Entwurf
+erhebt und verteilt diese Gebühr noch nicht.
+
+Ein Sandbox-Test prüft positive Zellzahlen und Laufzeiten sowie, ob der
+eingehende Nachrichtenwert mindestens `mieteProCellTag × zellen × tage`
+beträgt. Der Nachrichtenwert enthält auch Gas und ist kein Nachweis einer
+vollständigen Zahlung oder Auszahlung. Eine frühere Sandbox-Prüfung zeigte,
+dass der Entwurf 0,1 TON bei 10 TON Miete pro Zelle/Tag akzeptierte. Der
+Contract implementiert weiterhin keine vollständige Zahlungsabwicklung,
+Bereitstellung von Speicher oder Auszahlung.
+
+Mit Node.js 22 oder neuer lässt sich der Sandbox-Test reproduzieren:
+`npm ci --prefix contracts --ignore-scripts` und `npm test --prefix contracts`.
+Er baut nur `vermietung.tact`, nicht die übrigen Contracts. Der festgelegte
+Tact-Compiler ist eingestellt; `npm audit` meldet Sicherheitslücken in seinen
+Entwicklungsabhängigkeiten. Die Testumgebung nicht für fremde, nicht
+vertrauenswürdige Contract-Dateien oder mit sensiblen Daten verwenden.
+
+Die Dateien beziehen sich auf `ReadyPlayerOneTON-SAI.md`. Der Python-Kern
+(`sai/core/`) ist davon unabhängig.
 
 | Spec (ReadyPlayerOneTON-SAI.md) | Contract | Inhalt |
 |---|---|---|
@@ -40,4 +75,6 @@ Umsetzung der ReadyPlayerOneTON-SAI.md: die echten Contracts auf TON. Der Python
 
 ## Verifikation
 
-Die Tests in `tests/test_contracts.py` gleichen jeden Contract statisch gegen die Spec ab (Ops, Split-Konstanten, Decimals, Paar-Regeln, Stufen, Modi) und laufen in der CI. Bauen/Deployen erfolgt extern mit dem Tact-Toolchain (`tact build`, Migrator) — das Repo hält den Contract-Code 1:1 nach der Spec.
+Die Tests in `tests/test_contracts.py` gleichen Quellen statisch gegen
+ausgewählte Spec-Angaben ab. Sie kompilieren oder deployen keine Contracts und
+beweisen weder vollständige Spec-Erfüllung noch funktionierende Transaktionen.

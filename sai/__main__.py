@@ -398,7 +398,7 @@ def cmd_wert(_args) -> int:
 
 def cmd_bridge(_args) -> int:
     b = Bridge()
-    print("Side-Chain-Logik — SAI 0 ⟷ SAI 10 (ReadyPlayerOneTON-SAI.md, Part 1)")
+    print("Simulation der Side-Chain-Logik — SAI 0 ⟷ SAI 10 (nicht on-chain)")
     print(f"  Side Chains: {NUR_EINE_SIDE_CHAIN} (SAI 10) · Wahrheit bleibt SAI 0")
     b.bridge_out(1, Fraction(100))
     b.bridge_out(2, Fraction(50))
@@ -418,26 +418,26 @@ def cmd_bridgekette(args) -> int:
         ergebnis = k.erster_echter_vorgang()
         if ergebnis["ausgefuehrt"]:
             block = ergebnis["block"]
-            print(f"ERSTER ECHTER BRIDGE-VORGANG: Block {block['nummer']} · {block['richtung']} · {block['coin']} · {block['menge']}u (REGEL 1+3: Lock statt Burning, 1:1-Abbildung)")
+            print(f"SIMULIERTER BRIDGE-VORGANG (nicht on-chain): Block {block['nummer']} · {block['richtung']} · {block['coin']} · {block['menge']}u (REGEL 1+3: Lock statt Burning, 1:1-Abbildung)")
         else:
             print(f"Erster Vorgang existiert bereits — idempotent, nichts wiederholt ({ergebnis['grund']})")
     if args.out:
         coin, menge = args.out
         block = k.vorgang_out(int(coin), Fraction(menge.replace(",", ".")))
         k._speichere()
-        print(f"out: Block {block['nummer']} · SAI {coin} · {menge}u gelockt + 1:1 abgebildet")
+        print(f"simuliert out: Block {block['nummer']} · SAI {coin} · {menge}u im lokalen Register gelockt + 1:1 abgebildet")
     if args.zurueck:
         coin, menge = args.zurueck
         block = k.vorgang_in(int(coin), Fraction(menge.replace(",", ".")))
         k._speichere()
-        print(f"in:  Block {block['nummer']} · SAI {coin} · {menge}u freigegeben (REGEL 2: Gegenwert bestätigt)")
+        print(f"simuliert in: Block {block['nummer']} · SAI {coin} · {menge}u im lokalen Register freigegeben")
     fehler = k.pruefe()
     if fehler:
         for f in fehler:
             print(f"BRIDGE-KETTE: {f}")
         return 1
     s = k.status()
-    print(f"Bridge-Kette heil: {s['vorgaenge']} Vorgänge · locked {s['locked']}u · Abbildung {s['abbildung']}u · treu={s['treu']} · Spitze {s['spitze'][:16]}…")
+    print(f"Lokales Bridge-Register geprüft (nicht on-chain): {s['vorgaenge']} Vorgänge · locked {s['locked']}u · Abbildung {s['abbildung']}u · treu={s['treu']} · Spitze {s['spitze'][:16]}…")
     return 0
 
 
@@ -625,6 +625,12 @@ def cmd_api(args) -> int:
     return 0
 
 
+def cmd_chat_server(args) -> int:
+    from sai.core.chat_server import serve
+    serve(args.port)
+    return 0
+
+
 def cmd_manifest(_args) -> int:
     anzahl = ab.schreibe_manifest(".")
     print(f"✓ 1:1-Manifest geschrieben: {anzahl} Datei(en) in gesendet/MANIFEST.sha256")
@@ -717,6 +723,9 @@ def main(argv=None) -> int:
     p_api = unter.add_parser("api", help="HTTP-API nach api_endpoints.md — NUR 127.0.0.1 (Loopback)")
     p_api.add_argument("--port", type=int, default=0)
     p_api.set_defaults(func=cmd_api)
+    p_chat = unter.add_parser("chat-server", help="Lokales Portal mit Ollama-Chat auf 127.0.0.1 starten")
+    p_chat.add_argument("--port", type=int, default=0)
+    p_chat.set_defaults(func=cmd_chat_server)
     p_auto = unter.add_parser("auto", help="KI-Autopilot: autonom weiterbauen in Abwesenheit (Bau-Regeln, gebatcht)")
     p_auto.add_argument("--zyklen", type=int, default=1)
     p_auto.add_argument("--batch", type=int, default=4)

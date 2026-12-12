@@ -10,6 +10,89 @@
 > Historische Beschreibungen weiter unten, die etwas anderes behaupten, gelten
 > nicht mehr. Die Wallet-Auswahl und Bridges benötigen Internet.
 
+## Portal: Profil, Wallet, KI und DEX
+
+Die Navigation auf `index.html` öffnet die Bereiche Profil, Einstellungen,
+Wallet, KI-Chat und DEX innerhalb derselben TonConnect-Sitzung. Nach ausdrücklichem
+Klick fragt die Wallet das native TON-Guthaben über TonAPI ab; dabei wird die
+verbundene Adresse an TonAPI übertragen. Mainnet und Testnet werden getrennt
+abgefragt. Die Anzeige ist weder ein Eigentumsnachweis noch eine Gesamtbewertung.
+Eine gesonderte Abfrage zeigt TonAPI-Jetton-Guthaben und Master-Adressen; Namen
+und Symbole sind nicht verifiziert, können gefälscht sein und belegen keine
+Liquidität. Es werden keine Preise oder aufsummierten Werte behauptet.
+
+Native TON können innerhalb des Portals über TonConnect an eine gültige
+netzwerkspezifische TON-Adresse gesendet werden; die verbundene Wallet muss
+die Transaktion bestätigen. Alternativ öffnet ein separater Button dieselben
+Empfänger- und Betragsdaten extern in Tonkeeper (nur Mainnet). Ein erfolgreicher Wallet-Dialog ist noch kein
+Nachweis einer On-chain-Bestätigung. STON.fi und DeDust öffnen ihre eigenen Handelsoberflächen; ein SAI-Pool, seine
+Liquidität und ein Tausch SAI↔TON werden hier nicht bestätigt. Die vorhandenen
+Pool-Contracts sind nicht produktionsreif. Interner Handel, Futures,
+GitHub-Login und Repo-Bearbeitung sind nicht implementiert. KI kann keine verlustfreien
+Geschäfte garantieren.
+
+### Transaktionsstatus
+
+| Vorgang | Status |
+|---|---|
+| TON senden | TonConnect-Anfrage oder Tonkeeper-Link; Wallet-Bestätigung nötig. Nur simuliert getestet, kein On-chain-Nachweis. |
+| TON empfangen | Adresse anzeigen; kein Nachweis einer eingegangenen Transaktion. |
+| Jetton-Guthaben | TonAPI-Abfrage; Metadaten und Identität nicht verifiziert. |
+| Jetton-Transfer, Mint, Burn, Custom-Split | Contract-Entwürfe; kein nutzbarer und sicher getesteter Transaktionsweg. |
+| SAI-Bridge Lock/Mint und Burn/Unlock | Lokales Register simuliert Vorgänge; keine TON-Bridge oder nachgewiesener Gegenwert. |
+| Swap, Liquidität, LP, Futures | Kein interner realer Handel. STON.fi und DeDust sind lediglich externe Links. |
+| Miete/Remiete, Cloud-Zellen, GitHub-Tokenisierung | Kein nachgewiesener produktiver Zahlungs- oder Tokenisierungsweg. |
+
+Für den geplanten eigenen Pool wurden 0,3 % Handelsgebühr pro Swap festgelegt:
+0,15 % des Swap-Betrags für den Pool und 0,15 % für die SAI-Treasury. Die
+Aufteilung ist noch nicht implementiert und gilt nicht für externe DEX.
+
+Der Python-Bridge-Zustand wird beim Laden aus dem lokalen Register rekonstruiert
+und auf Plausibilität geprüft; dies beweist keinen On-chain-Wert. Schreibzugriffe
+werden lokal gesperrt und bei veraltetem Stand abgelehnt. Eine nach Abbruch
+verbliebene Sperre `bridge/.bridge-lock` nur entfernen, wenn sicher kein
+Bridge-Schreiber mehr aktiv ist. Die Contract-Build-Befunde stehen in
+[`contracts/README.md`](contracts/README.md).
+Ein TON-Sandbox-Test prüft positive Zellzahlen und Laufzeiten sowie den
+eingehenden Nachrichtenwert gegen den konfigurierten Mietpreis. Der
+Nachrichtenwert enthält auch Gas; eine vollständige Zahlungsabwicklung,
+Auszahlung und Speicherbereitstellung fehlen weiterhin. Der Contract ist
+nicht für echte Mieten geeignet.
+
+Der QR-Scanner nutzt nur nach ausdrücklichem Start die Kamera und die
+`BarcodeDetector`-API des Browsers. Er übernimmt ausschließlich reine
+TON-Adressen, löscht einen eventuell eingetragenen Betrag und löst keine
+Transaktion aus. Zahlungslinks mit Betrag oder Zusatzdaten werden abgelehnt.
+Adresse und Netzwerk werden beim Senden erneut geprüft. Nicht alle Browser
+unterstützen die API; dort bleibt die manuelle Adresseingabe verfügbar. Beim
+Verlassen der Ansicht, Trennen der Wallet oder Ausblenden der Seite wird die
+Kamera gestoppt.
+
+Für den **lokalen Ollama-Chat** zunächst Ollama starten und ein Modell
+installieren (z. B. `ollama pull qwen2.5-coder:7b`). Danach im Repository
+`python -m sai chat-server` ausführen und die angezeigte `127.0.0.1`-Adresse
+öffnen. Das funktioniert mit Python auf Windows, Linux und Termux, sofern
+Ollama und das Modell auf dem Gerät laufen. Der Server lauscht nur lokal,
+akzeptiert Chat-Anfragen nur vom eigenen Ursprung mit Sitzungstoken und sendet
+Nachrichten an `127.0.0.1:11434`.
+Ein lokal installiertes Modell verwenden: Ollama kann je nach gewähltem Modell
+und Konfiguration Daten an externe Dienste weiterleiten.
+Code kann eingefügt und Antworten können kopiert werden. Der Chat liest,
+verändert und veröffentlicht keine Dateien und meldet niemanden bei GitHub an.
+Auf GitHub Pages ist dieser lokale Chat nicht verfügbar. Modell-Downloads
+benötigen Internet; die Wallet-Auswahl benötigt ebenfalls Internet.
+Rechenleistung und Speicherplatz sind nicht unbegrenzt.
+
+Alternativ ist **TGRAM Copilot** als externer Gastanbieter auswählbar. Bei
+jedem Senden gehen Nachricht und bisheriger Verlauf an dessen API und
+möglicherweise weitere KI-Anbieter; keine Geheimnisse eingeben. Ein Wechsel
+überträgt nicht automatisch Daten, erst ein Klick auf Senden. TGRAM kann die
+Verfügbarkeit und Preise ändern; die Verbindung ist keine Telegram- oder
+Wallet-Anmeldung. Der gemeinsam verwendete Verlauf bleibt nur bis zum
+Neuladen der Seite im Browser und ist auf 4000 Zeichen für TGRAM begrenzt.
+Im lokalen Portal leitet der geschützte lokale Server die TGRAM-Anfrage weiter;
+GitHub Pages ruft die API direkt auf.
+
 ## Motor-Block und CLI-Netz
 
 `python -m sai ki-block --lauf-id mein-lauf` prüft die Hashes der Einträge in

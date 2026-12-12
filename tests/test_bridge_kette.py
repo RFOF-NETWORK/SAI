@@ -1,4 +1,4 @@
-"""Tests: Bridge-Kette — der erste ECHTE Bridge-Vorgang, verkettet und nachweisbar.
+"""Tests: Lokales Bridge-Simulationsregister.
 
 Satzgetreu (ReadyPlayerOneTON-SAI.md, REGEL 1–5):
   REGEL 1: Lock statt Burning  ·  REGEL 2: Rückweg nur bei bestätigtem Gegenwert
@@ -6,12 +6,13 @@ Satzgetreu (ReadyPlayerOneTON-SAI.md, REGEL 1–5):
 """
 
 import os
+import json
 import shutil
 import tempfile
 import unittest
 from fractions import Fraction
 
-from sai.core.bridge_kette import BridgeKette, GENESIS_HASH, MAX_VORGAENGE
+from sai.core.bridge_kette import BridgeKette, GENESIS_HASH, MAX_VORGAENGE, _sha
 from sai.core.konstanten import U
 
 
@@ -89,6 +90,51 @@ class BridgeKetteTest(unittest.TestCase):
         k2 = BridgeKette(self.wurzel)
         self.assertEqual(k2.pruefe(), [])
         self.assertEqual(k2.status()["spitze"], k.bloecke[-1]["hash"])
+
+    def test_rueckweg_nach_neustart_und_mehrere_ungespeicherte_vorgaenge(self):
+        k = self._kette()
+        k.vorgang_out(1, Fraction(5))
+        k._speichere()
+        neu = self._kette()
+        neu.vorgang_out(2, Fraction(3))
+        neu.vorgang_in(1, Fraction(2))
+        neu._speichere()
+        geladen = self._kette()
+        self.assertEqual(geladen.pruefe(), [])
+        self.assertEqual(geladen.status()["vorgaenge"], 3)
+        self.assertEqual(geladen.status()["locked"], Fraction(6))
+        with self.assertRaises(ValueError):
+            geladen.vorgang_in(1, Fraction(4))
+
+    def test_ungültigen_zustand_trotz_passendem_hash_ablehnen(self):
+        k = self._kette()
+        k.vorgang_out(1, Fraction(5))
+        k._speichere()
+        with open(k.pfad, encoding="utf-8") as datei:
+            data = json.load(datei)
+        block = data["bloecke"][1]
+        block["locked"] = "999"
+        block["hash"] = _sha({key: value for key, value in block.items() if key != "hash"})
+        with open(k.pfad, "w", encoding="utf-8") as datei:
+            json.dump(data, datei)
+        neu = self._kette()
+        self.assertTrue(neu.pruefe())
+        with self.assertRaises(ValueError):
+            neu.vorgang_out(1, Fraction(1))
+
+    def test_veralteter_schreiber_ueberschreibt_keine_neueren_vorgaenge(self):
+        erste = self._kette()
+        erste.vorgang_out(1, Fraction(5))
+        erste._speichere()
+        zweite = self._kette()
+        zweite.vorgang_out(2, Fraction(1))
+        erste.vorgang_out(3, Fraction(1))
+        erste._speichere()
+        with self.assertRaisesRegex(ValueError, "zwischenzeitlich geändert"):
+            zweite._speichere()
+        geladen = self._kette()
+        self.assertEqual(geladen.pruefe(), [])
+        self.assertEqual(geladen.status()["vorgaenge"], 2)
 
     def test_regel_3_verletzt_wird_gemeldet(self):
         k = self._kette()

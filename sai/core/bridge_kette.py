@@ -1,4 +1,4 @@
-"""Bridge-Kette — der erste ECHTE Bridge-Vorgang, verkettet und nachweisbar.
+"""Lokale Bridge-Simulation als hashverkettetes Register; keine On-chain-Transaktionen.
 
 Satzgetreu (ReadyPlayerOneTON-SAI.md, REGEL 1–5):
   REGEL 1: jede Bewegung SAI 0 → SAI 10 wird auf SAI 0 GELOCKT (nie verbrannt)
@@ -7,15 +7,15 @@ Satzgetreu (ReadyPlayerOneTON-SAI.md, REGEL 1–5):
   REGEL 4: SAI 9 und SAI 10 werden nicht gepaart
   REGEL 5: nur SAI 0–8 werden gepaart (18 Paare)
 
-Die Kette lebt in bridge/REGISTER.json — außerhalb von GitHub nachweisbar,
-SHA-256-verkettet ab Genesis (nummer 0, "Genesis — 0 Vorgänge"), dual
-verschränkt mit den Historie-Ketten: der Vorgang läuft auf SAI 0 (Lock) und
-wird auf SAI 10 abgebildet, gleichzeitig, parallel.
+Das lokale Register `bridge/REGISTER.json` ist ab Genesis SHA-256-verkettet.
+Die Einträge simulieren Locks und Abbildungen; sie belegen weder Transaktionen
+auf TON noch einen tatsächlichen Gegenwert oder eine externe Bestätigung.
 """
 
 import hashlib
 import json
 import os
+import tempfile
 from datetime import datetime, timezone
 from fractions import Fraction
 
@@ -40,15 +40,60 @@ class BridgeKette:
         self.pfad = os.path.join(wurzel, REGISTER_ORDNER, REGISTER_DATEI)
         self.bridge = Bridge()
         self.bloecke: list[dict] = []
+        self._datei_hash: str | None = None
 
     def lade(self) -> list[dict]:
+        if self.bloecke:
+            return self.bloecke
         if os.path.exists(self.pfad):
-            with open(self.pfad, encoding="utf-8") as d:
-                daten = json.load(d)
-            self.bloecke = daten.get("bloecke", [])
-        elif not self.bloecke:
-            self.bloecke = [self._genesis()]
+            with open(self.pfad, "rb") as d:
+                roh = d.read()
+            daten = json.loads(roh)
+            if not isinstance(daten, dict):
+                raise ValueError("Bridge-Register ist kein Objekt")
+            bloecke = daten.get("bloecke")
+            datei_hash = hashlib.sha256(roh).hexdigest()
+        else:
+            bloecke = [self._genesis()]
+            datei_hash = None
+        bridge = self._replay(bloecke)
+        self.bloecke = bloecke
+        self.bridge = bridge
+        self._datei_hash = datei_hash
         return self.bloecke
+
+    def _replay(self, bloecke: object) -> Bridge:
+        if not isinstance(bloecke, list) or not bloecke or len(bloecke) > MAX_VORGAENGE:
+            raise ValueError("Bridge-Register hat eine ungültige Blockliste")
+        if bloecke[0] != self._genesis():
+            raise ValueError("Bridge-Genesis ist ungültig")
+        bridge = Bridge()
+        for nr, block in enumerate(bloecke[1:], 1):
+            try:
+                if not isinstance(block, dict):
+                    raise ValueError("Block ist kein Objekt")
+                if block["nummer"] != nr or block["vorher_hash"] != bloecke[nr - 1]["hash"]:
+                    raise ValueError("Nummer oder Verkettung falsch")
+                if block["hash"] != _sha({k: v for k, v in block.items() if k != "hash"}):
+                    raise ValueError("Hash falsch")
+                coin_text = block["coin"]
+                if not isinstance(coin_text, str) or coin_text not in tuple(f"SAI {k}" for k in range(10)):
+                    raise ValueError("Coin ungültig")
+                coin = int(coin_text[4:])
+                menge = Fraction(block["menge"])
+                if block["richtung"] == "out":
+                    bridge.bridge_out(coin, menge)
+                elif block["richtung"] == "in":
+                    bridge.bridge_in(coin, menge)
+                else:
+                    raise ValueError("Richtung ungültig")
+                if (block["vorgaenge"] != bridge.vorgaenge or
+                        Fraction(block["locked"]) != bridge.locked_gesamt() or
+                        Fraction(block["abbildung"]) != bridge.abbildung_gesamt()):
+                    raise ValueError("Gespeicherter Zustand stimmt nicht mit den Vorgängen überein")
+            except (KeyError, TypeError, ValueError, ArithmeticError) as fehler:
+                raise ValueError(f"Bridge-Block {nr}: {fehler}") from fehler
+        return bridge
 
     def _genesis(self) -> dict:
         block = {
@@ -66,9 +111,35 @@ class BridgeKette:
         return block
 
     def _speichere(self) -> None:
-        os.makedirs(os.path.join(self.wurzel, REGISTER_ORDNER), exist_ok=True)
-        with open(self.pfad, "w", encoding="utf-8") as d:
-            json.dump({"bloecke": self.bloecke}, d, ensure_ascii=False, indent=1, sort_keys=True)
+        fehler = self.pruefe()
+        if fehler:
+            raise ValueError("; ".join(fehler))
+        ordner = os.path.join(self.wurzel, REGISTER_ORDNER)
+        os.makedirs(ordner, exist_ok=True)
+        sperre = os.path.join(ordner, ".bridge-lock")
+        try:
+            os.mkdir(sperre)
+        except FileExistsError as fehler_sperre:
+            raise ValueError("Bridge-Register gesperrt oder Sperre nach Abbruch verblieben") from fehler_sperre
+        temp_pfad = None
+        try:
+            try:
+                with open(self.pfad, "rb") as datei:
+                    aktuell = hashlib.sha256(datei.read()).hexdigest()
+            except FileNotFoundError:
+                aktuell = None
+            if aktuell != self._datei_hash:
+                raise ValueError("Bridge-Register wurde zwischenzeitlich geändert; Vorgang nicht gespeichert")
+            roh = json.dumps({"bloecke": self.bloecke}, ensure_ascii=False, indent=1, sort_keys=True).encode("utf-8")
+            with tempfile.NamedTemporaryFile(dir=ordner, prefix=".bridge-", delete=False) as datei:
+                temp_pfad = datei.name
+                datei.write(roh)
+            os.replace(temp_pfad, self.pfad)
+            self._datei_hash = hashlib.sha256(roh).hexdigest()
+        finally:
+            if temp_pfad and os.path.exists(temp_pfad):
+                os.unlink(temp_pfad)
+            os.rmdir(sperre)
 
     def _haenge_an(self, richtung: str, coin: int, menge: Fraction) -> dict:
         if len(self.bloecke) >= MAX_VORGAENGE:
@@ -92,31 +163,38 @@ class BridgeKette:
     def vorgang_out(self, coin: int, menge: Fraction) -> dict:
         """REGEL 1 + 3: Lock auf SAI 0, 1:1-Abbildung auf SAI 10 — als Block."""
         self.lade()
+        if len(self.bloecke) >= MAX_VORGAENGE:
+            raise ValueError(f"Kette voll (MAX_VORGAENGE={MAX_VORGAENGE})")
+        fehler = self.pruefe()
+        if fehler:
+            raise ValueError("; ".join(fehler))
         self.bridge.bridge_out(coin, menge)
         return self._haenge_an("out", coin, menge)
 
     def vorgang_in(self, coin: int, menge: Fraction) -> dict:
         """REGEL 2: Rückweg nur bei bestätigtem Gegenwert — als Block."""
         self.lade()
+        if len(self.bloecke) >= MAX_VORGAENGE:
+            raise ValueError(f"Kette voll (MAX_VORGAENGE={MAX_VORGAENGE})")
+        fehler = self.pruefe()
+        if fehler:
+            raise ValueError("; ".join(fehler))
         self.bridge.bridge_in(coin, menge)
         return self._haenge_an("in", coin, menge)
 
     def pruefe(self) -> list[str]:
         """Verkettung + REGEL 3 (Abbildung ≡ Locks 1:1) — Nachweis."""
         fehler: list[str] = []
-        self.lade()
-        if self.bloecke[0]["vorher_hash"] != GENESIS_HASH:
-            fehler.append("Kette beginnt nicht an der Genesis (0*64)")
-        for nr, block in enumerate(self.bloecke):
-            if block["nummer"] != nr:
-                fehler.append(f"Block {nr}: Nummer {block['nummer']} falsch")
-            ohne = {k: v for k, v in block.items() if k != "hash"}
-            if _sha(ohne) != block["hash"]:
-                fehler.append(f"Block {nr}: Hash falsch")
-            if nr and block["vorher_hash"] != self.bloecke[nr - 1]["hash"]:
-                fehler.append(f"Block {nr}: Verkettung gebrochen")
+        try:
+            replay = self._replay(self.lade())
+        except (ValueError, OSError) as fehler_laden:
+            return [str(fehler_laden)]
         if not self.bridge.ist_abbildung_treu():
             fehler.append("REGEL 3 verletzt: Abbildung ≠ Locks")
+        if (self.bridge.vorgaenge != replay.vorgaenge or
+                any(self.bridge.locks(k) != replay.locks(k) or
+                    self.bridge.abbildung(k) != replay.abbildung(k) for k in range(10))):
+            fehler.append("Bridge-Zustand stimmt nicht mit dem Register überein")
         return fehler
 
     def status(self) -> dict:
@@ -142,7 +220,7 @@ class BridgeKette:
         }
 
     def erster_echter_vorgang(self) -> dict:
-        """Der ERSTE echte Bridge-Vorgang: 1u SAI 0 (Genesis-Menge) wird auf
+        """Erster simulierter Bridge-Vorgang: 1u SAI 0 (Genesis-Menge) wird auf
         SAI 0 gelockt und 1:1 auf SAI 10 abgebildet (REGEL 1 + 3) — idempotent:
         läuft nur, wenn die Kette noch bei Genesis steht."""
         self.lade()

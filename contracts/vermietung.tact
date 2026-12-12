@@ -61,6 +61,8 @@ contract SaiVermietung {
 
     receive(msg: Miete) {
         require(msg.modus >= MODUS_ALLES_HALTER && msg.modus <= MODUS_50_50, "Modus ungueltig (100|100|50/50)");
+        require(msg.zellen > 0 && msg.tage > 0, "Zellen und Tage muessen groesser als 0 sein");
+        require(context().value >= self.mieteProCellTag * msg.zellen * msg.tage, "Nachrichtenwert unter Miete");
         let id: Int = self.naechsteMietId;
         self.naechsteMietId = id + 1;
         self.vertraege.set(id, MietVertrag{

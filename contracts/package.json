@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "scripts": {
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "devDependencies": {
+    "@tact-lang/compiler": "1.6.13",
+    "@ton/core": "0.63.1",
+    "@ton/sandbox": "0.45.0",
+    "tsx": "4.23.0"
+  }
+}

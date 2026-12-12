@@ -50,6 +50,15 @@
   .gateKarte { background: linear-gradient(180deg, rgba(0,152,234,.06), rgba(0,0,0,0) 45%), var(--karte); border: 1px solid var(--linie); border-radius: 14px; box-shadow: 0 0 70px rgba(0,152,234,.18); padding: 2rem 1.75rem; max-width: 600px; width: 100%; }
   .gateKarte .schloss { font-size: 1.9rem; color: var(--akzent); }
   .kompakt { padding: .9rem 1.25rem; }
+  .portal-nav { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.5rem; }
+  .portal-nav a, .portal-link { display: inline-block; border: 1px solid var(--akzent); border-radius: 8px; padding: .35rem .8rem; }
+  .portal-nav a[aria-current="page"] { background: var(--akzent); color: #04121d; }
+  .balance { text-align: center; padding: 1rem; }
+  .balance strong { display: block; font-size: 1.8rem; color: var(--akzent2); overflow-wrap: anywhere; }
+  textarea { width: 100%; min-height: 7rem; font: inherit; color: var(--fg); background: var(--tiefe); border: 1px solid var(--linie); border-radius: 8px; padding: .6rem; }
+  .chat-nachricht { white-space: pre-wrap; overflow-wrap: anywhere; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -83,6 +92,125 @@
   </div>
 </header>
 
+<nav class="portal-nav" aria-label="SAI Navigation">
+  <a href="#dashboard" data-page-link="dashboard">Übersicht</a>
+  <a href="#profil" data-page-link="profil">Profil</a>
+  <a href="#wallet" data-page-link="wallet">Wallet</a>
+  <a href="#ki-chat" data-page-link="ki-chat">KI Chat</a>
+  <a href="#dex" data-page-link="dex">DEX</a>
+</nav>
+
+<div id="portal">
+  <section id="profil" data-page hidden>
+    <h2>Profil</h2>
+    <p>Verbundene TON-Adresse: <code data-wallet-address>Keine Wallet verbunden</code></p>
+    <p class="status">Die Wallet-Verbindung ist kein verifizierter Login und verknüpft kein GitHub-Konto.</p>
+    <a class="portal-link" href="#einstellungen">Einstellungen</a>
+  </section>
+  <section id="einstellungen" data-page hidden>
+    <h2>Einstellungen</h2>
+    <p>Die Verbindung kann oben über „Trennen“ beendet werden. GitHub-Login und persönliche Einstellungen sind noch nicht verfügbar.</p>
+    <a class="portal-link" href="#profil">Zurück zum Profil</a>
+  </section>
+  <section id="wallet" data-page hidden>
+    <h2>Wallet</h2>
+    <div class="balance">
+      <span class="status">TON-Guthaben (kein Gesamtwert aller Netzwerke)</span>
+      <strong id="tonBalance">Nicht geladen</strong>
+      <button id="balanceLaden" type="button">TON-Guthaben laden</button>
+      <div id="balanceStatus" class="status" role="status">Abfrage über TonAPI; dabei wird deine Wallet-Adresse an TonAPI gesendet.</div>
+    </div>
+    <div class="zeile">
+      <a class="portal-link" href="#senden">Senden</a>
+      <a class="portal-link" href="#dex">Swap</a>
+      <a class="portal-link" href="#empfangen">Empfangen</a>
+      <a class="portal-link" href="#qr-scannen">QR-Code scannen</a>
+    </div>
+    <p class="status">TON kann über die verbundene Wallet gesendet werden. Interne Swaps sind noch nicht implementiert.</p>
+    <div class="zahlen">
+      <div class="zahl"><strong>SAI Netz</strong><div class="status">Kein bestätigter Kontostand oder handelbarer Pool angebunden.</div></div>
+      <div class="zahl"><strong>TON und Jettons</strong>
+        <p class="status">TonAPI erhält bei dieser Abfrage deine Wallet-Adresse. Namen und Symbole können gefälscht sein; prüfe die Master-Adresse unabhängig.</p>
+        <button id="jettonsLaden" type="button" disabled>Jettons laden</button>
+        <div id="jettonsStatus" class="status" role="status">Nicht geladen</div>
+        <div id="jettonsListe"></div>
+      </div>
+      <div class="zahl"><strong>GitHub</strong><div class="status">Keine Währung, Tokenisierung oder Kontoverknüpfung verfügbar.</div></div>
+    </div>
+  </section>
+  <section id="qr-scannen" data-page hidden>
+    <h2>TON-Adresse scannen</h2>
+    <p>Nur reine TON-Wallet-Adressen werden übernommen. Die Kamera wird erst nach deinem Klick eingeschaltet; der Scan sendet keine Transaktion und füllt keinen Betrag aus.</p>
+    <button id="qrStart" type="button">Kamera starten</button>
+    <button id="qrStop" type="button" disabled>Kamera stoppen</button>
+    <a class="portal-link" href="#wallet">Zurück</a>
+    <video id="qrVideo" playsinline muted hidden style="width:100%; max-width:32rem; margin-top:1rem"></video>
+    <div id="qrStatus" class="status" role="status">Kamera ist ausgeschaltet.</div>
+  </section>
+  <section id="senden" data-page hidden>
+    <h2>TON senden</h2>
+    <p>Die Transaktion wird in deiner verbundenen Wallet angezeigt und muss dort bestätigt werden. Netzwerk, Adresse, Betrag und Gebühren vor der Bestätigung prüfen; Überweisungen können nicht rückgängig gemacht werden.</p>
+    <label for="sendAdresse">Empfänger (TON-Adresse, 48 Zeichen)</label>
+    <input id="sendAdresse" type="text" autocomplete="off" spellcheck="false" maxlength="48">
+    <label for="sendBetrag">Betrag in TON (maximal 9 Nachkommastellen)</label>
+    <input id="sendBetrag" type="text" inputmode="decimal" autocomplete="off" placeholder="0.1">
+    <div class="zeile"><button id="sendStart" type="button" disabled>Hier mit TonConnect prüfen</button>
+      <button id="sendExtern" type="button" disabled>Extern mit Tonkeeper öffnen (Mainnet)</button>
+      <a class="portal-link" href="#wallet">Zurück</a></div>
+    <p class="status">Die externe Auswahl verlässt SAI und übermittelt Empfänger und Betrag an Tonkeeper. Beide Wege benötigen eine Bestätigung in der Wallet.</p>
+    <div id="sendStatus" class="status" role="status">Bitte Wallet verbinden.</div>
+  </section>
+  <section id="empfangen" data-page hidden>
+    <h2>TON empfangen</h2>
+    <p>Verbundene Adresse: <code data-wallet-address>Keine Wallet verbunden</code></p>
+    <p class="status">Prüfe Adresse und Netzwerk in deiner Wallet. Ein QR-Code wird hier noch nicht erzeugt.</p>
+    <a class="portal-link" href="#wallet">Zurück zur Wallet</a>
+  </section>
+  <section id="ki-chat" data-page hidden>
+    <h2>SAI KI Chat</h2>
+    <label for="chatAnbieter">KI auswählen</label>
+    <select id="chatAnbieter"><option value="lokal">Lokal: Ollama</option><option value="tgram">Extern: TGRAM Copilot (Gast)</option></select>
+    <p>Ollama nutzt deinen lokalen Dienst; bei Cloud-Modellen kann Ollama Daten weiterleiten. TGRAM erhält die Nachricht und den bisherigen Gesprächsverlauf und kann Drittanbieter verwenden. Keine Zugangsdaten oder privaten Inhalte senden.</p>
+    <p>Kein automatischer Dateizugriff oder Schreibzugriff; Ausgaben vor Verwendung prüfen. Die TGRAM-Gastverbindung ist keine Wallet- oder Telegram-Anmeldung.</p>
+    <label for="chatModell">Lokal installiertes Ollama-Modell</label>
+    <input id="chatModell" type="text" value="qwen2.5-coder:7b" maxlength="120">
+    <div id="chatVerlauf" aria-live="polite"></div>
+    <label for="chatText">Nachricht oder Code</label>
+    <textarea id="chatText" maxlength="16000"></textarea>
+    <div class="zeile"><button id="chatSenden" type="button" disabled>Nachricht senden</button>
+      <button id="chatLeeren" type="button">Gespräch löschen</button></div>
+    <p class="status" id="chatStatus" role="status">Lokaler Chat ist auf dieser Seite nicht verfügbar. Starte <code>python -m sai chat-server</code> und öffne die angezeigte lokale Adresse.</p>
+    <p class="status">GitHub-Anmeldung, automatische Repo-Bearbeitung und ein SAI-Cloud-Kontingent sind nicht implementiert. Die Motor-Blöcke führen keine KI-Inferenz aus.</p>
+    <p><a href="https://github.com/RFOF-NETWORK/SAI" target="_blank" rel="noopener noreferrer">SAI-Repository auf GitHub öffnen</a></p>
+  </section>
+  <section id="dex" data-page hidden>
+    <h2>DEX</h2>
+    <div class="zeile" aria-label="DEX-Netz auswählen">
+      <button type="button" data-market="sai">SAI</button>
+      <button type="button" data-market="ton">TON</button>
+      <button type="button" data-market="github">GitHub</button>
+    </div>
+    <div id="markt-sai" data-market-panel>
+      <h3>SAI Netz</h3>
+      <p>Kein geprüfter interner Pool, Live-Kurs oder Handel angebunden. Die im Repository beschriebenen SAI 0–8 sind keine verifizierten Handelsmärkte.</p>
+    </div>
+    <div id="markt-ton" data-market-panel hidden>
+      <h3>TON</h3>
+      <p>Externe Handelsplätze separat öffnen. Ob ein SAI-Paar und ausreichende Liquidität existieren, ist hier nicht geprüft.</p>
+      <div class="zeile">
+        <a class="portal-link" href="https://app.ston.fi/swap" target="_blank" rel="noopener noreferrer">STON.fi öffnen</a>
+        <a class="portal-link" href="https://app.dedust.io/swap" target="_blank" rel="noopener noreferrer">DeDust öffnen</a>
+      </div>
+    </div>
+    <div id="markt-github" data-market-panel hidden>
+      <h3>GitHub</h3>
+      <p>GitHub ist kein Handelsnetzwerk. Statistiken und Handel sind nicht angebunden.</p>
+    </div>
+    <p class="status">Charts, Kauf, Verkauf und Futures sind hier nicht implementiert. Jeder Handel kann Verluste verursachen; KI garantiert keinen Gewinn oder Verlustschutz.</p>
+  </section>
+</div>
+
+<div id="dashboard" data-page>
 <!-- ═════════════ MOTOR-LIVE-RECHNER ═════════════ -->
 <section>
   <h2>Dualer paralleler Motor — LIVE-Rechner (REWARD ⟷ MENGE)</h2>
@@ -141,7 +269,7 @@
 
 <!-- ═════════════ BRIDGE LIVE ═════════════ -->
 <section>
-  <h2>Bridge SAI 0 ⟷ SAI 10 — Live-Register (echte Blöcke, nicht Text)</h2>
+  <h2>Bridge SAI 0 ⟷ SAI 10 — lokales Register (Simulation)</h2>
   <div class="zahlen">
     <div class="zahl"><div class="l">Vorgänge in bridge/REGISTER.json (SAH-256-Kette)</div><div class="w" id="bridgeBloecke">…</div></div>
     <div class="zahl"><div class="l">Regel</div><div class="w">Lock statt Burning</div></div>
@@ -149,7 +277,7 @@
     <div class="zahl"><div class="l">Paarung</div><div class="w">nur SAI 0–8 → 18 Paare</div></div>
   </div>
   <div class="status" id="bridgeStatus">Lade Register … (live von dieser Seite, offline-fähig mit Hinweis)</div>
-  <div class="unter">Regeln 1–5: Lock statt Burning · Rückweg nur bei bestätigtem Gegenwert · SAI 10 ohne eigenen Supply (reine 1:1-Abbildung) · SAI 9/10 nicht gepaart · nur SAI 0–8 → 18 Paare.</div>
+  <div class="unter">Das Register simuliert Regeln 1–5; es belegt weder einen On-chain-Lock noch einen Gegenwert oder eine Transaktion.</div>
 </section>
 
 <!-- ═════════════ TON-VIEWER-SCAN ═════════════ -->
@@ -218,6 +346,7 @@
   <h2>Widerstand mir zu Ehren — Futures Trading, TON verschränkt zu TRON/USDT</h2>
   <p class="unter" style="margin:0">Der Owner hat Futures Trading in TON verschränkt zu TRON und USDT vollzogen — zu sehen vor allen Dingen in Tonkeeper: <a href="https://app.keeperwallet.com/r/TB8UBJJH" rel="noopener">app.keeperwallet.com/r/TB8UBJJH</a></p>
 </section>
+</div>
 
 <footer>
   <div>SAI — stdlib-only, offline-fähig, serverless · Dauerlauf autonom via GitHub Actions (Cron alle 6 h) · Historie dual parallel: TON ⟷ GitHub · Kein Burning. Supply fällt nie.</div>
@@ -227,6 +356,10 @@
 </div>
 
 <script src="vendor/tonconnect-ui.min.js"></script>
+<script src="portal.js" defer></script>
+<script src="chat.js" defer></script>
+<script src="wallet-transfer.js" defer></script>
+<script src="qr-scan.js" defer></script>
 <script>
 "use strict";
 
@@ -468,8 +601,8 @@ function startLive() {
       var bloecke = (reg.bloecke || reg.blocks || []).length;
       document.getElementById("bridgeBloecke").textContent = bloecke;
       var letzter = (reg.bloecke || reg.blocks || [])[bloecke - 1] || {};
-      document.getElementById("bridgeStatus").innerHTML =
-        '<span class="ok">LIVE:</span> ' + bloecke + " Block/Blöcke · letzter: " +
+      document.getElementById("bridgeStatus").textContent =
+        "Lokales Register: " + bloecke + " Block/Blöcke · letzter: " +
         (letzter.id || letzter.hash || "Genesis-Bereitschaft");
     })
     .catch(function () {
