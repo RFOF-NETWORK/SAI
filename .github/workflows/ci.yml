@@ -40,7 +40,7 @@ jobs:
         run: python3 -m unittest discover -s tests -v
 
       - name: TonConnect und Portal prüfen
-        run: node --test tests/test_wallet_ui.js tests/test_portal.js tests/test_wallet_transfer.js tests/test_chat.js
+        run: node --test tests/test_wallet_ui.js tests/test_portal.js tests/test_wallet_transfer.js tests/test_chat.js tests/test_qr_scan.js
 
       - name: Deep-Secure-Abgleich (LINT + TEST + gesendet/ 1:1)
         run: python3 -m sai scan

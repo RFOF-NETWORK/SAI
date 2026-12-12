@@ -17,6 +17,7 @@ ASSETS = {
     "/portal.js": "portal.js",
     "/chat.js": "chat.js",
     "/wallet-transfer.js": "wallet-transfer.js",
+    "/qr-scan.js": "qr-scan.js",
     "/vendor/tonconnect-ui.min.js": "vendor/tonconnect-ui.min.js",
     "/tonconnect-manifest.json": "tonconnect-manifest.json",
     "/tonconnect-icon.png": "tonconnect-icon.png",

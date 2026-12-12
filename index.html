@@ -124,14 +124,28 @@
       <a class="portal-link" href="#senden">Senden</a>
       <a class="portal-link" href="#dex">Swap</a>
       <a class="portal-link" href="#empfangen">Empfangen</a>
-      <button type="button" disabled>QR-Code scannen</button>
+      <a class="portal-link" href="#qr-scannen">QR-Code scannen</a>
     </div>
-    <p class="status">TON kann über die verbundene Wallet gesendet werden. QR-Scanner und interne Swaps sind noch nicht implementiert.</p>
+    <p class="status">TON kann über die verbundene Wallet gesendet werden. Interne Swaps sind noch nicht implementiert.</p>
     <div class="zahlen">
       <div class="zahl"><strong>SAI Netz</strong><div class="status">Kein bestätigter Kontostand oder handelbarer Pool angebunden.</div></div>
-      <div class="zahl"><strong>TON</strong><div class="status">Das native TON-Guthaben kann oben abgefragt werden. Jettons sind noch nicht angebunden.</div></div>
+      <div class="zahl"><strong>TON und Jettons</strong>
+        <p class="status">TonAPI erhält bei dieser Abfrage deine Wallet-Adresse. Namen und Symbole können gefälscht sein; prüfe die Master-Adresse unabhängig.</p>
+        <button id="jettonsLaden" type="button" disabled>Jettons laden</button>
+        <div id="jettonsStatus" class="status" role="status">Nicht geladen</div>
+        <div id="jettonsListe"></div>
+      </div>
       <div class="zahl"><strong>GitHub</strong><div class="status">Keine Währung, Tokenisierung oder Kontoverknüpfung verfügbar.</div></div>
     </div>
+  </section>
+  <section id="qr-scannen" data-page hidden>
+    <h2>TON-Adresse scannen</h2>
+    <p>Nur reine TON-Wallet-Adressen werden übernommen. Die Kamera wird erst nach deinem Klick eingeschaltet; der Scan sendet keine Transaktion und füllt keinen Betrag aus.</p>
+    <button id="qrStart" type="button">Kamera starten</button>
+    <button id="qrStop" type="button" disabled>Kamera stoppen</button>
+    <a class="portal-link" href="#wallet">Zurück</a>
+    <video id="qrVideo" playsinline muted hidden style="width:100%; max-width:32rem; margin-top:1rem"></video>
+    <div id="qrStatus" class="status" role="status">Kamera ist ausgeschaltet.</div>
   </section>
   <section id="senden" data-page hidden>
     <h2>TON senden</h2>
@@ -345,6 +359,7 @@
 <script src="portal.js" defer></script>
 <script src="chat.js" defer></script>
 <script src="wallet-transfer.js" defer></script>
+<script src="qr-scan.js" defer></script>
 <script>
 "use strict";
 

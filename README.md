@@ -17,6 +17,9 @@ Wallet, KI-Chat und DEX innerhalb derselben TonConnect-Sitzung. Nach ausdrückli
 Klick fragt die Wallet das native TON-Guthaben über TonAPI ab; dabei wird die
 verbundene Adresse an TonAPI übertragen. Mainnet und Testnet werden getrennt
 abgefragt. Die Anzeige ist weder ein Eigentumsnachweis noch eine Gesamtbewertung.
+Eine gesonderte Abfrage zeigt TonAPI-Jetton-Guthaben und Master-Adressen; Namen
+und Symbole sind nicht verifiziert, können gefälscht sein und belegen keine
+Liquidität. Es werden keine Preise oder aufsummierten Werte behauptet.
 
 Native TON können innerhalb des Portals über TonConnect an eine gültige
 netzwerkspezifische TON-Adresse gesendet werden; die verbundene Wallet muss
@@ -24,9 +27,18 @@ die Transaktion bestätigen. Alternativ öffnet ein separater Button dieselben
 Empfänger- und Betragsdaten extern in Tonkeeper (nur Mainnet). Ein erfolgreicher Wallet-Dialog ist noch kein
 Nachweis einer On-chain-Bestätigung. STON.fi und DeDust öffnen ihre eigenen Handelsoberflächen; ein SAI-Pool, seine
 Liquidität und ein Tausch SAI↔TON werden hier nicht bestätigt. Die vorhandenen
-Pool-Contracts sind nicht produktionsreif. QR-Scanner, Jetton-Guthaben,
-interner Handel, Futures, GitHub-Login und Repo-Bearbeitung sind nicht implementiert. KI kann keine verlustfreien
+Pool-Contracts sind nicht produktionsreif. Interner Handel, Futures,
+GitHub-Login und Repo-Bearbeitung sind nicht implementiert. KI kann keine verlustfreien
 Geschäfte garantieren.
+
+Der QR-Scanner nutzt nur nach ausdrücklichem Start die Kamera und die
+`BarcodeDetector`-API des Browsers. Er übernimmt ausschließlich reine
+TON-Adressen, löscht einen eventuell eingetragenen Betrag und löst keine
+Transaktion aus. Zahlungslinks mit Betrag oder Zusatzdaten werden abgelehnt.
+Adresse und Netzwerk werden beim Senden erneut geprüft. Nicht alle Browser
+unterstützen die API; dort bleibt die manuelle Adresseingabe verfügbar. Beim
+Verlassen der Ansicht, Trennen der Wallet oder Ausblenden der Seite wird die
+Kamera gestoppt.
 
 Für den **lokalen Ollama-Chat** zunächst Ollama starten und ein Modell
 installieren (z. B. `ollama pull qwen2.5-coder:7b`). Danach im Repository
