@@ -50,6 +50,7 @@ from sai.core.ui import ANSICHTEN, alle_ansichten, ansicht
 from sai.core.charts import ChartRegistry
 from sai.core.tesserakt import kollaps_fixpunkt, zeichnen
 from sai.core.api_server import BIND_HOST, api_server_erzeugen
+from sai.core import autopilot as autop
 
 
 def cmd_status(_args) -> int:
@@ -118,6 +119,23 @@ def cmd_improve(args) -> int:
         print("  -", p)
     if not args.anwenden:
         print("Zum Anwenden: python -m sai improve --anwenden (FIX: falsch → weg → richtig)")
+    return 0
+
+
+def cmd_auto(args) -> int:
+    ap = autop.Autopilot(wurzel=args.wurzel, zyklen=args.zyklen, batch=args.batch)
+    if args.trocken:
+        paare = ap.scan()
+        print(f"KI-Autopilot Trockenlauf: {len(paare)} Kombination(en) geplant (nichts gebaut):")
+        for a, b in paare:
+            print("  -", autop.modul_name(a, b))
+        print("Bau-Regeln: " + " · ".join(autop.BAU_REGELN))
+        return 0
+    bericht = ap.lauf()
+    print(f"KI-Autopilot: {len(bericht['gebaut'])} Kombi-Modul(e) gebaut (parallel, abhängig, gebatcht).")
+    for name in bericht["gebaut"]:
+        print("  +", name)
+    print("Tagebuch: bautagebuch.md · Registry: sai/core/kombi/INDEX.json (nie wieder anfassen)")
     return 0
 
 
@@ -329,6 +347,12 @@ def main(argv=None) -> int:
     p_api = unter.add_parser("api", help="HTTP-API nach api_endpoints.md — NUR 127.0.0.1 (Loopback)")
     p_api.add_argument("--port", type=int, default=0)
     p_api.set_defaults(func=cmd_api)
+    p_auto = unter.add_parser("auto", help="KI-Autopilot: autonom weiterbauen in Abwesenheit (Bau-Regeln, gebatcht)")
+    p_auto.add_argument("--zyklen", type=int, default=1)
+    p_auto.add_argument("--batch", type=int, default=4)
+    p_auto.add_argument("--wurzel", default=".")
+    p_auto.add_argument("--trocken", action="store_true", help="nur planen, nichts bauen")
+    p_auto.set_defaults(func=cmd_auto)
 
     args = parser.parse_args(argv)
     return args.func(args)

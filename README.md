@@ -1,6 +1,6 @@
 # SAI — Super Autonomous Intelligence
 
-![Dateien](https://img.shields.io/badge/Dateien-116-blue)
+![Dateien](https://img.shields.io/badge/Dateien-125-blue)
 ![Umfang](https://img.shields.io/badge/Umfang-~3_MB-informational)
 ![Hash](https://img.shields.io/badge/Git-SHA_256-8A2BE2)
 ![Status](https://img.shields.io/badge/Motor-geschlossen_·_dual_·_parallel_·_fertig-brightgreen)
@@ -32,7 +32,8 @@
 | 15 | [alle_ascii_grafiken_sammlung.md](alle_ascii_grafiken_sammlung.md) · [vollstaendige_sammlung.md](vollstaendige_sammlung.md) | N33 (ASCII-Grafiken-Sammlung) + N34 (die vollständige aktuelle Nachricht) |
 | 16 | [contracts/](contracts/) | **Tact-Contracts (Schicht 1, fremd)** 1:1 nach ReadyPlayerOneTON-SAI.md: Jetton Master/Wallet (TEP-74, Custom 8×12,5%-Split), Bridge (SAI 10), 18 Pairs + LP, Vermietung (100\|100\|50/50), CELL (decimals 9), SAI-0 Zell-Token (decimals 44) |
 | 16 | [umsetzung.md](umsetzung.md) | **Umsetzungs-Matrix** — jede Spec ↔ Code-Modul, 1:1 abgeglichen |
-| 17 | [ReadyPlayerOneTON-SAI.md](ReadyPlayerOneTON-SAI.md) | **Master-Spec** — Side Chain Logik (SAI 0 ↔ SAI 10 auf TON) · Jettons (TEP-74) · Cell-Token mit Haltung/Anwendung/Vermietung/Remieten/Revermiete |
+| 17 | [bautagebuch.md](bautagebuch.md) | **KI-Autopilot-Bautagebuch** — autonom gebaute Kombi-Module (`python -m sai auto`), Bau-Regeln, INDEX-Registry |
+| 18 | [ReadyPlayerOneTON-SAI.md](ReadyPlayerOneTON-SAI.md) | **Master-Spec** — Side Chain Logik (SAI 0 ↔ SAI 10 auf TON) · Jettons (TEP-74) · Cell-Token mit Haltung/Anwendung/Vermietung/Remieten/Revermiete |
 
 ---
 
@@ -120,6 +121,12 @@
 │   │   ├── datenbank.py
 │   │   ├── jettons.py
 │   │   ├── ki_rate_engine.py
+│   │   ├── kombi/
+│   │   │   ├── __init__.py
+│   │   │   ├── INDEX.json
+│   │   │   ├── kombi_ki_rate_engine__menge_engine.py
+│   │   │   ├── kombi_ki_rate_engine__reward_engine.py
+│   │   │   └── kombi_menge_engine__reward_engine.py
 │   │   ├── konstanten.py
 │   │   ├── lock_manager.py
 │   │   ├── menge_engine.py
@@ -137,6 +144,7 @@
 │   ├── __main__.py
 │   └── ports.py
 ├── tests/
+│   ├── test_autopilot.py
 │   ├── test_cell_cloud.py
 │   ├── test_contracts.py
 │   ├── test_fertigstellung.py
@@ -156,6 +164,7 @@
 ├── README.md
 ├── ReadyPlayerOneTON-SAI.md
 ├── alle_ascii_grafiken_sammlung.md
+├── bautagebuch.md
 ├── cell_cloud.md
 ├── dual_abhaengigkeit.md
 ├── fullstack_repo.md
@@ -246,6 +255,8 @@ Die .md-Spezifikation ist umgesetzt als Python-Paket (`sai/`) — **Stdlib-only*
 | [pyproject.toml](pyproject.toml) · [LICENSE](LICENSE) | Paket (Stdlib-only, `sai`-Befehl) · universal-urheberrechtlich, alle Rechte vorbehalten |
 | [umsetzung.md](umsetzung.md) | Die Spec↔Code-Matrix — was wo 1:1 umgesetzt ist |
 | `sai/core/abgleich.py` | Deep-Secure-Abgleichs-Scanning — SHA-256-Inventar, LINT, Spec-Tests, 1:1 — gebatcht, 8 Threads |
+| `sai/core/autopilot.py` | **KI-Autopilot**: scan → plan (deterministisch) → baue (parallel, gebatcht) → heile → protokoll · Bau-Regeln · INDEX-Registry |
+| `sai/core/kombi/` | Autonom gebaute Kombi-Module mit echten Identitäten: M(t) = ∏r(i) · r(t+1)−r(t) = b(t) · b(t+1)−b(t) = b²(t) |
 | `sai/ports.py` + `sai/adapters/` | Ports (eigen ⟷ fremd) + Adapter (lokal offline-first) |
 | `sai/__main__.py` | Ein CLI-Artefakt (Viele Dateien, ein CLI) |
 
