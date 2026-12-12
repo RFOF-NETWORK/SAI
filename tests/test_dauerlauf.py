@@ -278,6 +278,7 @@ class BindungTest(unittest.TestCase):
                 "side_chain_bridge",
                 "bridge_kette",
                 "eigentuemer",
+                "telegram_bot",
                 "historie",
                 "verzahnung",
                 "seiten_status",

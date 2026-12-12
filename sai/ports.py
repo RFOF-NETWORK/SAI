@@ -49,3 +49,15 @@ class KIPort(ABC):
     @abstractmethod
     def verbessere(self, text: str) -> str:
         ...
+
+
+class BotPort(ABC):
+    """Schicht 3: Bot — eigen: SAI-Bot-Kern, fremd: Telegram Bot (BotFather-Bot) via Adapter."""
+
+    @abstractmethod
+    def sende_status(self, chat_id: str, text: str) -> dict:
+        ...
+
+    @abstractmethod
+    def setze_menu_button(self, web_app_url: str) -> dict:
+        ...

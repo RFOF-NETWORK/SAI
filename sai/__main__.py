@@ -452,6 +452,52 @@ def cmd_admin(args) -> int:
     return 0
 
 
+def cmd_wallet(args) -> int:
+    from sai.core import ki_wallet
+    print("KI-Wallet — SAI signiert SELBST, ohne Dritte (ed25519, RFC 8032, pure Python)")
+    if args.seed:
+        seed = bytes.fromhex(args.seed)
+    else:
+        seed = ki_wallet.neues_seed()
+        print("  (Demo-Seed, nur zur Laufzeit — NICHT im Repo, nicht wiederverwendbar)")
+    paar = ki_wallet.schluesselpaar(seed)
+    print(f"  Öffentlicher Schlüssel: {paar['pub']}")
+    print(f"  Form: {paar['form']} · Seed wird nie gespeichert oder geloggt")
+    payload = args.text.encode("utf-8")
+    sig = ki_wallet.signiere(seed, payload)
+    print(f"  Payload: {args.text!r}")
+    print(f"  Payload-Hash: {ki_wallet.payload_hash(payload)}")
+    print(f"  Signatur: {sig[:32]}…{sig[-16:]}")
+    print(f"  Verifiziert: {ki_wallet.pruefe(paar['pub'], payload, sig)}")
+    antrag = ki_wallet.multisig_antrag(payload)
+    print(f"  2-von-2-Multisig (Admin ⟷ KI): {antrag['regel']}")
+    print(f"  benoetigt: {' + '.join(antrag['benoetigt'])} — der Admin behält IMMER Zugriff")
+    return 0
+
+
+def cmd_bot(args) -> int:
+    from sai.adapters.telegram_bot import PAGES_URL, TelegramBotAdapter
+    bot = TelegramBotAdapter(trocken=args.trocken)
+    if bot.trocken:
+        print("Telegram-Bot: TROCKENLAUF — kein TELEGRAM_BOT_TOKEN in der Umgebung, nichts gesendet")
+        print(f"  Würde setzen: Menu-Button → {PAGES_URL}")
+        print("  Admin-Aus-Schalter bleibt: BotFather /revoke macht den Token sofort ungültig")
+        return 0
+    if args.menu:
+        ergebnis = bot.setze_menu_button()
+        print(f"Menu-Button → {PAGES_URL}: {'OK' if ergebnis.get('ok') else 'FEHLER: ' + str(ergebnis.get('description'))}")
+    if args.befehle:
+        ergebnis = bot.setze_befehle()
+        print(f"Befehle registriert (status, owner, website): {'OK' if ergebnis.get('ok') else 'FEHLER'}")
+    if args.status:
+        if not args.chat_id:
+            print("FEHLER: --status braucht --chat-id")
+            return 1
+        ergebnis = bot.sende_status(args.chat_id, args.status)
+        print(f"Status gesendet an {args.chat_id}: {'OK' if ergebnis.get('ok') else 'FEHLER'}")
+    return 0
+
+
 def cmd_jettons(_args) -> int:
     jettons = jettons_bauen()
     print("SAI Jettons auf TON (TEP-74) — ReadyPlayerOneTON-SAI.md, Part 2")
@@ -586,6 +632,17 @@ def main(argv=None) -> int:
     p_adm.add_argument("--schluessel", default="", help="Geheimnis (HMAC-SHA256, wird nie gespeichert)")
     p_adm.add_argument("--token", default="", help="Token aus --start (für --pruefe)")
     p_adm.set_defaults(func=cmd_admin)
+    p_wallet = unter.add_parser("wallet", help="KI-Wallet: SAI signiert SELBST (ed25519, pure Python, keine Dritte) + 2-von-2-Multisig Admin⟷KI")
+    p_wallet.add_argument("--text", default="Website setzen: https://rfof-network.github.io/SAI/", help="Zu signierendes Payload")
+    p_wallet.add_argument("--seed", default="", help="32-Byte-Seed als Hex (ohne: Demo-Seed, nur zur Laufzeit)")
+    p_wallet.set_defaults(func=cmd_wallet)
+    p_bot = unter.add_parser("bot", help="Telegram-Bot (fremd, via Bot-API): Menu-Button auf die Pages-URL + Statusberichte — Token NUR via TELEGRAM_BOT_TOKEN, nie im Repo")
+    p_bot.add_argument("--menu", action="store_true", help="Menu-Button auf die GitHub-Pages-URL setzen")
+    p_bot.add_argument("--befehle", action="store_true", help="Bot-Befehle registrieren (status, owner, website)")
+    p_bot.add_argument("--status", default="", help="Status-Nachricht an den Admin senden")
+    p_bot.add_argument("--chat-id", default="", help="Telegram-Chat-Id des Admins")
+    p_bot.add_argument("--trocken", action="store_true", help="Trockenlauf: nichts senden")
+    p_bot.set_defaults(func=cmd_bot)
     unter.add_parser("jettons", help="SAI Jettons auf TON (TEP-74): 10 Jettons + 18 LP + Gas").set_defaults(func=cmd_jettons)
     unter.add_parser("kette", help="Cell-Kette: Vermietung · Remieten · Revermiete (Stufen 0–4)").set_defaults(func=cmd_kette)
     p_ui = unter.add_parser("ui", help="Frontend-Ansichten (9 Specs): dashboard|chains|coins|lock_vermietung|rewards|ki_status|charts_81|user|ux_flows|alle")

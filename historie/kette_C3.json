@@ -269,5 +269,50 @@
    "github": "SAI 10"
   },
   "hash": "3fea3b0ef2f100da81456b0be65039c08be736fd66d7588ace611c0543754a50"
+ },
+ {
+  "nummer": 18,
+  "zeit": "2026-12-12T15:26:24Z",
+  "datei": ".github/workflows/dauerlauf.yml",
+  "coin": "SAI 2",
+  "art": "aenderung",
+  "vorher": "12956ab027e45cfc547a6337eb4f63986b3a01a1ed66a94d260559411f970963",
+  "neu": "098fe6a47a1c1cdba1437f57ef4809cb23eb2433110a6750a693296815b72798",
+  "vorher_hash": "3fea3b0ef2f100da81456b0be65039c08be736fd66d7588ace611c0543754a50",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "efcb39c084c01685722004b056877958ddd5a5ca96384c8862afc02fbf2858e5"
+ },
+ {
+  "nummer": 19,
+  "zeit": "2026-12-12T15:26:24Z",
+  "datei": "sai/core/dauerlauf.py",
+  "coin": "SAI 2",
+  "art": "aenderung",
+  "vorher": "ccddc40cea002d614867790b64d4aa216f8f7ee8cb0441530200e9b1e020b6fd",
+  "neu": "a43718dc35b25c94d3aa1feae8b3d4571bdede214f05f9a125531d53be314e4e",
+  "vorher_hash": "efcb39c084c01685722004b056877958ddd5a5ca96384c8862afc02fbf2858e5",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "d88e83976886c7bfc244410b046c5838ed7472ea753726b05e1474731967b1f8"
+ },
+ {
+  "nummer": 20,
+  "zeit": "2026-12-12T15:26:24Z",
+  "datei": "sai/core/ki_wallet.py",
+  "coin": "SAI 2",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "e75d00cb01edacb69e285dc686e56ff7bb86e3ae45418dc566239b0c0e6f6823",
+  "vorher_hash": "d88e83976886c7bfc244410b046c5838ed7472ea753726b05e1474731967b1f8",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "b3d1af170af7f79031368dcfcc894e9a659112e11fb397923caa0b9a9962ddd9"
  }
 ]
