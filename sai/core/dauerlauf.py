@@ -12,16 +12,27 @@ Zyklus (immer wieder):
   1. DURCHSCANNEN   — sai scan (Deep-Secure-Abgleich)
   2. LAUFEN LASSEN  — alle registrierten Befehle (Tests, Engines, Autopilot,
                       qc, JK-Takt, Frontend, Manifest, …) — bis alles ging
-  3. ABBRECHEN      — beim ersten FEHLER wird der Lauf an der Stelle
-                      abgebrochen (der Rest des Zyklus li weiter)
-  4. VERBESSERN     — Ersetzungsheilung (FIX anwenden) + Autopilot
-                      (erweitern, Kombi-Module) + qc-Deploy (erweitern, CLIs)
-  5. WIEDER         — der naechste Zyklus laesst wieder ALLES laufen
+  3. SELBSTHEILUNG  — bei FEHLER loest der Bot das Problem ZUERST SELBST
+                      via JK-Flipflop (FF): halten = beobachten · setzen =
+                      reparieren (FIX + Manifest) · ruecksetzen = neu
+                      aufbauen (Autopilot + qc-Deploy) · kippen = erneut
+                      laufen lassen — gebunden, paritaetisch protokolliert
+  4. ABBRECHEN      — NUR NOCH FALLBACK: wenn alle vier JK-Zustaende
+                      nichts loesen, wird an der Stelle abgebrochen
+  5. VERBESSERN     — erweitern: Autopilot + qc-Deploy + FIX
+  6. WIEDER         — der naechste Zyklus laesst wieder ALLES laufen
 
 Lauf-Register: lauf_register.md — jede Zeile ein Befehl, der etwas zum
-Laufen gebracht hat (Zeit · Befehl · Status · Dauer). Gebunden nach
-Speicher-Druck-Regel: MAX_ZYKLEN = 64 (endlos = immer wieder von vorn,
-ein Lauf hoechstens 64 Zyklen), Timeout je Befehl.
+Laufen gebracht hat (Zeit · Befehl · Status · Dauer), Heilung kompakt
+pro Zustand. Gebunden nach Speicher-Druck-Regel: MAX_ZYKLEN = 64,
+MAX_TIMEOUT = 300, vier Heilzustaende je Fehler.
+
+KEINE DAUERSCHLEIFE: Gestoppt/Abgebrochen ist an und interaktiv oder
+einfach aus. Die Selbstheilung wird je fehlgeschlagenem Befehl GENAU
+EINMAL durchlaufen (hoechstens 4 JK-Zustaende, keine Wiederholung der
+Heilung im selben Zyklus) — danach Fallback-Abbruch und der naechste
+Zyklus ist ein frischer Lauf. So gibt es immer wieder Updates, statt
+sich im Heilen zu drehen.
 """
 
 import os
@@ -33,12 +44,25 @@ from typing import Dict, List, Optional, Tuple
 from sai.core import abgleich as ab
 from sai.core import autopilot as ap
 from sai.core import multi_cli as mcli
+from sai.core import quellcode as qcode
 
 MAX_ZYKLEN = 64
 """Harte Obergrenze eines Laufs (Speicher-Druck-Regel) — endlos = erneut starten."""
 
 MAX_TIMEOUT = 300
 """Harte Obergrenze je Befehl in Sekunden."""
+
+MAX_HEILPULSE = 4
+"""Vier JK-Zustaende je Fehler — mehr Heilung gibt es nicht (gebunden)."""
+
+JK_HEILUNG: Tuple[Tuple[str, str], ...] = (
+    ("halten", "beobachten: Befehl erneut messen (fluechtig?)"),
+    ("setzen", "reparieren: FIX anwenden + Manifest erneuern"),
+    ("ruecksetzen", "neu aufbauen: Autopilot + qc-Deploy (INDEX-geprueft)"),
+    ("kippen", "kippen: Befehl erneut laufen lassen"),
+)
+"""Die vier JK-Zustaende als Heilungs-Stufen — pulsieren der Reihe nach,
+jede Stufe wird sofort am fehlgeschlagenen Befehl geprueft (paritaetisch)."""
 
 REGISTER_NAME = "lauf_register.md"
 
@@ -136,6 +160,50 @@ class Dauerlauf:
             "status": status,
         }
 
+    def heile(self, zyklus: int, name: str, argv: List[str]) -> Dict[str, object]:
+        """JK-FF-Selbstheilung: die vier Zustaende loesen das Problem, was loesbar ist.
+
+        Je Zustand: Mittel anwenden, dann den fehlgeschlagenen Befehl sofort
+        wieder laufen lassen (paritaetisch geprueft, kompakt registriert).
+        Geheilt → Zyklus li normal weiter. Erst wenn ALLE VIER Zustaende
+        nichts loesen, gibt der Aufrufer als FALLBACK ab.
+
+        Keine Dauerschleife: GENAU EIN Durchlauf, hoechstens MAX_HEILPULSE
+        Zustaende, keine Wiederholung der Heilung im selben Zyklus.
+        """
+        protokoll: List[Dict[str, object]] = []
+        q_bits: List[int] = []
+        for zustand, aktion in JK_HEILUNG[:MAX_HEILPULSE]:
+            if zustand == "setzen":
+                ab.heile_zaune(self._wurzel, anwenden=True)
+                self.laufe_befehl(zyklus, f"heilung:setzen:manifest", _sai_argv("manifest"))
+            elif zustand == "ruecksetzen":
+                ap.Autopilot(wurzel=self._wurzel, heilen=False).lauf()
+                qc_pfad = os.path.join(self._wurzel, "SAI.qc")
+                if os.path.exists(qc_pfad):
+                    mcli.deploye(qc_pfad, os.path.join(self._wurzel, "cli"))
+            probe = self.laufe_befehl(zyklus, f"heilung:{zustand}→{name}", argv)
+            geheilt = probe["rueckgabe"] == 0 and not probe["abgebrochen"]
+            q_bits.append(1 if geheilt else 0)
+            protokoll.append(
+                {"zustand": zustand, "aktion": aktion, "geheilt": geheilt}
+            )
+            if geheilt:
+                return {
+                    "geheilt": True,
+                    "zustand": zustand,
+                    "q": q_bits,
+                    "paritaet": qcode.paritaet(q_bits),
+                    "protokoll": protokoll,
+                }
+        return {
+            "geheilt": False,
+            "zustand": None,
+            "q": q_bits,
+            "paritaet": qcode.paritaet(q_bits),
+            "protokoll": protokoll,
+        }
+
     def verbessere(self) -> Dict[str, object]:
         """Verbessern · bearbeiten · erweitern: FIX + Autopilot + qc-Deploy."""
         fixes = ab.heile_zaune(self._wurzel, anwenden=True)
@@ -149,12 +217,22 @@ class Dauerlauf:
         return {"fixes": fixes, "kombi": gebaut_kombi, "clis": gebaut_clis}
 
     def zyklus(self, nr: int) -> Tuple[List[Dict[str, object]], Dict[str, object]]:
-        """Durchscannen → laufen lassen → abbrechen → verbessern → (wieder)."""
+        """Durchscannen → laufen lassen → SELBSTHEILUNG via JK-FF → FALLBACK: abbrechen → verbessern."""
         ergebnisse = [self.laufe_befehl(nr, "durchscannen", _sai_argv("scan"))]
         for name, argv in self._befehle:
             erg = self.laufe_befehl(nr, name, argv)
             ergebnisse.append(erg)
             if erg["rueckgabe"] != 0 or erg["abgebrochen"]:
+                heil = self.heile(nr, name, argv)
+                if heil["geheilt"]:
+                    continue
+                self._registriere(
+                    nr,
+                    f"abbruch:fallback ({name} unloesbar nach 4 JK-Zustaenden, q={heil['q']}, P={heil['paritaet']})",
+                    argv,
+                    "FEHLER",
+                    0,
+                )
                 break
         verbessert = self.verbessere()
         return ergebnisse, verbessert

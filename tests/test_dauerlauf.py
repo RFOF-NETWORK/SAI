@@ -12,6 +12,7 @@ import tempfile
 import unittest
 
 from sai.core.dauerlauf import (
+    MAX_HEILPULSE,
     MAX_TIMEOUT,
     MAX_ZYKLEN,
     Dauerlauf,
@@ -58,6 +59,71 @@ class RegisterTest(unittest.TestCase):
 
 
 class ZyklusTest(unittest.TestCase):
+    def test_selbstheilung_durch_retry_bot_loest_selbst(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            marke = os.path.join(tmp, "marke")
+            befehle = [
+                ("eins", _py("print(1)")),
+                (
+                    "heilbar",
+                    _py(
+                        f"import os,sys; e=os.path.exists({marke!r}); "
+                        f"open({marke!r},'a').close(); sys.exit(0 if e else 1)"
+                    ),
+                ),
+                ("drei", _py("print(3)")),
+            ]
+            dl = Dauerlauf(
+                wurzel=tmp,
+                zyklen=1,
+                befehle=befehle,
+                register=os.path.join(tmp, "lauf_register.md"),
+            )
+            bericht = dl.lauf()
+            with open(dl.register_pfad, "r", encoding="utf-8") as f:
+                text = f.read()
+            self.assertIn("heilung:halten→heilbar", text)
+            self.assertIn("print(3)", text)
+            self.assertNotIn("abbruch:fallback", text)
+            self.assertEqual(bericht["fehler"], 2)
+
+    def test_fallback_abbrechen_nur_nach_4_jk_zustaenden(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            befehle = [
+                ("eins", _py("print(1)")),
+                ("zwei_falsch", _py("raise SystemExit(1)")),
+                ("drei", _py("print(3)")),
+            ]
+            dl = Dauerlauf(
+                wurzel=tmp,
+                zyklen=1,
+                befehle=befehle,
+                register=os.path.join(tmp, "lauf_register.md"),
+            )
+            bericht = dl.lauf()
+            with open(dl.register_pfad, "r", encoding="utf-8") as f:
+                text = f.read()
+            for zustand in ("halten", "setzen", "ruecksetzen", "kippen"):
+                self.assertIn(f"heilung:{zustand}→zwei_falsch", text)
+            self.assertIn("abbruch:fallback", text)
+            self.assertNotIn("print(3)", text)
+            self.assertEqual(len(dl.heile(9, "x", _py("raise SystemExit(1)"))["q"]), MAX_HEILPULSE)
+
+    def test_heilung_paritaet_kompakt(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dl = Dauerlauf(
+                wurzel=tmp,
+                befehle=[],
+                register=os.path.join(tmp, "lauf_register.md"),
+            )
+            heil = dl.heile(1, "probe", _py("raise SystemExit(1)"))
+            self.assertFalse(heil["geheilt"])
+            self.assertEqual(heil["q"], [0, 0, 0, 0])
+            self.assertEqual(heil["paritaet"], 0)
+            self.assertEqual(len(heil["protokoll"]), 4)
+            for eintrag in heil["protokoll"]:
+                self.assertIn("aktion", eintrag)
+
     def test_abbrechen_dann_weiter_mit_naechstem_zyklus(self):
         with tempfile.TemporaryDirectory() as tmp:
             befehle = [
@@ -76,7 +142,8 @@ class ZyklusTest(unittest.TestCase):
             self.assertEqual(bericht["fehler"], 4)
             with open(dl.register_pfad, "r", encoding="utf-8") as f:
                 text = f.read()
-            self.assertEqual(text.count("zwei_falsch"), 2)
+            self.assertEqual(text.count("abbruch:fallback"), 2)
+            self.assertEqual(text.count("→zwei_falsch"), 8)
             self.assertNotIn("print(3)", text)
 
     def test_verbessern_step_laeuft_im_zyklus(self):
