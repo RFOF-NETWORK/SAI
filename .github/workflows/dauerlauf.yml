@@ -7,9 +7,12 @@ on:
     - cron: "17 */6 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   dauerlauf:
-    name: Durchscannen → Laufen → Heilen (JK-FF) → Prüfen
+    name: Durchscannen → Laufen → Heilen (JK-FF) → qc → Live-Blöcke
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -28,14 +31,23 @@ jobs:
       - name: Kern-Invarianten
         run: python3 -m sai verify
 
-      - name: Dauerlauf (19 Befehle, gebunden: max 64 Zyklen, Timeout 300 s, Heilung je Fehler genau einmal)
+      - name: Dauerlauf (20 Befehle, gebunden: max 64 Zyklen, Timeout 300 s, Heilung je Fehler genau einmal)
         run: python3 -m sai dauer --zyklen 1
 
       - name: Interaktions-Kette prüfen (jede Interaktion hat Hash und Id)
         run: python3 -m sai dauer --pruefe
 
+      - name: qc PAPIER ROH — alle .md ungewrappt + ungeparst 1:1 (Emulator + Compiler)
+        run: python3 -m sai qc --papier-roh
+
+      - name: Historie-Ketten + LIVE-BLÖCKE (README folgt den echten Ketten)
+        run: python3 -m sai historie
+
       - name: Historie-Ketten prüfen (dual parallel TON ⟷ GitHub)
         run: python3 -m sai historie --pruefe
+
+      - name: Verzahnung (Registry an der exakten Stelle aktualisieren)
+        run: python3 -m sai verzahnung
 
       - name: Verzahnung prüfen (jeder MD-Abschnitt zitiert sich, Id + Hash)
         run: python3 -m sai verzahnung --pruefe
@@ -43,7 +55,19 @@ jobs:
       - name: Deep-Secure-Abgleich
         run: python3 -m sai scan
 
-      - name: Lauf-Register + Ketten als Artefakt (Nachweis außerhalb von GitHub-Laufzeit)
+      - name: Live-Blöcke + Register + Ketten committen (serverless, ohne User)
+        run: |
+          git config user.name "SAI Dauerlauf (KI, autonom)"
+          git config user.email "RFOF-NETWORK@users.noreply.github.com"
+          git add README.md lauf_register.md bautagebuch.md historie/ verzahnung/ || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Dauerlauf (autonom): Live-Bloecke in README aktualisiert — Blockhoehen aus den echten Ketten (dual parallel ton<->github)"
+            git push
+          else
+            echo "Nichts veraendert — idempotent, kein Commit."
+          fi
+
+      - name: Nachweis als Artefakt (lauf_register + Ketten, 90 Tage)
         uses: actions/upload-artifact@v4
         with:
           name: dauerlauf-nachweis

@@ -287,6 +287,7 @@ class BindungTest(unittest.TestCase):
                 "autopilot_plan",
                 "autopilot_bau",
                 "qc_sektionen",
+                "qc_papier_roh",
                 "multi_cli_deploy",
                 "jk_takt",
                 "manifest",

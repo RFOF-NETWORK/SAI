@@ -195,5 +195,35 @@ class DeployTest(unittest.TestCase):
             self.assertIn("Deployed: 8 eigen-CLI(s)", text)
 
 
+class PapierRohTest(unittest.TestCase):
+    """PAPIER ROH: alle .md 1:1 durch die vier Optionen — nichts verändert."""
+
+    def setUp(self):
+        self.basis = tempfile.mkdtemp()
+
+    def test_rundreise_byte_identisch(self):
+        with open(os.path.join(self.basis, "a.md"), "w", encoding="utf-8") as d:
+            d.write("# Titel\n\n```text\n#~ SAI.QC BEGIN fake ~#\n```\nInhalt.\n")
+        os.makedirs(os.path.join(self.basis, "ordner"))
+        with open(os.path.join(self.basis, "ordner", "b.md"), "w", encoding="utf-8") as d:
+            d.write("Zeile 1\n|---|\nLetzte Zeile ohne Umbruch")
+        pr = q.papier_roh(self.basis)
+        self.assertTrue(pr["heil"])
+        self.assertEqual(pr["fehler"], [])
+        self.assertEqual(pr["dateien"], 2)
+        with open(os.path.join(self.basis, "a.md"), encoding="utf-8") as d:
+            self.assertEqual(d.read(), "# Titel\n\n```text\n#~ SAI.QC BEGIN fake ~#\n```\nInhalt.\n")
+
+    def test_leerer_ordner_ist_heil(self):
+        pr = q.papier_roh(self.basis)
+        self.assertTrue(pr["heil"])
+        self.assertEqual(pr["dateien"], 0)
+
+    def test_echtes_repo_papier_roh(self):
+        pr = q.papier_roh(".")
+        self.assertTrue(pr["heil"], pr["fehler"])
+        self.assertGreater(pr["dateien"], 50)
+
+
 if __name__ == "__main__":
     unittest.main()

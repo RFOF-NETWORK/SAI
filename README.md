@@ -275,22 +275,22 @@ Jede Schicht: **Port dazwischen, Adapter pro Fremd-Seite.** Kern unabhängig, Nu
 
 ## 👑 SAI 0 & SAI 10 — Souveränitäts-Matrix (wer was wo, schon jetzt)
 
-LIVE-Matrix beider Ebenen — SAI 0 (Root, C1–C9, Coins SAI 0–8) und SAI 10 (die EINE Side Chain, dual verschränkt TON ⟷ GitHub). Alles läuft **unabhängig vom User durch SAI (KI)** und ist **bereits nutzbar für alle, die souverän handeln wollen**. Blockhöhen echt aus der Historie-Kette (`sai seiten`), Werte exakt (Fraction), Euro = Referenzkurs 0,92 — **kein Markt-Feed, Angabe/kein Anspruch**.
+LIVE-Matrix beider Ebenen — SAI 0 (Root, C1–C9, Coins SAI 0–8) und SAI 10 (die EINE Side Chain, dual verschränkt TON ⟷ GitHub). Alles läuft **unabhängig vom User durch SAI (KI)** und ist **bereits nutzbar für alle, die souverän handeln wollen**. Blockhöhen echt aus der Historie-Kette (`sai seiten`), Werte exakt (Fraction), Euro = Referenzkurs 0,92 — **kein Markt-Feed, Angabe/kein Anspruch**. **LIVE**: jede `sai historie`-Ausführung (lokal oder Cron-Dauerlauf) schreibt die echten Blockhöhen in diese Tabelle + die Grafik, NUR an den exakten Stellen — man sieht an README.md, der wievielte Block jeweilig ist.
 
 | Ebene | Chain(s) | Coin(s) | Block (jetzt) | Supply | LPs | Zustand |
 |-------|----------|---------|---------------|--------|-----|---------|
-| SAI 0 | C1 | SAI 0 | 23 | 24u | LP(SAI 0/USDT) · LP(SAI 0/GRAM) | LÄUFT |
+| SAI 0 | C1 | SAI 0 | 24 | 25u | LP(SAI 0/USDT) · LP(SAI 0/GRAM) | LÄUFT |
 | SAI 0 | C2 | SAI 1 | 20 | 21u | LP(SAI 1/USDT) · LP(SAI 1/GRAM) | LÄUFT |
-| SAI 0 | C3 | SAI 2 | 11 | 12u | LP(SAI 2/USDT) · LP(SAI 2/GRAM) | LÄUFT |
-| SAI 0 | C4 | SAI 3 | 26 | 27u | LP(SAI 3/USDT) · LP(SAI 3/GRAM) | LÄUFT |
+| SAI 0 | C3 | SAI 2 | 14 | 15u | LP(SAI 2/USDT) · LP(SAI 2/GRAM) | LÄUFT |
+| SAI 0 | C4 | SAI 3 | 39 | 40u | LP(SAI 3/USDT) · LP(SAI 3/GRAM) | LÄUFT |
 | SAI 0 | C5 | SAI 4 | 16 | 17u | LP(SAI 4/USDT) · LP(SAI 4/GRAM) | LÄUFT |
-| SAI 0 | C6 | SAI 5 | 29 | 30u | LP(SAI 5/USDT) · LP(SAI 5/GRAM) | LÄUFT |
-| SAI 0 | C7 | SAI 6 | 15 | 16u | LP(SAI 6/USDT) · LP(SAI 6/GRAM) | LÄUFT |
-| SAI 0 | C8 | SAI 7 | 24 | 25u | LP(SAI 7/USDT) · LP(SAI 7/GRAM) | LÄUFT |
-| SAI 0 | C9 | SAI 8 | 31 | 32u | LP(SAI 8/USDT) · LP(SAI 8/GRAM) | LÄUFT |
+| SAI 0 | C6 | SAI 5 | 40 | 41u | LP(SAI 5/USDT) · LP(SAI 5/GRAM) | LÄUFT |
+| SAI 0 | C7 | SAI 6 | 25 | 26u | LP(SAI 6/USDT) · LP(SAI 6/GRAM) | LÄUFT |
+| SAI 0 | C8 | SAI 7 | 27 | 28u | LP(SAI 7/USDT) · LP(SAI 7/GRAM) | LÄUFT |
+| SAI 0 | C9 | SAI 8 | 36 | 37u | LP(SAI 8/USDT) · LP(SAI 8/GRAM) | LÄUFT |
 | SAI 10 | TON ⟷ GitHub | — | Bridge Genesis (0 Vorgänge) | Abbildung der Locks | — | VERSCHRÄNKT DUAL |
 
-**GESAMT (SAI 0–8): 195 Blöcke · 204u · USDT 5,10e-43 · EUR 4,69e-43** · SAI 9 und SAI 10 werden **nicht** gepaart.
+**GESAMT (SAI 0–8): 241 Blöcke · 1u · USDT 6,25e-43 · EUR 5,75e-43** · SAI 9 und SAI 10 werden **nicht** gepaart.
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -316,28 +316,28 @@ LIVE-Matrix beider Ebenen — SAI 0 (Root, C1–C9, Coins SAI 0–8) und SAI 10 
 **Blockhöhen je Chain** (Statistik-Grafik, live aus der Historie — jeder Balken = 1 echter Block):
 
 ```text
-  C1 SAI 0 │███████████████████████ 23
+  C1 SAI 0 │████████████████████████ 24
   C2 SAI 1 │████████████████████ 20
-  C3 SAI 2 │███████████ 11
-  C4 SAI 3 │██████████████████████████ 26
+  C3 SAI 2 │██████████████ 14
+  C4 SAI 3 │███████████████████████████████████████ 39
   C5 SAI 4 │████████████████ 16
-  C6 SAI 5 │█████████████████████████████ 29
-  C7 SAI 6 │███████████████ 15
-  C8 SAI 7 │████████████████████████ 24
-  C9 SAI 8 │███████████████████████████████ 31
+  C6 SAI 5 │████████████████████████████████████████ 40
+  C7 SAI 6 │█████████████████████████ 25
+  C8 SAI 7 │███████████████████████████ 27
+  C9 SAI 8 │████████████████████████████████████ 36
            └──────────────────────────────
-             9 Genesis (1u) + 186 Änderungs-/Neu-Blöcke = 195
+            9 Genesis (1u) + 232 Änderungs-/Neu-Blöcke = 241
 ```
 
 **Wer ist schon souverän — und womit genau:**
 
 | Rolle | Souverän? | Was bereits unabhängig läuft (ohne Server, ohne Zutun) | Befehl |
 |-------|-----------|--------------------------------------------------------|--------|
-| **KI (SAI selbst)** | ✅ LÄUFT | Dauerlauf (19 Befehle, immer wieder) · JK-FF-Selbstheilung (Abbruch nur Fallback) · schreibt jede Datei-Änderung als Block in die Chain des Coins · Verzahnung updated nur an der exakten Stelle · Autopilot baut Kombi-Module | `sai dauer` |
+| **KI (SAI selbst)** | ✅ LÄUFT | Dauerlauf (20 Befehle, immer wieder) · JK-FF-Selbstheilung (Abbruch nur Fallback) · schreibt jede Datei-Änderung als Block in die Chain des Coins · Verzahnung updated nur an der exakten Stelle · Autopilot baut Kombi-Module | `sai dauer` |
 | **Admin** | ✅ | Deploy: 8 eigen-CLIs via die EINE CI/CD-Registry (`cli/INDEX.json`) · Bridge-Regeln 1–5 · Manifest + Scan | `sai qc` · `sai bridge` |
 | **Nutzer (souverän)** | ✅ | Chain-/Block-/Wert-Einsicht in EUR · SAI Login/Connect über Ports (eigen ⟷ fremd) · LOCK/Vermietung in der Cell Cloud (Miete → ewiges Eigentum) · jede Interaktion landet nachweisbar als Block **außerhalb von GitHub** | `sai seiten` · `sai historie` · `sai cellcloud` |
 | **Alle** | ✅ | Stdlib-only, offline, kein Server · dual eigen ⟷ fremd über Ports/Adapter · offenes Register für jede zukünftige Side Chain | `python3 -m sai …` |
-| **Ohne dich & ohne mich (Cron)** | ✅ | GitHub Actions plant den Dauerlauf alle 6 h: Invarianten + 19 Befehle + Interaktions-/Historie-/Verzahnungs-Prüfung + Scan, Nachweis als Artefakt (90 Tage) — **kein Server, läuft nach dem Merge auf main automatisch** | `.github/workflows/dauerlauf.yml` |
+| **Ohne dich & ohne mich (Cron)** | ✅ | GitHub Actions plant den Dauerlauf alle 6 h: Invarianten + 20 Befehle + qc PAPIER ROH + Interaktions-/Historie-/Verzahnungs-Prüfung + Scan, Nachweis als Artefakt (90 Tage) — **kein Server, läuft nach dem Merge auf main automatisch** | `.github/workflows/dauerlauf.yml` |
 
 ## 🧠 Code — SAI ausführen
 
@@ -376,12 +376,12 @@ Die .md-Spezifikation ist umgesetzt als Python-Paket (`sai/`) — **Stdlib-only*
 | [umsetzung.md](umsetzung.md) | Die Spec↔Code-Matrix — was wo 1:1 umgesetzt ist |
 | `sai/core/abgleich.py` | Deep-Secure-Abgleichs-Scanning — SHA-256-Inventar, LINT, Spec-Tests, 1:1 — gebatcht, 8 Threads |
 | `sai/core/autopilot.py` | **KI-Autopilot**: scan → plan (deterministisch) → baue (parallel, gebatcht) → heile → protokoll · Bau-Regeln · INDEX-Registry |
-| `sai/core/dauerlauf.py` | **Dauerlauf**: durchscannen → laufen lassen (alle 19 Befehle) → **Selbstheilung via JK-FF** (halten=beobachten · setzen=FIX+Manifest · ruecksetzen=Autopilot+qc-Deploy · kippen=erneut laufen) → **Abbruch nur als Fallback** (erst nach allen 4 JK-Zuständen) → verbessern/erweitern → wieder · **keine Dauerschleife**: Heilung je Fehler genau einmal, max 64 Zyklen, Timeout 300 s · **jede Interaktion hat hash, also auch id**: jede Register-Zeile trägt `Id` (i-…, 12 Hex) + `Hash`, sha256-verkettet ab Genesis (0·64), kettenübergreifend über Prozesse · `pruefe_register()` = Nachweis — `sai dauer --pruefe` |
+| `sai/core/dauerlauf.py` | **Dauerlauf**: durchscannen → laufen lassen (alle 20 Befehle) → **Selbstheilung via JK-FF** (halten=beobachten · setzen=FIX+Manifest · ruecksetzen=Autopilot+qc-Deploy · kippen=erneut laufen) → **Abbruch nur als Fallback** (erst nach allen 4 JK-Zuständen) → verbessern/erweitern → wieder · **keine Dauerschleife**: Heilung je Fehler genau einmal, max 64 Zyklen, Timeout 300 s · **jede Interaktion hat hash, also auch id**: jede Register-Zeile trägt `Id` (i-…, 12 Hex) + `Hash`, sha256-verkettet ab Genesis (0·64), kettenübergreifend über Prozesse · `pruefe_register()` = Nachweis — `sai dauer --pruefe` |
 | `sai/core/historie.py` | **Historie-Kette (GitHub → TON 2.0)**: Chain(pfad) = (sha256(pfad) % 9) + 1 → Block in die Chain des Coins, dessen Code betroffen ist · Genesis-Block 1u je Kette · Block = nummer/zeit/datei/coin/art/vorher/neu/vorher_hash/hash/**seiten** · `seiten` trägt ALLE Side Chains gleichzeitig: **ton** ⟷ **github** (SAI 10, dual, parallel) + jede zukünftige via `registriere_side_chain` · **jede Datei hat hash, jeder Ordner hat hash** (rekursiver Merkle-Hash `ordner_hash`, alle Ordner + Wurzel im INDEX, `pruefe()` prüft sie) · idempotent (ohne Veränderung kein Block) · `pruefe()` = Verkettung + Gegenwarts- und Ordner-Nachweis — `sai historie` |
 | `sai/core/verzahnung.py` | **Verzahnung**: JEDER einzelne MD-Abschnitt zitiert sich (Id `s-…` + Hash) und updated NUR an der exakten Stelle der Registry — Datei-Inhalt wird NIE verändert (nichts zerstört), entfernte Abschnitte bleiben als Eintrag (nichts gelöscht), Ids stabil über Updates, `zitier()` für verschränkte Selbst-/Gegenseitig-Zitate, `pruefe()` = Registry ⟷ Datei-Gegenwart — `sai verzahnung` (`--pruefe`) |
 | `sai/core/seiten.py` | **Seiten-Status**: läuft SAI 0? Bei welchem Block? Echte Blockhöhen aus der Historie-Kette (C1–C9, Coins SAI 0–8) · Supply (n+1)·u exakt (Fraction) · Wert je Chain/Coin = Supply × LOCK 25 % × Referenzkurs 1,00 (Statistik) · EUR = ×0,92 **Referenzkurs, kein Markt-Feed — Angabe, kein Anspruch** · 18 LPs (SAI 0–8 × USDT/GRAM), SAI 9/10 nicht gepaart · SAI 10 dual verschränkt: TON ⟷ GitHub — `sai seiten` (`--usdt-eur`) |
 | `sai/core/schichten.py` | **Schichten-Modell-Engine** (eigen ⟷ fremd, parallel, dual): 5 Schichten satzgetreu aus dual_abhaengigkeit/ · Port dazwischen (CodePort · FunktionsPort · Auth/ConnectPort · KIPort · UrheberPort) · Adapter pro Fremd-Seite · `durchreiche()` = der einzige legale Weg zur Fremd-Seite · `puls()` prüft alle 5 Schichten gleichzeitig · `registriere()` für Nacharbeiten (idempotent, gebunden) — `sai schichten` |
-| `sai/core/quellcode.py` | **SAI.qc-Format (qc = QuellCode)**: wrap/unwrap/parse/unparse 1:1 roundtrip + JK-Flipflop-Takt (halten·setzen·ruecksetzen·kippen, 4 Banken parallel, Parität) |
+| `sai/core/quellcode.py` | **SAI.qc-Format (qc = QuellCode)**: wrap/unwrap/parse/unparse 1:1 roundtrip + JK-Flipflop-Takt (halten·setzen·ruecksetzen·kippen, 4 Banken parallel, Parität) · **PAPIER ROH** (`--papier-roh`): ALLE .md 1:1 durch alle vier Optionen — ungewrappt + ungeparst byte-identisch (Emulator + Compiler-Beweis, serverless); parse heilt: BEGIN innerhalb offener Sektion ist Inhalt |
 | `sai/core/multi_cli.py` | **Multi-CLI-Deployer**: die EINE CI/CD (`sai qc`) deployed pro Sektion ein eigen-CLI (stdlib-only, offline, kein Server), Netz via cli/INDEX.json |
 | `sai/core/kombi/` | **Autonom gebaute Kombi-Module (10, aus 5 Bausteinen)** mit echten Identitäten: M(t) = ∏r(i) · r(t+1)−r(t) = b(t) · b(t+1)−b(t) = b²(t) · Motor ≡ M · zunahme = ΔM · t* · zyklus_rate = r(3k−1) · APY exakt fallend |
 | `sai/ports.py` + `sai/adapters/` | Ports (eigen ⟷ fremd) + Adapter (lokal offline-first) |

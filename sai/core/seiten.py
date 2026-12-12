@@ -19,6 +19,7 @@ welchen Wert sie jeweils betragen in Euro umgerechnet."
 
 import json
 import os
+import re
 from fractions import Fraction
 
 from sai.core import U
@@ -107,3 +108,67 @@ def drucke(b: dict) -> str:
     zeilen.append(f"  SAI 10: {b['sai10']['ton']} ⟷ {b['sai10']['github']}")
     zeilen.append(f"  Referenz: Kurs {b['referenz']['kurs_usdt_je_sai']} · USDT/EUR {b['referenz']['usdt_eur']} · {b['referenz']['hinweis']}")
     return "\n".join(zeilen)
+
+
+def _deutsch(x: Fraction) -> str:
+    return f"{float(x):.2e}".replace(".", ",")
+
+
+def readme_aktualisieren(wurzel: str = ".") -> dict:
+    """LIVE-BLÖCKE: README.md zeigt den wievielten Block je Chain —
+    Matrix-Zeilen, GESAMT-Zeile und Statistik-Grafik werden bei jedem Lauf
+    an die ECHTEN Blockhöhen aus den Ketten angepasst, NUR an den exakten
+    Stellen (Erhaltungsheilung: Form bleibt, Zahlen heilen, nichts sonst
+    verändert, idempotent)."""
+    pfad = os.path.join(wurzel, "README.md")
+    if not os.path.exists(pfad):
+        return {"aktualisiert": False, "grund": "kein README"}
+    with open(pfad, encoding="utf-8") as d:
+        text = d.read()
+    b = bericht(wurzel)
+    neu = text
+
+    for kette in b["ketten"]:
+        nr = int(kette["chain"][1:])
+        muster = re.compile(rf"(\| SAI 0 \| C{nr} \| SAI {nr - 1} \| )\d+( \| )\d+(u \|)")
+        neu = muster.sub(rf"\g<1>{kette['block']}\g<2>{kette['block'] + 1}\g<3>", neu)
+
+    gesamt_block = sum(k["block"] for k in b["ketten"])
+    gesamt_supply = sum((k["supply_u"] for k in b["ketten"]), Fraction(0))
+    gesamt_usdt = sum((k["usdt"] for k in b["ketten"]), Fraction(0))
+    gesamt_eur = sum((k["eur"] for k in b["ketten"]), Fraction(0))
+    muster_gesamt = re.compile(r"\*\*GESAMT \(SAI 0–8\): \d+ Blöcke · \d+u · USDT [0-9,]+e-[0-9]+ · EUR [0-9,]+e-[0-9]+\*\*")
+    neu = muster_gesamt.sub(
+        f"**GESAMT (SAI 0–8): {gesamt_block} Blöcke · {gesamt_supply.numerator}u · USDT {_deutsch(gesamt_usdt)} · EUR {_deutsch(gesamt_eur)}**",
+        neu,
+    )
+
+    zeilen = neu.splitlines()
+    try:
+        start = next(i for i, z in enumerate(zeilen) if z.startswith("  C1 SAI 0 │"))
+        ende = next(i for i, z in enumerate(zeilen) if z.startswith("  C9 SAI 8 │"))
+        if not any("Änderungs-/Neu-Blöcke" in z for z in zeilen[ende:ende + 3]):
+            raise StopIteration
+    except StopIteration:
+        grafik_gefunden = False
+    else:
+        grafik_gefunden = True
+        grafik = [
+            f"  C{nr} SAI {nr - 1} │{'█' * b['ketten'][nr - 1]['block']} {b['ketten'][nr - 1]['block']}"
+            for nr in range(1, 10)
+        ]
+        grafik.append("           " + "└" + "─" * 30)
+        grafik.append(f"            9 Genesis (1u) + {gesamt_block - 9} Änderungs-/Neu-Blöcke = {gesamt_block}")
+        zeilen[start:ende + 3] = grafik
+        neu = "\n".join(zeilen) + ("\n" if text.endswith("\n") else "")
+
+    aktualisiert = neu != text
+    if aktualisiert:
+        with open(pfad, "w", encoding="utf-8") as d:
+            d.write(neu)
+    return {
+        "aktualisiert": aktualisiert,
+        "bloecke": {k["chain"]: k["block"] for k in b["ketten"]},
+        "gesamt": gesamt_block,
+        "grafik": grafik_gefunden,
+    }

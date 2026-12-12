@@ -77,17 +77,23 @@ def unwrap(qc_block: str) -> str:
 
 
 def parse(qc_text: str) -> Dict[str, str]:
-    """Geparst: qc-Text → {name: qc_block} in Reihenfolge (nichts geloescht)."""
+    """Geparst: qc-Text → {name: qc_block} in Reihenfolge (nichts geloescht).
+
+    Eine BEGIN-Zeile INNERHALB einer offenen Sektion ist INHALT (geparst
+    wird nur die aeussere Sektion) — so ueberlebt papier-roher Inhalt mit
+    qc-aehnlichen Zeilen die Rundreise byte-identisch."""
     sektionen: Dict[str, str] = {}
     offen = None
     for zeile in qc_text.splitlines():
-        if zeile.startswith(QC_BEGIN):
+        if (
+            zeile.startswith(QC_END)
+            and offen is not None
+            and zeile.split()[3] == offen[0]
+        ):
+            sektionen[offen[0]] = "\n".join(offen[1] + [zeile]) + "\n"
+            offen = None
+        elif zeile.startswith(QC_BEGIN) and offen is None:
             offen = (zeile.split()[3], [zeile])
-        elif zeile.startswith(QC_END) and offen is not None:
-            name = zeile.split()[3]
-            if name == offen[0]:
-                sektionen[name] = "\n".join(offen[1] + [zeile]) + "\n"
-                offen = None
         elif offen is not None:
             offen[1].append(zeile)
     return sektionen
@@ -153,3 +159,46 @@ class JKNetz:
         if pulse < 1 or pulse > MAX_PULSE:
             raise ValueError(f"Pulse muessen 1..{MAX_PULSE} sein (gebundener Speicher).")
         return [self.puls() for _ in range(pulse)]
+
+
+def papier_roh(wurzel: str = ".") -> Dict[str, object]:
+    """PAPIER ROH: ALLE .md-Dateien 1:1 durch die vier qc-Optionen —
+    ungewrappt UND ungeparst muss der rohe Inhalt byte-identisch
+    zurueckkommen (Emulator + Compiler-Beweis, stdlib-only, serverless).
+
+    Beweiskette je Datei:  roh → wrap → unwrap == roh (ungewrappt)
+                           block → parse → unparse == block (ungeparst)
+                           roh → wrap → parse → unparse → unwrap == roh
+    """
+    from sai.core.verzahnung import AUSGESCHLOSSEN, MAX_DATEIEN
+
+    import os
+
+    gefunden: List[str] = []
+    for basis, ordner, namen in os.walk(wurzel):
+        ordner[:] = [o for o in ordner if o not in AUSGESCHLOSSEN]
+        for name in sorted(namen):
+            if name.endswith(".md"):
+                gefunden.append(os.path.relpath(os.path.join(basis, name), wurzel).replace(os.sep, "/"))
+                if len(gefunden) >= MAX_DATEIEN:
+                    break
+        if len(gefunden) >= MAX_DATEIEN:
+            break
+
+    fehler: List[str] = []
+    for datei in gefunden:
+        with open(os.path.join(wurzel, datei), encoding="utf-8") as d:
+            roh = d.read()
+        name = datei.replace("/", "__").replace(".", "_").replace(" ", "_")
+        try:
+            block = wrap(name, roh)
+            if unwrap(block) != roh:
+                fehler.append(f"{datei}: ungewrappt ≠ roh")
+            sektionen = parse(block)
+            if unparse(sektionen) != block:
+                fehler.append(f"{datei}: ungeparst ≠ gewrappt")
+            if unwrap(unparse(parse(block))) != roh:
+                fehler.append(f"{datei}: ungewrappt+ungeparst ≠ roh")
+        except ValueError as ausnahme:
+            fehler.append(f"{datei}: {ausnahme}")
+    return {"dateien": len(gefunden), "fehler": fehler, "heil": not fehler}
