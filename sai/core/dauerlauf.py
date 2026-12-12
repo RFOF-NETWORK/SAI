@@ -110,6 +110,7 @@ def standard_befehle() -> List[Tuple[str, List[str]]]:
         ("autopilot_plan", _sai_argv("auto", "--trocken")),
         ("autopilot_bau", _sai_argv("auto")),
         ("qc_sektionen", _sai_argv("qc", "--trocken")),
+        ("qc_papier_roh", _sai_argv("qc", "--papier-roh")),
         ("multi_cli_deploy", _sai_argv("qc")),
         ("jk_takt", _sai_argv("qc", "--puls", "4")),
         ("manifest", _sai_argv("manifest")),

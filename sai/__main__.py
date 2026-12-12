@@ -93,6 +93,19 @@ def reward_engine_apy(zyklus: int):
     return apy(zyklus)
 
 
+def cmd_motor(args) -> int:
+    from sai.core.motor import waehle_formel, KONTEXT_FORMELN
+    schritte = max(0, min(int(args.schritte), 64))
+    formel = waehle_formel(args.kontext)
+    print(f"Kontext '{args.kontext}' → das System waehlt SELBST: Formel '{formel}' (ohne User-Entscheid)")
+    motor = DualerMotor(formel=formel)
+    for t, rate, menge in (motor.schritt() for _ in range(schritte)):
+        print(f"  Schritt {t}: r = {rate:>10,} · Menge = {menge:>15,}u · faellt nie: {motor.supply_faellt_nie()}")
+    print(f"  Kontext-Tabelle ({len(KONTEXT_FORMELN)} Eintraege, gebunden): "
+          + " · ".join(f"{k}→{v}" for k, v in sorted(KONTEXT_FORMELN.items())))
+    return 0
+
+
 def cmd_verify(_args) -> int:
     assert CHAINS * SEKTOR_GRAD == 360
     assert TONNE == 9
@@ -147,6 +160,14 @@ def cmd_auto(args) -> int:
 
 
 def cmd_qc(args) -> int:
+    if args.papier_roh:
+        pr = qcode.papier_roh(".")
+        if pr["heil"]:
+            print(f"qc PAPIER ROH: {pr['dateien']} .md-Dateien 1:1 durch alle vier Optionen — ungewrappt + ungeparst byte-identisch (Emulator + Compiler, serverless).")
+            return 0
+        for f in pr["fehler"]:
+            print(f"ABWEICHUNG: {f}")
+        return 1
     if args.puls:
         netz = qcode.JKNetz(zellen=args.zellen)
         erg = None
@@ -232,9 +253,13 @@ def cmd_historie(args) -> int:
             return 1
         print("Historie-Ketten heil: Verkettung + Gegenwarts-Nachweis OK (außerhalb von GitHub, dual parallel TON ⟷ GitHub).")
         return 0
+    live = stn.readme_aktualisieren(args.wurzel)
     bericht = h.historisiere()
     print(f"Historie: {bericht['neu']} neu · {bericht['veraendert']} verändert · {bericht['entfernt']} entfernt · {bericht['unveraendert']} unverändert")
     print(f"Blöcke angehängt: {bericht['bloecke']} — dual parallel in: {', '.join(bericht['side_chains'])}")
+    if "grund" not in live:
+        zustand = "aktualisiert (LIVE)" if live["aktualisiert"] else "unverändert (schon aktuell)"
+        print(f"README-Live-Blöcke: {zustand} — Gesamt {live['gesamt']} Blöcke, Grafik {'ja' if live['grafik'] else 'nein'}")
     fehler = h.pruefe()
     print("Ketten heil." if not fehler else f"VERLETZUNG: {fehler}")
     return 0 if not fehler else 1
@@ -261,6 +286,10 @@ def cmd_seiten(args) -> int:
     usdt_eur = Fraction(str(args.usdt_eur).replace(",", "."))
     b = stn.bericht(wurzel=args.wurzel, usdt_eur=usdt_eur)
     print(stn.drucke(b))
+    if args.readme:
+        live = stn.readme_aktualisieren(args.wurzel)
+        if "grund" not in live:
+            print(f"README-Live-Blöcke: {'aktualisiert' if live['aktualisiert'] else 'unverändert (schon aktuell)'} — Gesamt {live['gesamt']} Blöcke")
     return 0
 
 
@@ -432,6 +461,10 @@ def main(argv=None) -> int:
 
     unter.add_parser("status", help="Kern-Größen zeigen").set_defaults(func=cmd_status)
     unter.add_parser("zyklen", help="3 Zyklen + t* + Vermietung zeigen").set_defaults(func=cmd_zyklen)
+    p_motor = unter.add_parser("motor", help="Dualer Motor R⟷M: das System waehlt die Formel SELBST per Kontext (summe = Zyklen-Daten, produkt = Superexponentiell) — ohne User-Entscheid")
+    p_motor.add_argument("--kontext", default="zyklen", help="Spec-Kontext (zyklen|menge|supply|superexponentiell|...)")
+    p_motor.add_argument("--schritte", type=int, default=3, help="Motor-Schritte (max 64)")
+    p_motor.set_defaults(func=cmd_motor)
     unter.add_parser("verify", help="Kern-Invarianten prüfen").set_defaults(func=cmd_verify)
 
     p_scan = unter.add_parser("scan", help="Deep-Secure-Abgleichs-Scanning")
@@ -484,6 +517,7 @@ def main(argv=None) -> int:
     p_qc.add_argument("--puls", type=int, default=0, help="JK-Takt: 1..64 Pulse, 4 Zustaende parallel paritaetisch")
     p_qc.add_argument("--zellen", type=int, default=8)
     p_qc.add_argument("--trocken", action="store_true", help="nur Sektionen zaehlen, nichts deployen")
+    p_qc.add_argument("--papier-roh", action="store_true", help="ALLE .md 1:1 durch wrap/unwrap/parse/unparse (papier roh, Emulator + Compiler-Beweis)")
     p_qc.set_defaults(func=cmd_qc)
     p_dauer = unter.add_parser("dauer", help="Dauerlauf: durchscannen → laufen lassen → abbrechen → verbessern/erweitern → wieder (Lauf-Register)")
     p_dauer.add_argument("--zyklen", type=int, default=1)
@@ -496,6 +530,7 @@ def main(argv=None) -> int:
     p_sch.add_argument("--registriere", nargs=3, metavar=("SCHICHT", "eigen|fremd", "NAME"), help="Eintrag nachtragen (idempotent, gebunden)")
     p_sch.set_defaults(func=cmd_schichten, registriere=None)
     p_seiten = unter.add_parser("seiten", help="Seiten-Status: läuft SAI 0? Blockhöhen, Werte je Coin/Chain/LP, SAI 10 dual TON ⟷ GitHub, Euro (Referenz)")
+    p_seiten.add_argument("--readme", action="store_true", help="Live-Blöcke in README.md aktualisieren (Matrix + GESAMT + Statistik-Grafik, nur an den exakten Stellen)")
     p_seiten.add_argument("--usdt-eur", default="0,92", help="Referenzkurs USDT/EUR (Angabe, kein Markt-Feed)")
     p_seiten.add_argument("--wurzel", default=".")
     p_seiten.set_defaults(func=cmd_seiten)

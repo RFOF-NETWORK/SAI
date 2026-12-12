@@ -22,10 +22,40 @@ CYCLE_DATA = {
 
 
 FORMELN = ("summe", "produkt")
-"""Zwei Spec-Formeln, beide erhalten (Erhaltungsheilung):
-  summe   — Supply = 9 + Σ 9^t (ordner/dualer_motor.md, Zyklen-Daten)
-  produkt — Supply = u·9^(t(t+1)/2) (ordner/ki_rate_engine.md, superexponentiell)
-Die Entscheidung, welche gilt, bleibt beim USER — der Motor fährt beide."""
+"""Beide Spec-Formeln GELTEN (USER-Entscheid 2026-12-12: beides) — je Kontext:
+  summe   — Zyklen-Daten 1u→92u→66.431u→48.427.562u (ordner/dualer_motor.md,
+            Kompakt-Diagramm ZYKLUS 1–3, Kern-Diagramm)
+  produkt — Superexponentielle Menge A(t) = u·9^(t(t+1)/2) (ordner/ki_rate_engine.md,
+            zusammenfuehrung.md: „Supply(t) = u·9^(t(t+1)/2)“, MENGE-Kasten im Kern)
+Der Motor fährt beide gleichzeitig (Erhaltungsheilung: Form bleibt, beide heil)."""
+
+KONTEXT_FORMELN = {
+    "zyklen": "summe",
+    "zyklus": "summe",
+    "kompakt": "summe",
+    "kern": "summe",
+    "genesis": "summe",
+    "menge": "produkt",
+    "supply": "produkt",
+    "superexponentiell": "produkt",
+    "ki_rate": "produkt",
+}
+"""Kontext → Formel: das System entscheidet SELBST, ohne den User —
+deterministisch, aus den .md-Quellen abgeleitet, gebunden an diese Tabelle."""
+
+MAX_KONTEXT = 64
+
+
+def waehle_formel(kontext: str) -> str:
+    """Selbst-Ausführfähigkeit ohne User: der KONTEXT wählt die Formel.
+    Kontext kommt aus der Spec (Zyklen-Diagramm ↔ Menge-Superexponentielle),
+    die Zuordnung ist deterministisch und gebunden (MAX_KONTEXT)."""
+    if len(kontext) > MAX_KONTEXT:
+        raise ValueError(f"kontext laenger als {MAX_KONTEXT} Zeichen")
+    formel = KONTEXT_FORMELN.get(kontext.strip().lower())
+    if formel is None:
+        raise KeyError(f"unbekannter Kontext {kontext!r} — waehle aus {sorted(KONTEXT_FORMELN)}")
+    return formel
 
 
 class DualerMotor:

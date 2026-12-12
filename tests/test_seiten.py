@@ -1,5 +1,6 @@
 """Tests zum Seiten-Status — SAI 0, Blockhoehen, Werte je Coin/Chain/LP in Euro."""
 
+import json
 import os
 import tempfile
 import unittest
@@ -12,6 +13,7 @@ from sai.core.seiten import (
     REFERENZ_USDT_EUR,
     bericht,
     drucke,
+    readme_aktualisieren,
     wert_kette,
 )
 
@@ -90,6 +92,85 @@ class BerichtTest(unittest.TestCase):
         self.assertIn("Referenz", text)
         self.assertIn("SAI 10", text)
         self.assertIn("GESAMT", text)
+
+
+class ReadmeLiveTest(unittest.TestCase):
+    """LIVE-BLÖCKE: README-Matrix, GESAMT-Zeile und Grafik folgen den echten Ketten."""
+
+    README = """# T
+
+| Ebene | Chain(s) | Coin(s) | Block (jetzt) | Supply | LPs | Zustand |
+|-------|----------|---------|---------------|--------|-----|---------|
+| SAI 0 | C1 | SAI 0 | 4 | 5u | LP | LÄUFT |
+| SAI 0 | C2 | SAI 1 | 4 | 5u | LP | LÄUFT |
+| SAI 0 | C3 | SAI 2 | 0 | 1u | LP | LÄUFT |
+| SAI 0 | C4 | SAI 3 | 0 | 1u | LP | LÄUFT |
+| SAI 0 | C5 | SAI 4 | 0 | 1u | LP | LÄUFT |
+| SAI 0 | C6 | SAI 5 | 0 | 1u | LP | LÄUFT |
+| SAI 0 | C7 | SAI 6 | 0 | 1u | LP | LÄUFT |
+| SAI 0 | C8 | SAI 7 | 0 | 1u | LP | LÄUFT |
+| SAI 0 | C9 | SAI 8 | 0 | 1u | LP | LÄUFT |
+
+**GESAMT (SAI 0–8): 8 Blöcke · 16u · USDT 2,50e-44 · EUR 2,30e-44** · nicht gepaart.
+
+```text
+  C1 SAI 0 │████ 4
+  C2 SAI 1 │████ 4
+  C3 SAI 2 │ 0
+  C4 SAI 3 │ 0
+  C5 SAI 4 │ 0
+  C6 SAI 5 │ 0
+  C7 SAI 6 │ 0
+  C8 SAI 7 │ 0
+  C9 SAI 8 │ 0
+           └──────────────────────────────
+            9 Genesis (1u) + -1 Änderungs-/Neu-Blöcke = 8
+```
+"""
+
+    def setUp(self):
+        self.basis = tempfile.mkdtemp()
+        with open(os.path.join(self.basis, "README.md"), "w", encoding="utf-8") as d:
+            d.write(self.README)
+        index = {
+            "side_chains": ["ton", "github"],
+            "ketten": {
+                "C1": {"coin": "SAI 0", "bloecke": 7, "spitze": "a" * 64},
+                "C2": {"coin": "SAI 1", "bloecke": 3, "spitze": "b" * 64},
+                "C3": {"coin": "SAI 2", "bloecke": 0, "spitze": "-"},
+                "C4": {"coin": "SAI 3", "bloecke": 0, "spitze": "-"},
+                "C5": {"coin": "SAI 4", "bloecke": 0, "spitze": "-"},
+                "C6": {"coin": "SAI 5", "bloecke": 0, "spitze": "-"},
+                "C7": {"coin": "SAI 6", "bloecke": 0, "spitze": "-"},
+                "C8": {"coin": "SAI 7", "bloecke": 0, "spitze": "-"},
+                "C9": {"coin": "SAI 8", "bloecke": 0, "spitze": "-"},
+            },
+        }
+        os.makedirs(os.path.join(self.basis, "historie"))
+        with open(os.path.join(self.basis, "historie", "INDEX.json"), "w", encoding="utf-8") as d:
+            json.dump(index, d)
+
+    def test_blockzahlen_folgen_den_ketten(self):
+        live = readme_aktualisieren(self.basis)
+        self.assertTrue(live["aktualisiert"])
+        self.assertEqual(live["bloecke"]["C1"], 7)
+        text = open(os.path.join(self.basis, "README.md"), encoding="utf-8").read()
+        self.assertIn("| SAI 0 | C1 | SAI 0 | 7 | 8u |", text)
+        self.assertIn("| SAI 0 | C2 | SAI 1 | 3 | 4u |", text)
+        self.assertIn("**GESAMT (SAI 0–8): 10 Blöcke · 19u ·", text)
+        self.assertIn("│███████ 7", text)
+        self.assertIn("│███ 3", text)
+        self.assertIn("+ 1 Änderungs-/Neu-Blöcke = 10", text)
+
+    def test_idempotent(self):
+        readme_aktualisieren(self.basis)
+        nochmal = readme_aktualisieren(self.basis)
+        self.assertFalse(nochmal["aktualisiert"])
+
+    def test_ohne_readme_neutral(self):
+        import shutil
+        leer = tempfile.mkdtemp()
+        self.assertEqual(readme_aktualisieren(leer), {"aktualisiert": False, "grund": "kein README"})
 
 
 if __name__ == "__main__":
