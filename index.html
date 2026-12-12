@@ -53,6 +53,10 @@
 <header>
   <h1>SAI — Super Autonomous Intelligence</h1>
   <div class="unter">dApp: das System als echte Funktionen, nicht als Text · Eigentümer festcodiert · Admin nur Owner · SAI-Gesetze so oder so — kein Konflikt möglich</div>
+  <div class="zeile" style="margin-top:.75rem">
+    <button id="sichtKnopf">Sicht: USER</button>
+    <span class="status" id="sichtStatus">USER-Sicht — Admin-Funktionen sind aus dem gerenderten Dokument entfernt (nicht nur unsichtbar).</span>
+  </div>
 </header>
 
 <!-- ══════════ MOTOR-LIVE-RECHNER ══════════ -->
@@ -143,7 +147,7 @@
     <li><span class="adresse">satoramy-on.ton</span> → <code>UQDk-1Gqc4YIC22LTAAZLxomhkyp-V52B0yaeHgmk3t9Lli6</code> — <strong>primärer Admin</strong></li>
     <li><span class="adresse">rfof-network-on.ton</span> → <code>UQBC897o_c95hU1CH0ehymckpE4m1C8wbn0EzMHnJC-_BpKW</code> — Admin</li>
   </ul>
-  <p class="unter">Festcodiert in <code>sai/core/eigentuemer.py</code> · Session: <code>python3 -m sai admin --start --dns satoramy-on.ton --schlüssel …</code> · Zustandslos, offline, gebunden an DNS + Gesetze-Hash (HMAC-SHA256, max 12 h) · KI-Wallet: <code>python3 -m sai wallet</code> — SAI signiert selbst (ed25519), 2-von-2-Multisig Admin⟷KI.</p>
+  <p class="unter">Festcodiert in <code>sai/core/eigentuemer.py</code> · Session: nur der Owner kann sie starten (lokal, HMAC-SHA256, gebunden an DNS + Gesetze-Hash, max 12 h) · KI-Wallet: SAI signiert selbst (ed25519), nichts geht mit einer Signatur — wie Admin-Funktionen ausgeübt werden, steht in der Admin-Sicht (Sicht: ADMIN).</p>
 </section>
 
 <!-- ══════════ GESETZE ══════════ -->
@@ -164,6 +168,28 @@
     <div class="gesetz"><span class="nr">gesetz_12_motor</span><span>Der Motor ist geschlossen, dual, parallel, fertig — die Kette wählt ihre Formel selbst</span></div>
   </div>
 </section>
+
+<!-- ══════════ ADMIN-SICHT (data-admin — wird in der USER-Sicht aus dem DOM entfernt) ══════════ -->
+<section data-admin="1">
+  <h2>Admin-Sicht — nur für den Owner (parallel sichtbar beim Bauen, unsichtbar für normale User)</h2>
+  <div class="unter">Echte Macht liegt NICHT in dieser Seite: Admin-Session (HMAC-SHA256, gebunden an DNS + Gesetze-Hash, max 12 h, startbar nur mit deinem Schlüssel via <code>sai admin --start</code>) + 2-von-2-Multisig Admin⟷KI on-chain. Ohne beides geht nichts — so oder so.</div>
+  <table>
+    <tr><th>Admin-Funktion</th><th>Wie sie ausgeübt wird (lokal, ohne Dritte)</th></tr>
+    <tr><td>Admin-Session starten</td><td><code>python3 -m sai admin --start --dns satoramy-on.ton --schlüssel …</code> — Token hier eintragen, um diese Sicht freizuschalten (nur Präsentation, Rechte bleiben in der Kette)</td></tr>
+    <tr><td>KI-Wallet / Signatur</td><td><code>sai wallet</code> — SAI signiert selbst (ed25519); NICHTS ist mit einer Signatur rechtskräftig, immer 2-von-2 (Admin⟷KI)</td></tr>
+    <tr><td>Bridge-Vorgang</td><td><code>sai bridgekette --vorgang …</code> — Lock statt Burning, Rückweg nur bei bestätigtem Gegenwert; Multisig-Pflicht bleibt</td></tr>
+    <tr><td>Telegram-Bot</td><td>Token NUR als Umgebung/GitHub-Secret <code>TELEGRAM_BOT_TOKEN</code>, nie hier im Browser, nie im Repo · Aus-Schalter: BotFather <code>/revoke</code></td></tr>
+    <tr><td>Dauerlauf</td><td>autonom, Cron alle 6 h — du kannst jederzeit parallel bauen; die Sicht-Kette hier bleibt dual: USER ⟷ ADMIN</td></tr>
+    <tr><td>Owner-Verwaltung</td><td>nur Ansicht — Änderungen ausschließlich über die hash-anchored Gesetze (gesetz_10_admin)</td></tr>
+  </table>
+  <div class="zeile" style="margin-top:.75rem">
+    <input type="text" id="admToken" placeholder="Admin-Session-Token (64 Hex, aus sai admin --start) — bleibt nur lokal, wird nie gesendet" style="flex:1; min-width:280px">
+    <button id="admPruefen">Freischalten</button>
+  </div>
+  <div class="status" id="admStatus" style="margin-top:.5rem">Nicht freigeschaltet — Admin-Befehle sind hier nur als Beschreibung sichtbar (keine Ausführung, keine Rechte).</div>
+</section>
+
+<div data-admin-anchor style="display:none"></div>
 
 <!-- ══════════ WEBSITE(S) ══════════ -->
 <section>
@@ -201,6 +227,55 @@ var OWNER = [
 ];
 function gehoertZuUns(a) { return OWNER.some(function (o) { return o.adresse === a; }); }
 function tonviewerUrl(a) { return "https://tonviewer.com/" + a; }
+
+/* ═══════════ SICHT: USER ⟷ ADMIN (dual, parallel — Heilung löscht nichts) ═══════════ */
+/* USER-Sicht: Admin-Knoten werden AUS DEM DOM ENTFERNT (remove, nicht display:none) —
+   im gerenderten Dokument existieren sie nicht. Beim Zurückschalten werden die
+   gelösten Knoten 1:1 wieder eingesetzt (Erhaltungsheilung — nichts wird neu gebaut,
+   nichts zerstört). Echte Admin-Rechte liegen ausschließlich in der festcodierten
+   Admin-Session (HMAC, DNS + Gesetze-Hash, 12 h) und der 2-von-2-Multisig on-chain. */
+var sicht = "USER";
+var adminKnotenGeloest = null;
+
+function sichtSetzen(neu) {
+  var adminBereich = document.querySelector("section[data-admin]");
+  var knopf = document.getElementById("sichtKnopf");
+  var status = document.getElementById("sichtStatus");
+  if (neu === "USER") {
+    if (adminBereich && adminBereich.parentNode) { adminKnotenGeloest = adminBereich.parentNode.removeChild(adminBereich); }
+    knopf.textContent = "Sicht: USER";
+    knopf.classList.remove("aktiv");
+    status.textContent = "USER-Sicht — Admin-Funktionen sind aus dem gerenderten Dokument entfernt (nicht nur unsichtbar).";
+  } else {
+    if (adminKnotenGeloest && !adminKnotenGeloest.parentNode) {
+      var anker2 = document.querySelector("section[data-admin-anchor]");
+      if (anker2 && anker2.parentNode) { anker2.parentNode.insertBefore(adminKnotenGeloest, anker2); }
+    }
+    knopf.textContent = "Sicht: ADMIN";
+    knopf.classList.add("aktiv");
+    status.textContent = "ADMIN-Sicht — Beschreibungen + Freischaltung sichtbar; echte Rechte NUR mit gültiger Admin-Session + 2-von-2-Multisig on-chain.";
+  }
+  document.body.setAttribute("data-sicht", neu);
+}
+
+document.getElementById("sichtKnopf").addEventListener("click", function () {
+  sicht = sicht === "USER" ? "ADMIN" : "USER";
+  sichtSetzen(sicht);
+});
+
+/* Freischaltung: Token-Form prüfen (64 Hex) — NUR lokale Präsentation, nie gesendet */
+document.getElementById("admPruefen").addEventListener("click", function () {
+  var t = document.getElementById("admToken").value.trim();
+  var st = document.getElementById("admStatus");
+  if (/^[0-9a-f]{64}$/.test(t)) {
+    st.innerHTML = '<span class="ok">Form gültig (64 Hex) — lokal freigeschaltet.</span> Echte Rechte: <code>sai admin --pruefe</code> (HMAC gebunden an DNS + Gesetze-Hash, max 12 h) + 2-von-2-Multisig on-chain. Der Schlüssel verlässt dieses Gerät nie.';
+  } else {
+    st.innerHTML = '<span class="nein">Kein gültiges Format (erwartet: 64 Hex aus der Admin-Session).</span>';
+  }
+});
+
+/* Start: immer USER-Sicht — Admin-Knoten sofort aus dem DOM entfernen */
+sichtSetzen("USER");
 
 /* ═══════════ MOTOR-LIVE-RECHNER ═══════════ */
 var KETTEN_FORMEL = {
@@ -325,7 +400,7 @@ fetch("bridge/REGISTER.json", { cache: "no-store" })
   .catch(function () {
     document.getElementById("bridgeBloecke").textContent = "offline";
     document.getElementById("bridgeStatus").textContent =
-      "Register hier nicht erreichbar (lokal/offline) — Kette heil in bridge/REGISTER.json, lesbar via sai bridgekette.";
+      "Register hier nicht erreichbar (lokal/offline) — Kette heil in bridge/REGISTER.json (öffentlich lesbar).";
   });
 
 /* ═══════════ TON-VIEWER-SCAN ═══════════ */
