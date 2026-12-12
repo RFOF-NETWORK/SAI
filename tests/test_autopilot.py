@@ -57,13 +57,20 @@ class PlanTest(unittest.TestCase):
         erwartet = [
             modul_name(a, b) for i, a in enumerate(namen) for b in namen[i + 1 :]
         ]
-        self.assertEqual(len(erwartet), 3)
+        self.assertEqual(len(erwartet), 10)
         self.assertEqual(
             erwartet,
             [
+                "kombi_crossover__ki_rate_engine.py",
+                "kombi_crossover__menge_engine.py",
+                "kombi_crossover__motor.py",
+                "kombi_crossover__reward_engine.py",
                 "kombi_ki_rate_engine__menge_engine.py",
+                "kombi_ki_rate_engine__motor.py",
                 "kombi_ki_rate_engine__reward_engine.py",
+                "kombi_menge_engine__motor.py",
                 "kombi_menge_engine__reward_engine.py",
+                "kombi_motor__reward_engine.py",
             ],
         )
 
@@ -81,7 +88,7 @@ class LaufTest(unittest.TestCase):
     def test_lauf_baut_alle_kombi_module_in_tempdir(self):
         with tempfile.TemporaryDirectory() as tmp:
             bericht = self._autopilot(tmp).lauf()
-            self.assertEqual(len(bericht["gebaut"]), 3)
+            self.assertEqual(len(bericht["gebaut"]), 10)
             ordner = os.path.join(tmp, "sai", "core", "kombi")
             for name in (
                 "kombi_ki_rate_engine__menge_engine.py",
@@ -108,14 +115,14 @@ class LaufTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             ap = self._autopilot(tmp)
             erster = ap.lauf()
-            self.assertEqual(len(erster["gebaut"]), 3)
+            self.assertEqual(len(erster["gebaut"]), 10)
             zweiter = ap.lauf()
             self.assertEqual(zweiter["gebaut"], [])
             index_pfad = os.path.join(tmp, "sai", "core", "kombi", "INDEX.json")
             self.assertTrue(os.path.exists(index_pfad))
             with open(index_pfad, "r", encoding="utf-8") as f:
                 index = json.load(f)
-            self.assertEqual(len(index), 3)
+            self.assertEqual(len(index), 10)
             for sha in index.values():
                 self.assertEqual(len(sha), 64)
 
@@ -139,7 +146,7 @@ class LaufTest(unittest.TestCase):
     def test_gebunden_batch_und_arbeiter(self):
         with tempfile.TemporaryDirectory() as tmp:
             bericht = self._autopilot(tmp, batch=1, arbeiter=1, zyklen=1).lauf()
-            self.assertEqual(len(bericht["gebaut"]), 3)
+            self.assertEqual(len(bericht["gebaut"]), 10)
             self.assertLessEqual(BATCH, 64)
             self.assertLessEqual(ARBEITER, 64)
             self.assertLessEqual(MAX_T, 64)

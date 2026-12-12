@@ -54,12 +54,17 @@ KOMBINIERBAR: Dict[str, Tuple[str, ...]] = {
     "menge_engine": ("menge",),
     "reward_engine": ("reward_rate",),
     "ki_rate_engine": ("beschleunigung", "zweite_beschleunigung"),
+    "motor": ("DualerMotor",),
+    "crossover": ("zunahme", "finde_t_stern"),
 }
 """Whitelist kombinierbarer Kern-Module: Modul → seine Bausteinfunktionen.
 
 Jedes Paar daraus wird zu einem Kombi-Modul mit echter Identitaet
-(M(t) = ∏ r(i) · r(t+1) − r(t) = b(t) · b(t+1) − b(t) = b²(t)) —
-siehe sai/core/menge_engine.py, reward_engine.py, ki_rate_engine.py.
+(M(t) = ∏ r(i) · r(t+1) − r(t) = b(t) · b(t+1) − b(t) = b²(t) ·
+Motor(produkt) ≡ M(t) · zunahme(t) = M(t+1) − M(t) · t* zwischen
+Zyklus 1 und 2 · zyklus_rate(k) = r(3k−1) · apy fällt als Fraction) —
+siehe sai/core/menge_engine.py, reward_engine.py, ki_rate_engine.py,
+motor.py, crossover.py.
 """
 
 
@@ -153,6 +158,205 @@ def pruefe() -> bool:
         if prod != menge(t):
             return False
     return True
+'''
+
+_KOERPER[frozenset({"crossover", "ki_rate_engine"})] = '''
+from sai.core.crossover import zunahme
+from sai.core.ki_rate_engine import beschleunigung
+
+MAX_T = 8
+
+
+def kombiniert(t: int) -> tuple:
+    """Crossover ⟷ KI-Rate: (zunahme(t), beschleunigung(t)) — beide wachsen."""
+    return (zunahme(t), beschleunigung(t))
+
+
+def pruefe() -> bool:
+    """zunahme(t) == 9^(t(t+1)/2)·(9^(t+1) − 1) und b(t) == 8·9^t — gebunden bis MAX_T."""
+    for t in range(1, MAX_T + 1):
+        if zunahme(t) != 9 ** (t * (t + 1) // 2) * (9 ** (t + 1) - 1):
+            return False
+        if beschleunigung(t) != 8 * 9 ** t:
+            return False
+    return True
+'''
+
+_KOERPER[frozenset({"crossover", "menge_engine"})] = '''
+from sai.core.crossover import ist_crossover, zunahme
+from sai.core.menge_engine import menge
+
+MAX_T = 8
+
+
+def kombiniert(t: int) -> tuple:
+    """Crossover ⟷ M: (zunahme(t), menge(t)) — Zunahme ist die Mengen-Differenz."""
+    return (zunahme(t), menge(t))
+
+
+def pruefe() -> bool:
+    """zunahme(t) == M(t+1) − M(t), M fällt nie, ab t* gilt Zunahme > Abnahme."""
+    for t in range(1, MAX_T + 1):
+        if zunahme(t) != menge(t + 1) - menge(t):
+            return False
+        if menge(t + 1) <= menge(t):
+            return False
+    t_stern = None
+    for t in range(1, MAX_T + 1):
+        if ist_crossover(t):
+            t_stern = t
+            break
+    if t_stern is None or not all(ist_crossover(t) for t in range(t_stern, MAX_T + 1)):
+        return False
+    return True
+'''
+
+_KOERPER[frozenset({"crossover", "motor"})] = '''
+from sai.core.crossover import zunahme
+from sai.core.motor import DualerMotor
+
+MAX_T = 8
+
+
+def kombiniert(t: int) -> tuple:
+    """Crossover ⟷ Motor: (zunahme(t), Motor-Menge nach t Schritten)."""
+    motor = DualerMotor("produkt")
+    for _ in range(t):
+        motor.schritt()
+    return (zunahme(t), motor.menge_u)
+
+
+def pruefe() -> bool:
+    """Motor-Zustandsdifferenzen == zunahme(t) — der Motor fährt den Wertpfad."""
+    motor = DualerMotor("produkt")
+    zustand = [motor.menge_u]
+    for t in range(1, MAX_T + 2):
+        zustand.append(motor.schritt()[2])
+    for t in range(1, MAX_T + 1):
+        if zustand[t + 1] - zustand[t] != zunahme(t):
+            return False
+    return motor.supply_faellt_nie()
+'''
+
+_KOERPER[frozenset({"crossover", "reward_engine"})] = '''
+from sai.core.crossover import finde_t_stern, ist_crossover
+from sai.core.reward_engine import reward_rate, zyklus_rate
+
+MAX_T = 8
+
+
+def kombiniert(t: int) -> tuple:
+    """Crossover ⟷ R: (zyklus_rate(t) für t=1..3, t*) — Raten der 3 Zyklen."""
+    if t not in (1, 2, 3):
+        raise ValueError("Zyklus muss 1, 2 oder 3 sein.")
+    return (zyklus_rate(t), finde_t_stern())
+
+
+def pruefe() -> bool:
+    """zyklus_rate(k) == r(3k−1) (81, 59049, 43M) und t* zwischen Zyklus 1 und 2."""
+    for k in (1, 2, 3):
+        if zyklus_rate(k) != reward_rate(3 * k - 1):
+            return False
+    t_stern = finde_t_stern()
+    if t_stern < 1 or t_stern > MAX_T:
+        return False
+    if ist_crossover(t_stern - 1):
+        return False
+    return all(ist_crossover(t) for t in range(t_stern, MAX_T + 1))
+'''
+
+_KOERPER[frozenset({"ki_rate_engine", "motor"})] = '''
+from sai.core.ki_rate_engine import beschleunigung, zweite_beschleunigung
+from sai.core.motor import DualerMotor
+from sai.core.reward_engine import reward_rate
+
+MAX_T = 8
+
+
+def kombiniert(t: int) -> tuple:
+    """KI-Rate ⟷ Motor: (Motor-Rate nach t Schritten, b(t), b²(t))."""
+    motor = DualerMotor("produkt")
+    for _ in range(t):
+        motor.schritt()
+    return (motor.t, motor._gesichte[-1][1], beschleunigung(t), zweite_beschleunigung(t))
+
+
+def pruefe() -> bool:
+    """Motor-Rate == r(t), Raten-Differenz == b(t), b-Differenz == b²(t)."""
+    motor = DualerMotor("produkt")
+    raten = [0]
+    for _ in range(MAX_T + 1):
+        raten.append(motor.schritt()[1])
+    for t in range(1, MAX_T + 1):
+        if raten[t] != reward_rate(t):
+            return False
+        if raten[t + 1] - raten[t] != beschleunigung(t):
+            return False
+        if beschleunigung(t + 1) - beschleunigung(t) != zweite_beschleunigung(t):
+            return False
+    return True
+'''
+
+_KOERPER[frozenset({"menge_engine", "motor"})] = '''
+from sai.core.menge_engine import menge
+from sai.core.motor import DualerMotor
+
+MAX_T = 8
+
+
+def kombiniert(t: int) -> tuple:
+    """M ⟷ Motor: (menge(t), Motor produkt, Motor summe) — beide Formeln fahren."""
+    p = DualerMotor("produkt")
+    s = DualerMotor("summe")
+    for _ in range(t):
+        p.schritt()
+        s.schritt()
+    return (menge(t), p.menge_u, s.menge_u)
+
+
+def pruefe() -> bool:
+    """Motor produkt == M(t), Motor summe == 9 + Σ 9^i — kein Burning, beide heil."""
+    p = DualerMotor("produkt")
+    s = DualerMotor("summe")
+    for t in range(1, MAX_T + 1):
+        p.schritt()
+        s.schritt()
+        if p.menge_u != menge(t):
+            return False
+        if s.menge_u != 9 + sum(9 ** i for i in range(1, t + 1)):
+            return False
+    return p.supply_faellt_nie() and s.supply_faellt_nie()
+'''
+
+_KOERPER[frozenset({"motor", "reward_engine"})] = '''
+from fractions import Fraction
+
+from sai.core.motor import DualerMotor
+from sai.core.reward_engine import apy, reward_rate, zyklus_rate
+
+MAX_T = 8
+
+
+def kombiniert(t: int) -> tuple:
+    """Motor ⟷ R: (Motor-Rate nach t Schritten, reward_rate(t)) — R ⟷ M ⟷ R."""
+    motor = DualerMotor("produkt")
+    for _ in range(t):
+        motor.schritt()
+    return (motor._gesichte[-1][1], reward_rate(t))
+
+
+def pruefe() -> bool:
+    """Motor-Rate == r(t), zyklus_rate(k) == r(3k−1), APY fällt als exakte Fraction."""
+    motor = DualerMotor("produkt")
+    for t in range(1, MAX_T + 1):
+        if motor.schritt()[1] != reward_rate(t):
+            return False
+    for k in (1, 2, 3):
+        if zyklus_rate(k) != reward_rate(3 * k - 1):
+            return False
+    if apy(1) != Fraction(125, 1000):
+        return False
+    return apy(1) > apy(2) > apy(3)
 '''
 
 _INIT_TEXT = '"""Kombi-Module — autonom vom SAI-KI-Autopiloten gebaut.\n\nRegistry: INDEX.json (nie zweimal bauen, nie wieder anfassen).\nSiehe sai/core/autopilot.py und bautagebuch.md.\n"""\n'

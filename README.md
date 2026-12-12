@@ -1,6 +1,6 @@
 # SAI — Super Autonomous Intelligence
 
-![Dateien](https://img.shields.io/badge/Dateien-125-blue)
+![Dateien](https://img.shields.io/badge/Dateien-132-blue)
 ![Umfang](https://img.shields.io/badge/Umfang-~3_MB-informational)
 ![Hash](https://img.shields.io/badge/Git-SHA_256-8A2BE2)
 ![Status](https://img.shields.io/badge/Motor-geschlossen_·_dual_·_parallel_·_fertig-brightgreen)
@@ -124,9 +124,16 @@
 │   │   ├── kombi/
 │   │   │   ├── __init__.py
 │   │   │   ├── INDEX.json
+│   │   │   ├── kombi_crossover__ki_rate_engine.py
+│   │   │   ├── kombi_crossover__menge_engine.py
+│   │   │   ├── kombi_crossover__motor.py
+│   │   │   ├── kombi_crossover__reward_engine.py
 │   │   │   ├── kombi_ki_rate_engine__menge_engine.py
+│   │   │   ├── kombi_ki_rate_engine__motor.py
 │   │   │   ├── kombi_ki_rate_engine__reward_engine.py
-│   │   │   └── kombi_menge_engine__reward_engine.py
+│   │   │   ├── kombi_menge_engine__motor.py
+│   │   │   ├── kombi_menge_engine__reward_engine.py
+│   │   │   └── kombi_motor__reward_engine.py
 │   │   ├── konstanten.py
 │   │   ├── lock_manager.py
 │   │   ├── menge_engine.py
@@ -256,7 +263,7 @@ Die .md-Spezifikation ist umgesetzt als Python-Paket (`sai/`) — **Stdlib-only*
 | [umsetzung.md](umsetzung.md) | Die Spec↔Code-Matrix — was wo 1:1 umgesetzt ist |
 | `sai/core/abgleich.py` | Deep-Secure-Abgleichs-Scanning — SHA-256-Inventar, LINT, Spec-Tests, 1:1 — gebatcht, 8 Threads |
 | `sai/core/autopilot.py` | **KI-Autopilot**: scan → plan (deterministisch) → baue (parallel, gebatcht) → heile → protokoll · Bau-Regeln · INDEX-Registry |
-| `sai/core/kombi/` | Autonom gebaute Kombi-Module mit echten Identitäten: M(t) = ∏r(i) · r(t+1)−r(t) = b(t) · b(t+1)−b(t) = b²(t) |
+| `sai/core/kombi/` | **Autonom gebaute Kombi-Module (10, aus 5 Bausteinen)** mit echten Identitäten: M(t) = ∏r(i) · r(t+1)−r(t) = b(t) · b(t+1)−b(t) = b²(t) · Motor ≡ M · zunahme = ΔM · t* · zyklus_rate = r(3k−1) · APY exakt fallend |
 | `sai/ports.py` + `sai/adapters/` | Ports (eigen ⟷ fremd) + Adapter (lokal offline-first) |
 | `sai/__main__.py` | Ein CLI-Artefakt (Viele Dateien, ein CLI) |
 
