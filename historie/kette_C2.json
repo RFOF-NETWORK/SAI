@@ -359,5 +359,35 @@
    "github": "SAI 10"
   },
   "hash": "5d339e04477e91bd61ae2afe76cc79dfdfc0c99cc2a30efeb7685f2cfbaee052"
+ },
+ {
+  "nummer": 24,
+  "zeit": "2026-12-12T16:19:12Z",
+  "datei": "sai/adapters/tonviewer.py",
+  "coin": "SAI 1",
+  "art": "aenderung",
+  "vorher": "740ffa86abb95cd255dc7365ef61fda3ebfbe01d0cee1bbacf2e98e9ea2a33af",
+  "neu": "11ba7f299ca7832e8e42c18c8fc73e285a6c4efa082198d58ae64ebb50450d2a",
+  "vorher_hash": "5d339e04477e91bd61ae2afe76cc79dfdfc0c99cc2a30efeb7685f2cfbaee052",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "9752e39ca50b8e9e0b9646e2a9d7b1967eac0c8ccb18dcaff21e7e0d62d0b2d0"
+ },
+ {
+  "nummer": 25,
+  "zeit": "2026-12-12T16:19:12Z",
+  "datei": "tests/test_eigentuemer.py",
+  "coin": "SAI 1",
+  "art": "aenderung",
+  "vorher": "aeb87ca0f50f27e2c6cb50cc73166e200ceeb875383c0b87dd6888e31a927232",
+  "neu": "15eebc073ac39bd5dae19fc7067eb46f32b9990416cae3fd9138284e951811e9",
+  "vorher_hash": "9752e39ca50b8e9e0b9646e2a9d7b1967eac0c8ccb18dcaff21e7e0d62d0b2d0",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "2cdf0bcfd487d59e65ff8f15607fe7a2b548ca140d10e0eb9aeeefc3f1b6291d"
  }
 ]

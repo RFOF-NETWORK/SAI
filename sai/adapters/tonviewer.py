@@ -8,10 +8,16 @@ Owner erschaffen? Der Tonviewer-Link (tonviewer.com) bleibt als Tiefe drin.
 Ohne Netz: TROCKENLAUF (ok=False, trocken=True) — wie beim Bot, nichts
 erfunden, nichts gelogen. Die Zuordnung zu uns läuft offline über
 sai/core/eigentuemer.py (OWNER) und braucht KEIN Netz.
+
+SPAM_LISTE: die gescannten Scam-Absender der Owner-Wallets, als
+Präfix-Anker (erste 4 Bytes der Rohform) hash-verankert — sai tonviewer
+flaggt sie automatisch (spam/spam_grund im Scan-Ergebnis). Der Anker-Hash
+(spam_anker) belegt die unveränderte Form der Liste, so oder so.
 """
 
 import base64
 import binascii
+import hashlib
 import json
 import os
 import urllib.request
@@ -63,15 +69,73 @@ def tonviewer_url(adresse: str) -> str:
 
 
 def gehoert_zu_uns(adresse: str) -> bool:
-    """Ist die Adresse eine der festcodierten Owner-Adressen (offline, so oder so)?"""
-    return any(e["adresse"] == adresse for e in OWNER)
+    """Ist die Adresse eine der festcodierten Adressen (offline, so oder so)?
+
+    Normalisiert über die Rohform: user-friendly ⟷ Rohform ⟷ Jetton (0:hex)
+    — dieselbe Adresse zählt einmal, in jeder Form."""
+    roh = rohform(adresse) or (adresse or "").strip().lower()
+    for e in OWNER:
+        if e["adresse"] == adresse or e["adresse"] == roh:
+            return True
+        e_roh = rohform(e["adresse"])
+        if e_roh is not None and e_roh == roh:
+            return True
+    return False
 
 
 def adresse_fuer_dns(domain: str) -> str | None:
     """Festcodierte Adresse für eine Owner-DNS — offline, ohne Netz."""
+    if not domain:
+        return None
     for e in OWNER:
         if e["dns"] == domain:
             return e["adresse"]
+    return None
+
+
+SPAM_LISTE = (
+    {"praefix": "0:077f69b0", "name": "CyberNode VIP", "art": "koeder"},
+    {"praefix": "0:9aa31426", "name": "gramwallet.cc", "art": "fake_nft"},
+    {"praefix": "0:d67b7881", "name": "TonerVooBot", "art": "bot_spam"},
+    {"praefix": "0:24a0888f", "name": "TonerVooBot/@LiveFeed", "art": "bot_spam"},
+    {"praefix": "0:d5e51927", "name": "TonerVooBot", "art": "bot_spam"},
+    {"praefix": "0:aaa71dfb", "name": "TonerVooBot", "art": "bot_spam"},
+    {"praefix": "0:20b0bb42", "name": "@LiveFeed", "art": "bot_spam"},
+    {"praefix": "0:dfbd5be8", "name": "UUID-Spam", "art": "spam"},
+    {"praefix": "0:1dacbd77", "name": "tonfeed.fun", "art": "spam"},
+    {"praefix": "0:f9bb43b8", "name": "@commnews", "art": "spam"},
+    {"praefix": "0:0f172230", "name": "@ShakerHubBot", "art": "bot_spam"},
+    {"praefix": "0:f14df199", "name": "@GramFloodingBot", "art": "bot_spam"},
+    {"praefix": "0:2a594724", "name": "@pgon SBP", "art": "koeder"},
+    {"praefix": "0:d722c1e8", "name": "@nong", "art": "spam"},
+    {"praefix": "0:8e17f34c", "name": "omgton.cc", "art": "koeder"},
+)
+"""Gescannte Scam-Absender der Owner-Wallets — Präfix-Anker (erste 4 Bytes
+der Rohform). Kollisionschance 1/2^32 je Paar: praktisch ausgeschlossen.
+Volle Adressen folgen beim nächsten Live-Scan — nichts erfunden, nur was
+gescannt wurde. Hash-verankert über spam_anker() (jede Änderung ändert ihn)."""
+
+FAKE_DNS = "coneticnews-on-telegram7.ton"
+"""Fake-DNS-Domain aus dem Scan — gehört NICHT zu uns."""
+
+
+def spam_anker() -> str:
+    """Hash über die festcodierte Spam-Liste — jede Änderung ändert den Anker."""
+    roh = "|".join(f"{e['praefix']}={e['name']}={e['art']}" for e in SPAM_LISTE)
+    return hashlib.sha256(f"{roh}|{FAKE_DNS}".encode("utf-8")).hexdigest()
+
+
+def spam_pruefe(adresse: str) -> dict | None:
+    """Ist die Adresse (Rohform oder user-friendly) in der Spam-Liste? Offline."""
+    roh = rohform(adresse)
+    if roh is None:
+        a = (adresse or "").strip().lower()
+        roh = a if a.startswith("0:") and len(a) == 66 else None
+    if not roh:
+        return None
+    for eintrag in SPAM_LISTE:
+        if roh.startswith(eintrag["praefix"]):
+            return dict(eintrag)
     return None
 
 
@@ -100,6 +164,8 @@ class TonViewerAdapter(TonViewerPort):
                 "trocken": True,
                 "adresse": adresse,
                 "gehoert_zu_uns": gehoert_zu_uns(adresse),
+                "spam": spam_pruefe(adresse) is not None,
+                "spam_grund": (spam_pruefe(adresse) or {}).get("name", ""),
                 "viewer": tonviewer_url(adresse),
                 "beschreibung": "kein Netz oder TROCKENLAUF — Abgleich nur offline (Zuordnung zu uns steht fest)",
             }
@@ -116,6 +182,8 @@ class TonViewerAdapter(TonViewerPort):
             "balance_ton": round(int(roh.get("balance", 0)) / NANO, 6),
             "letzte_aktivitaet": roh.get("last_activity"),
             "gehoert_zu_uns": gehoert_zu_uns(adresse),
+            "spam": spam_pruefe(adresse) is not None,
+            "spam_grund": (spam_pruefe(adresse) or {}).get("name", ""),
             "durch_owner_erschaffen": gehoert_zu_uns(adresse) and roh.get("status") == "active",
             "viewer": tonviewer_url(adresse),
         }
@@ -159,11 +227,20 @@ class TonViewerAdapter(TonViewerPort):
         """Beide Owner: DNS-Verankerung + on-chain-Scan — wer gehört zu uns, was existiert schon."""
         ergebnisse = []
         for e in OWNER:
-            eintrag = {
+            if e["dns"]:
+                abgleich = self.loese_dns(e["dns"])
+            else:
+                abgleich = {
+                    "ok": False,
+                    "trocken": True,
+                    "dns": "",
+                    "festcodiert": e["adresse"],
+                    "beschreibung": "kein DNS — die Rohform selbst ist die Wahrheit (Rolle " + e["rolle"] + ")",
+                }
+            ergebnisse.append({
                 "dns": e["dns"],
                 "rolle": e["rolle"],
-                "dns_abgleich": self.loese_dns(e["dns"]),
+                "dns_abgleich": abgleich,
                 "konto": self.scan(e["adresse"]),
-            }
-            ergebnisse.append(eintrag)
+            })
         return ergebnisse

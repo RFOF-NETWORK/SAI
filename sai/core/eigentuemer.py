@@ -1,7 +1,9 @@
 """Eigentümer + Admin + SAI-Gesetze — festcodiert, kein Konflikt möglich.
 
-Satzgetreu (Phase 31):
+Satzgetreu (Phase 31 + 36):
   - zwei TON-Adressen des Owners, festcodiert (DNS + rohe Adresse)
+  - KI-Extension: Wallet + Jetton-Master, von der KI selbst erschaffen,
+    on-chain bewiesen als Extension von satoramy-on.ton (Genesis +0,1 TON)
   - Admin-Session: nur der Owner startet sie, KEIN ANDERER darf Admin sein
   - SAI hat festgeschriebene Gesetze, so oder so — keine Konflikte möglich
   - GitHub Pages: index.html führt dahin, wo die momentane Website ist
@@ -28,8 +30,32 @@ OWNER = (
         "adresse": "UQBC897o_c95hU1CH0ehymckpE4m1C8wbn0EzMHnJC-_BpKW",
         "rolle": "admin",
     },
+    {
+        "dns": "",
+        "adresse": "UQBg9Q1kUBfe5pRgguB5M2XzCSxwaZ0nIXRcovleeh-QSv27",
+        "rolle": "ki",
+        "basis": "satoramy-on.ton",
+        "notiz": "KI-Extension-Wallet (wallet_v4r2) — on-chain bewiesen: Genesis +0,1 TON von satoramy-on.ton",
+    },
+    {
+        "dns": "",
+        "adresse": "0:b0bf4d2a1d74d079c07c03bab43422920071fb587cffeda40288f8cfad091cdb",
+        "rolle": "ki_jetton",
+        "basis": "UQBg9Q1kUBfe5pRgguB5M2XzCSxwaZ0nIXRcovleeh-QSv27",
+        "notiz": "Jetton-Master, von der KI selbst deployed — erster echter On-Chain-Contract der KI",
+    },
 )
-"""Die beiden TON-Adressen des Owners — festcodiert, gebunden (kein dritter)."""
+"""Festcodierte Adressen: die zwei Owner-Admins + die KI-Extension (Wallet
++ Jetton-Master, rolle ki/ki_jetton, KEINE Admin-Rechte — Gesetz 10 bleibt
+intakt). Gebunden: kein weiterer Eintrag ohne ausdrückliche Freigabe."""
+
+KI_BASIS = "satoramy-on.ton"
+"""Die KI-Adressen sind Extensions von satoramy-on.ton (on-chain bewiesen)."""
+
+
+def extensionen() -> tuple[dict, ...]:
+    """Die KI-Extension-Adressen (rolle ki/ki_jetton) — ohne Admin-Rechte."""
+    return tuple(o for o in OWNER if o["rolle"].startswith("ki"))
 
 PRIMAERER_ADMIN = "satoramy-on.ton"
 ADMIN_SESSION_DAUER_S = 12 * 3600

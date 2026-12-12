@@ -2,18 +2,18 @@
  "README.md": {
   "s-0be8967fe646": {
    "ebene": 2,
-   "hash": "804e7882bb4fed22ee17fa0ed1225863e5c3a1155ca2a270d4618e24a6182eeb",
+   "hash": "2884a5f04d9c0cc6117cee2a26d84ba11b224f7cdcdda80f3417db180921e6cc",
    "status": "aktualisiert",
    "titel": "## 🧠 Code — SAI ausführen",
-   "updates": 7,
+   "updates": 8,
    "zeile": 361
   },
   "s-171fad6278fc": {
    "ebene": 2,
-   "hash": "6577b2717cd4e4aab2fc5db61d84ed281a308db756b03d8e7eb92eba18436031",
+   "hash": "b869b9fddd9f88de869d9e12ac39068de3d4f1d8256162c9f8a07036b335c429",
    "status": "aktualisiert",
    "titel": "## 👑 SAI 0 & SAI 10 — Souveränitäts-Matrix (wer was wo, schon jetzt)",
-   "updates": 19,
+   "updates": 20,
    "zeile": 294
   },
   "s-2db4eb34d560": {
@@ -1586,10 +1586,10 @@
   },
   "s-b71337bfd919": {
    "ebene": 2,
-   "hash": "763b255b23a29493b0ce213fb0416d28f7f23b9b2586dacb34a2068b5ef9e193",
+   "hash": "2db6ac48a8499b5fa3410bf101c6b359658c4194f4f16dd69dc95410ca0aefa5",
    "status": "aktualisiert",
    "titel": "## Nachrichten-Specs → Code",
-   "updates": 8,
+   "updates": 9,
    "zeile": 38
   },
   "s-d19cd1915ed1": {
