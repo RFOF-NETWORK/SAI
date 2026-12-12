@@ -13,10 +13,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: "Checkout — SHA-256-Repo, voller Fetch über Refs (kein SHA-Fetch)"
+      - name: "Checkout — SHA-256-Repo (Workspace-Repo in SHA-256 initialisieren)"
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+        env:
+          GIT_DEFAULT_HASH: sha256
 
       - name: Python 3.12 einrichten
         uses: actions/setup-python@v5
