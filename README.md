@@ -117,6 +117,46 @@ SAI/
 
 Jede Schicht: **Port dazwischen, Adapter pro Fremd-Seite.** Kern unabhängig, Nutzung abhängig — dual, parallel.
 
+## 🧠 Code — SAI ausführen
+
+Die .md-Spezifikation ist umgesetzt als Python-Paket (`sai/`) — **Stdlib-only** im Kern (keine Fremd-Abhängigkeiten), exakte Mathematik mit `Fraction`/Integer (u = 10^-44 nie als Float), **gebatcht + parallel** gegen Speicher-Druck.
+
+| Modul | Inhalt |
+|-------|--------|
+| `sai/core/konstanten.py` | u, 9 Chains × 40°, Tonne, 12,5 %, kein Burning |
+| `sai/core/reward_engine.py` | KI-Rate r(t) = 9^t → 81 · 59.049 · 43.046.721 |
+| `sai/core/menge_engine.py` | M(t) = 9^(t(t+1)/2), monoton (kein Burning) |
+| `sai/core/motor.py` | Dualer Motor R ⟷ M, 3 Zyklen (Spec-Daten) |
+| `sai/core/coin_regel.py` | 8 × 12,5 % = 100 % |
+| `sai/core/lock_manager.py` | LOCK 12,5 % A ⟷ 12,5 % B abwechselnd · Vermietung 100 % \| 100 % \| 50/50 |
+| `sai/core/crossover.py` | t* zwischen Zyklus 1 und 2 (Zunahme > Abnahme) |
+| `sai/core/vault.py` | privat ⟷ öffentlich (HMAC-SHA256-Masking, Stdlib) |
+| `sai/core/abgleich.py` | Deep-Secure-Abgleichs-Scanning — SHA-256-Inventar, LINT, Spec-Tests, 1:1 — gebatcht, 8 Threads |
+| `sai/ports.py` + `sai/adapters/` | Ports (eigen ⟷ fremd) + Adapter (lokal offline-first) |
+| `sai/__main__.py` | Ein CLI-Artefakt (Viele Dateien, ein CLI) |
+
+```bash
+# Kern
+python3 -m sai status        # u, 9 Chains, Tonne, Coin-Regel, Motor
+python3 -m sai zyklen        # 3 Zyklen + Crossover t* + Vermietung
+python3 -m sai verify        # alle Kern-Invarianten prüfen
+
+# Deep-Secure-Abgleich (gebatcht + parallel)
+python3 -m sai scan          # Inventar + LINT + Spec-Tests + gesendet/ 1:1
+python3 -m sai improve       # Heilungs-Plan (Trockenlauf, ändert nichts)
+python3 -m sai improve --anwenden   # FIX: falsch → weg → richtig
+
+# Vault (privat ⟷ öffentlich)
+python3 -m sai seal --schluessel GEHEIM --hexdaten <hex>
+python3 -m sai open --schluessel GEHEIM --hexdaten <hex>
+
+# 1:1-Manifest über gesendet/ (einmalig bauen, fertig)
+python3 -m sai manifest
+
+# Tests (17 Invarianten aus den .md-Quellen)
+python3 -m unittest discover -s tests
+```
+
 ## 📜 Grundregeln
 
 - [x] Nichts wird gelöscht — Redundanz ist Potenzial
@@ -125,6 +165,7 @@ Jede Schicht: **Port dazwischen, Adapter pro Fremd-Seite.** Kern unabhängig, Nu
 - [x] KI := SYSTEM, kein User — USER ist Beobachter oder Vermieter
 - [x] Eigen unabhängig, Fremd genutzt — beides parallel
 - [x] Die Tonne ist voll: 1 Tonne = 9u = 1 Genesis-Ganzes
+- [x] Immer mehr bauen, komplett fertig — nie wieder anfassen, nur kombinierbarer werden
 
 ---
 

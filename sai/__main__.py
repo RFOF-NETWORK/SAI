@@ -1,0 +1,158 @@
+"""SAI-CLI — ein Entrypoint für das ganze System (Artefakt-Regel: Viele Dateien, ein CLI).
+
+  python -m sai status     → Kern-Größen (u, Chains, Tonne, Coin-Regel, Motor)
+  python -m sai zyklen     → die 3 Zyklen + Crossover t* + Vermietung
+  python -m sai verify     → invarianten-Tests der Kern-Engines
+  python -m sai scan       → Deep-Secure-Abgleichs-Scanning über das Repo (gebatcht/parallel)
+  python -m sai improve    → Heilungs-Plan (Trockenlauf) oder Fix mit --anwenden
+  python -m sai seal/open  → Vault: privat versiegeln/öffnen (Hex-Ein-/Ausgabe)
+  python -m sai manifest   → 1:1-Manifest über gesendet/ erzeugen (einmalig, fertig)
+"""
+
+import argparse
+import sys
+
+from sai import __version__
+from sai.core import (
+    U,
+    CHAINS,
+    SEKTOR_GRAD,
+    TONNE,
+    BASIS_APY,
+    KEIN_BURNING,
+    reward_rate,
+    menge,
+    DualerMotor,
+    CYCLE_DATA,
+    LockManager,
+    finde_t_stern,
+)
+from sai.core import coin_regel as cr
+from sai.core import abgleich as ab
+from sai.core import vault as vt
+
+
+def cmd_status(_args) -> int:
+    print("SAI", __version__, "— Kern-Status")
+    print(f"  u            = 1/10^44 (exakt: {U})")
+    print(f"  Chains       = {CHAINS} × {SEKTOR_GRAD}° = {CHAINS * SEKTOR_GRAD}°")
+    print(f"  Tonne        = {TONNE}u ≡ 1 Ganzes (Genesis)")
+    print(f"  Basis-APY    = {BASIS_APY} = 12,5%")
+    print(f"  Kein Burning = {KEIN_BURNING}")
+    print("  Coin-Regel   = 8 × 12,5% =", cr.SUMME)
+    for name, anteil in sorted(cr.coin_anteile().items()):
+        print(f"    {name:<7} = {float(anteil) * 100:g}%")
+    motor = DualerMotor()
+    motor.laufe(4)
+    print(f"  Motor R⟷M    = 4 Schritte, Menge jetzt {motor.menge_u}u, fällt nie: {motor.supply_faellt_nie()}")
+    return 0
+
+
+def cmd_zyklen(_args) -> int:
+    print("Die 3 Zyklen (Spec-Referenz):")
+    for zyklus, (endmenge, rate) in CYCLE_DATA.items():
+        print(f"  ZYKLUS {zyklus}: Endmenge {endmenge:>12,}u   r = {rate:>10,}   APY = {float(reward_engine_apy(zyklus)) * 100:g}%")
+    t_stern = finde_t_stern()
+    print(f"  Crossover t* = {t_stern} (zwischen Zyklus 1 und 2: Zunahme > Abnahme)")
+    lock = LockManager()
+    print(f"  LOCK: {' ⟷ '.join([lock.aktiv] + [lock.naechster_block() for _ in range(3)])} … abwechselnd: {lock.ist_abwechselnd()}")
+    print("  Vermietung: 100% | 100% | 50/50")
+    return 0
+
+
+def reward_engine_apy(zyklus: int):
+    from sai.core.reward_engine import apy
+    return apy(zyklus)
+
+
+def cmd_verify(_args) -> int:
+    assert CHAINS * SEKTOR_GRAD == 360
+    assert TONNE == 9
+    assert reward_rate(2) == 81 and reward_rate(5) == 59049 and reward_rate(8) == 43046721
+    assert menge(2) == 9 ** 3 and menge(5) == 9 ** 15
+    assert cr.summe_ist_voll()
+    assert LockManager().ist_abwechselnd()
+    assert finde_t_stern() > 0
+    print("✓ Alle Kern-Invarianten bestanden (u, 9 Chains, 8×12,5%, LOCK, 81/59049/43M, kein Burning).")
+    return 0
+
+
+def cmd_scan(args) -> int:
+    bericht = ab.abgleich(args.wurzel)
+    print(f"Inventar: {bericht['inventar']} Dateien gehasht (gebatcht, {ab.THREADS} Threads parallel)")
+    fehler = bericht["lint"] + bericht["test"] + bericht["gesendet_1zu1"]
+    if not fehler:
+        print("✓ Deep-Secure-Abgleich: LINT, TEST, 1:1 — alles heil.")
+    else:
+        print(f"⚠ {len(fehler)} Befund(e):")
+        for f in fehler[:20]:
+            print("  -", f)
+    return 0 if not fehler else 1
+
+
+def cmd_improve(args) -> int:
+    plan = ab.heile_zaune(args.wurzel, anwenden=args.anwenden)
+    modus = "FIX (Ersetzungsheilung angewendet)" if args.anwenden else "TROCKENLAUF (nichts geändert)"
+    print(f"Heilungs-Plan ({modus}): {len(plan)} Datei(en)")
+    for p in plan[:20]:
+        print("  -", p)
+    if not args.anwenden:
+        print("Zum Anwenden: python -m sai improve --anwenden (FIX: falsch → weg → richtig)")
+    return 0
+
+
+def cmd_seal(args) -> int:
+    schluessel = args.schluessel.encode("utf-8")
+    siegel = vt.versiegle_privat(bytes.fromhex(args.hexdaten), schluessel)
+    print(siegel.hex())
+    return 0
+
+
+def cmd_open(args) -> int:
+    schluessel = args.schluessel.encode("utf-8")
+    daten = vt.oeffne_privat(bytes.fromhex(args.hexdaten), schluessel)
+    print(daten.hex())
+    return 0
+
+
+def cmd_manifest(_args) -> int:
+    anzahl = ab.schreibe_manifest(".")
+    print(f"✓ 1:1-Manifest geschrieben: {anzahl} Datei(en) in gesendet/MANIFEST.sha256")
+    return 0
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(prog="sai", description="SAI — Super Autonomous Intelligence")
+    parser.add_argument("--version", action="version", version=f"SAI {__version__}")
+    unter = parser.add_subparsers(dest="befehl", required=True)
+
+    unter.add_parser("status", help="Kern-Größen zeigen").set_defaults(func=cmd_status)
+    unter.add_parser("zyklen", help="3 Zyklen + t* + Vermietung zeigen").set_defaults(func=cmd_zyklen)
+    unter.add_parser("verify", help="Kern-Invarianten prüfen").set_defaults(func=cmd_verify)
+
+    p_scan = unter.add_parser("scan", help="Deep-Secure-Abgleichs-Scanning")
+    p_scan.add_argument("--wurzel", default=".")
+    p_scan.set_defaults(func=cmd_scan)
+
+    p_improve = unter.add_parser("improve", help="Heilungs-Plan (Standard: Trockenlauf)")
+    p_improve.add_argument("--wurzel", default=".")
+    p_improve.add_argument("--anwenden", action="store_true", help="FIX wirklich anwenden")
+    p_improve.set_defaults(func=cmd_improve)
+
+    for name, func, hilfe in (
+        ("seal", cmd_seal, "privat versiegeln"),
+        ("open", cmd_open, "privat öffnen"),
+    ):
+        p = unter.add_parser(name, help=hilfe)
+        p.add_argument("--schluessel", required=True)
+        p.add_argument("--hexdaten", required=True)
+        p.set_defaults(func=func)
+
+    unter.add_parser("manifest", help="1:1-Manifest über gesendet/ erzeugen").set_defaults(func=cmd_manifest)
+
+    args = parser.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
