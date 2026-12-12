@@ -43,8 +43,9 @@ Geschäfte garantieren.
 | Swap, Liquidität, LP, Futures | Kein interner realer Handel. STON.fi und DeDust sind lediglich externe Links. |
 | Miete/Remiete, Cloud-Zellen, GitHub-Tokenisierung | Kein nachgewiesener produktiver Zahlungs- oder Tokenisierungsweg. |
 
-Für den geplanten eigenen Pool wurden 0,3 % Handelsgebühr pro Swap festgelegt;
-die Gebühr ist noch nicht implementiert und gilt nicht für externe DEX.
+Für den geplanten eigenen Pool wurden 0,3 % Handelsgebühr pro Swap festgelegt:
+0,15 % des Swap-Betrags für den Pool und 0,15 % für die SAI-Treasury. Die
+Aufteilung ist noch nicht implementiert und gilt nicht für externe DEX.
 
 Der Python-Bridge-Zustand wird beim Laden aus dem lokalen Register rekonstruiert
 und auf Plausibilität geprüft; dies beweist keinen On-chain-Wert. Schreibzugriffe
