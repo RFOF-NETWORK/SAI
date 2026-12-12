@@ -1,5 +1,50 @@
 # SAI — Super Autonomous Intelligence
 
+> **Wallet-Sicherheit:** Die Website nutzt das offizielle TonConnect-Popup
+> (TonConnect UI 2.3.1, lokal unter `vendor/`, Apache-2.0). Eine Verbindung
+> ist **kein verifizierter Login**: GitHub Pages kann keinen `ton_proof`
+> prüfen. Admin-Login und die frühere HMAC-Session sind deshalb deaktiviert;
+> auch alte Tokens werden abgelehnt. Die Admin-Sicht ist öffentlich und
+> vermittelt keine Rechte. Für eine sichere Anmeldung ist ein vertrauenswürdiges
+> Backend mit Nonce, `ton_proof`-Prüfung und Autorisierung erforderlich.
+> Historische Beschreibungen weiter unten, die etwas anderes behaupten, gelten
+> nicht mehr. Die Wallet-Auswahl und Bridges benötigen Internet.
+
+## Motor-Block und CLI-Netz
+
+`python -m sai ki-block --lauf-id mein-lauf` prüft die Hashes der Einträge in
+`cli/INDEX.json` und führt jedes passende CLI mit `--pruefe` aus. Das Ergebnis
+wird als neuer Block in `ki/motor-bloecke.json` gespeichert; eine wiederholte
+Lauf-ID gibt denselben Block zurück, ohne die CLIs erneut auszuführen. Ein
+fehlgeschlagenes CLI wird im Block erfasst und der Befehl endet mit Fehlercode.
+Der Mengen-Exponent `t(t+1)/2` bestimmt modulo der CLI-Anzahl den Startpunkt
+der sortierten, zyklisch durchlaufenen CLI-Liste; jedes CLI läuft einmal pro
+neuem Block. Der Takt steuert so die Reihenfolge, nicht die Berechtigungen.
+Ohne `--lauf-id` erzeugt das CLI eine neue ID. Prüfen ohne neuen Lauf:
+`python -m sai ki-block --pruefe`.
+
+Der Takt `t` entspricht der Blocknummer. Der Block speichert Reward `R=9^t`
+und Menge `M=9^(t(t+1)/2)u` exakt als Basis und berechneten Exponenten, nicht
+als riesige Dezimalzahlen. Der vorherige Blockhash verknüpft die Blöcke.
+Der Dauerlauf-Workflow führt das Netz auf GitHub Actions bei Pushes auf `main`,
+alle sechs Stunden oder manuell aus und committet den Block vor den weiteren
+Schritten. Seine eigenen `[sai-automation]`-Commits starten keinen neuen Lauf. GitHub
+Actions stellt dafür einen temporären Runner bereit; dies ist weder ein ständig
+laufendes Backend noch eine KI-Inferenz oder eine Transaktion auf TON.
+Push-Läufe führen nur den Motor-Block aus; der übrige Dauerlauf bleibt zeitgesteuert
+oder manuell. Läufe pro Branch werden bis zu 100-fach wartend serialisiert und
+prüfen den neuesten Branch-Stand beim Start, nicht zwingend den auslösenden Commit.
+Wenn die Warteschlange voll ist oder ein Push konkurrierend erfolgt, kann ein
+Lauf ausfallen; ein fehlgeschlagener Git-Push wird nicht als Erfolg gemeldet.
+
+Die Hashkette erkennt Inkonsistenzen, beweist aber weder Urheberschaft noch
+Unveränderlichkeit gegen jemanden, der alle Daten neu schreiben kann. Registry
+und CLI-Dateien müssen daher aus einer vertrauenswürdigen Version stammen.
+Die Kette ist auf 4096 Blöcke begrenzt; danach stoppt der Lauf mit einem Fehler.
+Eine gleichzeitige lokale Ausführung wird durch `ki/.motor-lock` verhindert.
+Bleibt diese Sperre nach einem Prozessabbruch bestehen, darf sie erst entfernt
+werden, wenn sicher kein anderer Motor-Lauf mehr aktiv ist.
+
 ![Dateien](https://img.shields.io/badge/Dateien-185-blue)
 ![Umfang](https://img.shields.io/badge/Umfang-~3_MB-informational)
 ![Hash](https://img.shields.io/badge/Git-SHA_256-8A2BE2)

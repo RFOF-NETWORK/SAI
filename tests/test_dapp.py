@@ -41,8 +41,8 @@ class SichtGarantieTest(unittest.TestCase):
         self.assertNotIn("bridgekette", user_bereich)
         self.assertNotIn("TELEGRAM_BOT_TOKEN", user_bereich)
 
-    def test_token_wird_nie_gesendet(self):
-        self.assertIn("bleibt nur lokal, wird nie gesendet", self.html)
+    def test_keine_token_eingabe(self):
+        self.assertNotIn('id="admToken"', self.html)
         self.assertNotIn("fetch(\"https://", self.html.replace("https://tonapi.io", "TONAPI"))
 
     def test_keine_md_renderings(self):
@@ -55,7 +55,7 @@ class SichtGarantieTest(unittest.TestCase):
 
 
 class ConnectGateTest(unittest.TestCase):
-    """Phase 37 — Inhalt erst nach Wallet-Connect (lokal, CRC, ohne Dritte)."""
+    """TonConnect-Verbindung ist keine Authentifizierung."""
 
     @classmethod
     def setUpClass(cls):
@@ -65,22 +65,21 @@ class ConnectGateTest(unittest.TestCase):
     def test_gate_vorhanden_app_gesperrt(self):
         self.assertIn('id="gate"', self.html)
         self.assertIn('id="app" hidden', self.html)
-        self.assertIn('id="gateAdresse"', self.html)
+        self.assertNotIn('id="gateAdresse"', self.html)
         self.assertIn('id="gateVerbinden"', self.html)
 
-    def test_verbindung_lokal_ohne_dritte(self):
-        self.assertIn('SPEICHER_SCHLUESSEL = "sai_wallet"', self.skript)
-        self.assertIn("localStorage.setItem(SPEICHER_SCHLUESSEL", self.skript)
-        self.assertIn("CRC16-XMODEM", self.skript)
-        self.assertIn("funktion startLive", self.skript.replace("function startLive", "funktion startLive"))
+    def test_verbindung_ueber_tonconnect(self):
+        self.assertIn('src="vendor/tonconnect-ui.min.js"', self.html)
+        self.assertIn("new TON_CONNECT_UI.TonConnectUI", self.skript)
+        self.assertIn("tonConnect.openModal()", self.skript)
+        self.assertIn("tonConnect.onStatusChange(walletStatus", self.skript)
+        self.assertNotIn('SPEICHER_SCHLUESSEL = "sai_wallet"', self.skript)
         self.assertIn("startLive();", self.skript)
 
-    def test_admin_nur_mit_owner_adresse(self):
-        self.assertIn("istOwnerAdresse", self.skript)
-        self.assertIn("KEIN ANDERER darf Admin sein", self.skript)
-        reihenfolge_admin = self.skript.index("istOwnerAdresse(verbundeneAdresse)")
-        reihenfolge_token = self.skript.index("/^[0-9a-f]{64}$/.test(t)")
-        self.assertLess(reihenfolge_admin, reihenfolge_token)
+    def test_admin_anmeldung_deaktiviert(self):
+        self.assertIn("Admin-Anmeldung deaktiviert", self.html)
+        self.assertNotIn('id="admPruefen"', self.html)
+        self.assertNotIn("lokal freigeschaltet", self.skript)
 
     def test_admin_rollen_getrennt(self):
         self.assertIn('rolle: "admin"', self.skript)

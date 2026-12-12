@@ -1,5 +1,12 @@
 # Umsetzung — Spec ↔ Code, alles abgeglichen, nichts fehlt, nichts gelöscht
 
+> **Sicherheitskorrektur:** Die unten dokumentierte frühere Adresseingabe und
+> HMAC-Admin-Session sind ersetzt bzw. deaktiviert. Das TonConnect-Popup stellt
+> eine Wallet-Verbindung her, aber keinen verifizierten Login. Eine
+> Admin-Authentifizierung benötigt ein vertrauenswürdiges Backend zur
+> `ton_proof`-Prüfung; die statische GitHub-Pages-Seite hat keines. Der
+> Python-`TONConnectAdapter` ist nicht implementiert.
+
 > Jede .md-Spec ist mit dem `sai/`-Code abgeglichen. Diese Datei ist die laufende
 > Matrix: **Spec → Modul → Umsetzung**. Wo noch Lücken sind, werden sie nachgefüllt —
 > nie gelöscht, nur korrigiert, zusammengeführt, mehr gemacht.

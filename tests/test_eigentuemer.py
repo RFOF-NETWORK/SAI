@@ -1,9 +1,10 @@
 """Tests: Eigentümer + Admin + SAI-Gesetze — festcodiert, kein Konflikt möglich."""
 
+import subprocess
+import sys
 import unittest
 
 from sai.core.eigentuemer import (
-    ADMIN_SESSION_DAUER_S,
     GESETZE,
     KI_BASIS,
     OWNER,
@@ -58,36 +59,26 @@ class EigentuemerTest(unittest.TestCase):
             gesetze_hashes()["gesetz_2_kein_burning"],
         )
 
-    def test_session_nur_fuer_admin(self):
-        with self.assertRaises(ValueError):
-            start_session("fremd-on.ton", "geheim")
-        with self.assertRaises(ValueError):
-            start_session("satoramy-on.ton", "")
-        session = start_session("satoramy-on.ton", "geheim")
-        self.assertEqual(session["dns"], "satoramy-on.ton")
-        self.assertEqual(len(session["token"]), 64)
+    def test_session_ohne_wallet_nachweis_deaktiviert(self):
+        for dns in ("satoramy-on.ton", "rfof-network-on.ton", "fremd-on.ton"):
+            with self.subTest(dns=dns):
+                with self.assertRaisesRegex(RuntimeError, "deaktiviert"):
+                    start_session(dns, "selbstgewaehlt")
+                for zeit in (None, 0, 100000):
+                    ergebnis = pruefe_session(dns, "0" * 64, "selbstgewaehlt", jetzt=zeit)
+                    self.assertFalse(ergebnis["gueltig"])
+                    self.assertIn("deaktiviert", ergebnis["grund"])
 
-    def test_session_pruefen(self):
-        session = start_session("rfof-network-on.ton", "schluessel")
-        ok = pruefe_session("rfof-network-on.ton", session["token"], "schluessel")
-        self.assertTrue(ok["gueltig"])
-        self.assertEqual(ok["rolle"], "admin")
-        falsch = pruefe_session("rfof-network-on.ton", "0" * 64, "schluessel")
-        self.assertFalse(falsch["gueltig"])
-        fremd = pruefe_session("fremd-on.ton", session["token"], "schluessel")
-        self.assertFalse(fremd["gueltig"])
-        self.assertIn("KEIN ANDERER", fremd["grund"])
-
-    def test_token_gebunden_an_dns_und_gesetze(self):
-        s1 = start_session("satoramy-on.ton", "geheim")
-        s2 = start_session("rfof-network-on.ton", "geheim")
-        self.assertNotEqual(s1["token"], s2["token"])
-        self.assertNotEqual(s1["gesetze_hash"], "")
-        self.assertEqual(ADMIN_SESSION_DAUER_S, 12 * 3600)
-        abgelaufen = pruefe_session(
-            "satoramy-on.ton", s1["token"], "geheim", jetzt=ADMIN_SESSION_DAUER_S + 1
-        )
-        self.assertFalse(abgelaufen["gueltig"])
+    def test_cli_meldet_keinen_admin_zugriff(self):
+        for option in ("--start", "--pruefe"):
+            ergebnis = subprocess.run(
+                [sys.executable, "-m", "sai", "admin", option, "--dns", "satoramy-on.ton",
+                 "--schluessel", "beliebig", "--token", "0" * 64],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertNotEqual(ergebnis.returncode, 0)
+            self.assertIn("deaktiviert", ergebnis.stdout)
+            self.assertNotIn("Admin-Zugriff bestätigt", ergebnis.stdout)
 
 
     def test_extensionen_ohne_admin_rechte(self):

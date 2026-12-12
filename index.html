@@ -59,13 +59,12 @@
   <div class="gateKarte">
     <div class="schloss">▣</div>
     <h1>SAI — Super Autonomous Intelligence</h1>
-    <p class="unter">Verbinde deine TON-Wallet-Adresse (Tonkeeper oder jede andere TON-Wallet), um die dApp zu sehen. Die Adresse wird NUR lokal geprüft (CRC16-XMODEM) und lokal gespeichert (localStorage) — ohne Dritte, nichts wird gesendet.</p>
+    <p class="unter">Verbinde Tonkeeper oder eine andere TonConnect-Wallet über das Wallet-Auswahlfenster.</p>
     <div class="zeile">
-      <input type="text" id="gateAdresse" placeholder="TON-Adresse einfügen — UQ… (48 Zeichen) oder 0:… + 64 hex">
-      <button id="gateVerbinden">Verbinden</button>
+      <button id="gateVerbinden" disabled>Wallet verbinden</button>
     </div>
-    <div class="status" id="gateStatus" style="margin-top:.6rem">Gesperrt bis Connect — die dApp rendert erst danach.</div>
-    <p class="unter" style="margin-bottom:0">Tonkeeper: Wallet öffnen → Empfangen → Adresse kopieren → hier einfügen. Die Admin-Sicht wird zusätzlich NUR mit einer festcodierten Owner-Adresse entsperrt (Gesetz 10 — sonst könnte jeder Admin sein).</p>
+    <div class="status" id="gateStatus" role="status" style="margin-top:.6rem">TonConnect wird geladen …</div>
+    <p class="unter" style="margin-bottom:0">Die Verbindung ist kein verifizierter Identitätsnachweis. Admin-Anmeldung ist deaktiviert, bis ein vertrauenswürdiges Backend ton_proof prüft. Niemals Seed-Phrase oder privaten Schlüssel eingeben.</p>
   </div>
 </div>
 
@@ -75,7 +74,7 @@
   <h1>SAI — Super Autonomous Intelligence</h1>
   <div class="unter">dApp: das System als echte Funktionen, nicht als Text · Eigentümer festcodiert · Admin nur Owner · SAI-Gesetze so oder so — kein Konflikt möglich</div>
   <div class="zeile" id="verbundenZeile" style="margin-top:.6rem; display:none">
-    <span class="status">Verbunden: <code id="verbundenAnzeige"></code> <span class="unter">(nur lokal, ohne Dritte)</span></span>
+    <span class="status">Wallet verbunden: <code id="verbundenAnzeige"></code> <span class="unter">(Identität nicht verifiziert)</span></span>
     <button id="trennenKnopf">Trennen</button>
   </div>
   <div class="zeile" style="margin-top:.75rem">
@@ -174,7 +173,7 @@
     <li><span class="adresse">KI-Extension</span> → <code>UQBg9Q1kUBfe5pRgguB5M2XzCSxwaZ0nIXRcovleeh-QSv27</code> — Rolle <strong>ki</strong>, Basis satoramy-on.ton, <em>keine Admin-Rechte</em></li>
     <li><span class="adresse">KI-Jetton-Master</span> → <code>0:b0bf4d2a1d74d079c07c03bab43422920071fb587cffeda40288f8cfad091cdb</code> — Rolle <strong>ki_jetton</strong>, von der KI selbst deployed, <em>keine Admin-Rechte</em></li>
   </ul>
-  <p class="unter">Festcodiert in <code>sai/core/eigentuemer.py</code> · Session: nur der Owner kann sie starten (lokal, HMAC-SHA256, gebunden an DNS + Gesetze-Hash, max 12 h) · KI-Wallet: SAI signiert selbst (ed25519), nichts geht mit einer Signatur — wie Admin-Funktionen ausgeübt werden, steht in der Admin-Sicht (Sicht: ADMIN).</p>
+  <p class="unter">Festcodiert in <code>sai/core/eigentuemer.py</code>. Die Wallet-Verbindung beweist auf dieser statischen Seite keine Identität; die bisherige Admin-Session ist deaktiviert.</p>
 </section>
 
 <!-- ═════════════ GESETZE ═════════════ -->
@@ -198,22 +197,18 @@
 
 <!-- ═════════════ ADMIN-SICHT (data-admin — wird in der USER-Sicht aus dem DOM entfernt) ═════════════ -->
 <section data-admin="1">
-  <h2>Admin-Sicht — nur für den Owner (parallel sichtbar beim Bauen, unsichtbar für normale User)</h2>
-  <div class="unter">Echte Macht liegt NICHT in dieser Seite: Admin-Session (HMAC-SHA256, gebunden an DNS + Gesetze-Hash, max 12 h, startbar nur mit deinem Schlüssel via <code>sai admin --start</code>) + 2-von-2-Multisig Admin⟷KI on-chain. Zusätzlich muss die verbundene Wallet-Adresse eine festcodierte Owner-Adresse sein — sonst könnte jeder Admin sein. Ohne beides geht nichts — so oder so.</div>
+  <h2>Admin-Sicht — öffentliche Informationen, keine Freischaltung</h2>
+  <div class="unter">Diese Angaben sind öffentlich. Die Admin-Anmeldung ist deaktiviert: Weder eine Wallet-Adresse noch eine Token-Form beweist den Besitz. Für echte Rechte braucht es einen vertrauenswürdigen Nachweis und serverseitige Autorisierung; 2-von-2-Multisig ist hier nicht geprüft.</div>
   <table>
     <tr><th>Admin-Funktion</th><th>Wie sie ausgeübt wird (lokal, ohne Dritte)</th></tr>
-    <tr><td>Admin-Session starten</td><td><code>python3 -m sai admin --start --dns satoramy-on.ton --schlüssel …</code> — Token hier eintragen, um diese Sicht freizuschalten (nur Präsentation, Rechte bleiben in der Kette)</td></tr>
+    <tr><td>Admin-Session</td><td><code>sai admin --start</code> ist aus Sicherheitsgründen deaktiviert.</td></tr>
     <tr><td>KI-Wallet / Signatur</td><td><code>sai wallet</code> — SAI signiert selbst (ed25519); NICHTS ist mit einer Signatur rechtskräftig, immer 2-von-2 (Admin⟷KI)</td></tr>
     <tr><td>Bridge-Vorgang</td><td><code>sai bridgekette --vorgang …</code> — Lock statt Burning, Rückweg nur bei bestätigtem Gegenwert; Multisig-Pflicht bleibt</td></tr>
     <tr><td>Telegram-Bot</td><td>Token NUR als Umgebung/GitHub-Secret <code>TELEGRAM_BOT_TOKEN</code>, nie hier im Browser, nie im Repo · Aus-Schalter: BotFather <code>/revoke</code></td></tr>
     <tr><td>Dauerlauf</td><td>autonom, Cron alle 6 h — du kannst jederzeit parallel bauen; die Sicht-Kette hier bleibt dual: USER ⟷ ADMIN</td></tr>
     <tr><td>Owner-Verwaltung</td><td>nur Ansicht — Änderungen ausschließlich über die hash-anchored Gesetze (gesetz_10_admin)</td></tr>
   </table>
-  <div class="zeile" style="margin-top:.75rem">
-    <input type="text" id="admToken" placeholder="Admin-Session-Token (64 Hex, aus sai admin --start) — bleibt nur lokal, wird nie gesendet" style="flex:1; min-width:280px">
-    <button id="admPruefen">Freischalten</button>
-  </div>
-  <div class="status" id="admStatus" style="margin-top:.5rem">Nicht freigeschaltet — Freischaltung nur mit verbundener festcodierter Owner-Adresse + gültigem Session-Token (beides lokal geprüft).</div>
+  <div class="status" id="admStatus" style="margin-top:.5rem">Admin-Anmeldung deaktiviert — kein Besitznachweis verfügbar.</div>
 </section>
 
 <div data-admin-anchor style="display:none"></div>
@@ -231,6 +226,7 @@
 
 </div>
 
+<script src="vendor/tonconnect-ui.min.js"></script>
 <script>
 "use strict";
 
@@ -279,48 +275,50 @@ function gehoertZuUns(a) { return OWNER.some(function (o) { return o.adresse ===
 function istOwnerAdresse(a) { return OWNER.some(function (o) { return o.rolle === "admin" && (o.adresse === a || rohform(o.adresse) === a); }); }
 function tonviewerUrl(a) { return "https://tonviewer.com/" + a; }
 
-/* ══════════════ CONNECT-GATE — Inhalt erst nach Wallet-Connect (lokal, CRC, ohne Dritte) ══════════════ */
-var SPEICHER_SCHLUESSEL = "sai_wallet";
+/* ══════════════ TONCONNECT — Verbindung ist keine Authentifizierung ══════════════ */
 var verbundeneAdresse = null;
+var tonConnect = null;
 
-function verbindenAnwenden(roh) {
-  verbundeneAdresse = roh;
-  document.getElementById("verbundenAnzeige").textContent = roh;
+function walletStatus(wallet) {
+  var st = document.getElementById("gateStatus");
+  var adresse = wallet && wallet.account && wallet.account.address;
+  if (!adresse || !/^(?:0|-1):[0-9a-f]{64}$/i.test(adresse)) {
+    verbundeneAdresse = null;
+    document.getElementById("gate").style.display = "";
+    document.getElementById("app").hidden = true;
+    document.getElementById("verbundenZeile").style.display = "none";
+    st.textContent = wallet ? "Wallet lieferte keine gültige Adresse." : "Bitte Wallet verbinden.";
+    sicht = "USER";
+    sichtSetzen(sicht);
+    return;
+  }
+  verbundeneAdresse = adresse;
+  document.getElementById("verbundenAnzeige").textContent = adresse;
   document.getElementById("gate").style.display = "none";
   document.getElementById("app").hidden = false;
   document.getElementById("verbundenZeile").style.display = "";
   startLive();
 }
-function verbinden() {
-  var roh = adressePruefen(document.getElementById("gateAdresse").value);
-  var st = document.getElementById("gateStatus");
-  if (!roh) {
-    st.innerHTML = '<span class="nein">Keine gültige TON-Adresse — 48 Zeichen (UQ…, CRC16-XMODEM) oder Rohform 0: + 64 hex. Nichts ist entsperrt.</span>';
-    return;
+async function verbinden() {
+  try {
+    await tonConnect.openModal();
+  } catch (e) {
+    document.getElementById("gateStatus").textContent = "TonConnect konnte nicht geöffnet werden: " + e.message;
   }
-  try { localStorage.setItem(SPEICHER_SCHLUESSEL, roh); } catch (e) {}
-  verbindenAnwenden(roh);
 }
-function trennen() {
-  try { localStorage.removeItem(SPEICHER_SCHLUESSEL); } catch (e) {}
-  location.reload();
+async function trennen() {
+  try {
+    await tonConnect.disconnect();
+    walletStatus(null);
+  } catch (e) {
+    document.getElementById("sichtStatus").textContent = "Trennen fehlgeschlagen: " + e.message;
+  }
 }
-document.getElementById("gateVerbinden").addEventListener("click", verbinden);
-document.getElementById("gateAdresse").addEventListener("keydown", function (e) { if (e.key === "Enter") { verbinden(); } });
-document.getElementById("trennenKnopf").addEventListener("click", trennen);
-(function startVerbindung() {
-  var gespeichert = null;
-  try { gespeichert = localStorage.getItem(SPEICHER_SCHLUESSEL); } catch (e) {}
-  var roh = adressePruefen(gespeichert);
-  if (roh) { verbindenAnwenden(roh); }
-})();
 
 /* ══════════════ SICHT: USER ⟷ ADMIN (dual, parallel — Heilung löscht nichts) ══════════════ */
 /* USER-Sicht: Admin-Knoten werden AUS DEM DOM ENTFERNT (remove, nicht display:none) —
    im gerenderten Dokument existieren sie nicht. Beim Zurückschalten werden die
-   gelösten Knoten 1:1 wieder eingesetzt (Erhaltungsheilung — nichts wird neu gebaut,
-   nichts zerstört). Freischaltung nur mit verbundener festcodierter Owner-Adresse
-   (Gesetz 10) + Admin-Session (HMAC, DNS + Gesetze-Hash, 12 h) + 2-von-2-Multisig. */
+   gelösten Knoten 1:1 wieder eingesetzt. Dies ist nur eine Ansicht, keine Autorisierung. */
 var sicht = "USER";
 var adminKnotenGeloest = null;
 
@@ -340,7 +338,7 @@ function sichtSetzen(neu) {
     }
     knopf.textContent = "Sicht: ADMIN";
     knopf.classList.add("aktiv");
-    status.textContent = "ADMIN-Sicht — Beschreibungen + Freischaltung sichtbar; echte Rechte NUR mit Owner-Adresse + gültiger Admin-Session + 2-von-2-Multisig on-chain.";
+    status.textContent = "ADMIN-Sicht — öffentliche Beschreibungen; keine Admin-Anmeldung oder Rechte.";
   }
   document.body.setAttribute("data-sicht", neu);
 }
@@ -348,21 +346,6 @@ function sichtSetzen(neu) {
 document.getElementById("sichtKnopf").addEventListener("click", function () {
   sicht = sicht === "USER" ? "ADMIN" : "USER";
   sichtSetzen(sicht);
-});
-
-/* Freischaltung: NUR mit verbundener festcodierter Owner-Adresse (Gesetz 10) + Token-Form (64 Hex) — NUR lokale Präsentation, nie gesendet */
-document.getElementById("admPruefen").addEventListener("click", function () {
-  var t = document.getElementById("admToken").value.trim();
-  var st = document.getElementById("admStatus");
-  if (!verbundeneAdresse) {
-    st.innerHTML = '<span class="nein">Zuerst eine TON-Wallet verbinden — ohne Verbindung keine Admin-Sicht.</span>';
-  } else if (!istOwnerAdresse(verbundeneAdresse)) {
-    st.innerHTML = '<span class="nein">Die verbundene Adresse ist kein festcodierter Owner (Gesetz 10 — KEIN ANDERER darf Admin sein). Die Admin-Sicht bleibt gesperrt.</span>';
-  } else if (/^[0-9a-f]{64}$/.test(t)) {
-    st.innerHTML = '<span class="ok">Owner-Adresse verbunden + Token-Form gültig (64 Hex) — lokal freigeschaltet.</span> Echte Rechte: <code>sai admin --pruefe</code> (HMAC gebunden an DNS + Gesetze-Hash, max 12 h) + 2-von-2-Multisig on-chain. Der Schlüssel verlässt dieses Gerät nie.';
-  } else {
-    st.innerHTML = '<span class="nein">Owner-Adresse verbunden, aber kein gültiges Token-Format (erwartet: 64 Hex aus der Admin-Session).</span>';
-  }
 });
 
 /* Start: immer USER-Sicht — Admin-Knoten sofort aus dem DOM entfernen */
@@ -609,6 +592,30 @@ document.getElementById("tvScan").addEventListener("click", function () {
   if (!a) { box.innerHTML = "<div class='nein'>Keine gültige TON-Adresse — 48 Zeichen (base64url, UQ…) oder Rohform 0: + 64 hex.</div>"; return; }
   tvScanne(a, "Scan " + a.slice(0, 12) + "…");
 });
+
+document.getElementById("gateVerbinden").addEventListener("click", verbinden);
+document.getElementById("trennenKnopf").addEventListener("click", trennen);
+if (typeof TON_CONNECT_UI === "undefined") {
+  document.getElementById("gateStatus").textContent = "TonConnect konnte nicht geladen werden. Bitte Seite erneut laden.";
+} else {
+  try {
+    tonConnect = new TON_CONNECT_UI.TonConnectUI({
+      manifestUrl: "https://rfof-network.github.io/SAI/tonconnect-manifest.json"
+    });
+    tonConnect.onStatusChange(walletStatus, function (e) {
+      document.getElementById("gateStatus").textContent = "TonConnect-Verbindungsfehler: " + e.message;
+    });
+    tonConnect.connectionRestored.then(function () {
+      document.getElementById("gateVerbinden").disabled = false;
+      if (!tonConnect.connected) { walletStatus(null); }
+    }).catch(function (e) {
+      document.getElementById("gateStatus").textContent = "TonConnect konnte die Verbindung nicht wiederherstellen: " + e.message;
+      document.getElementById("gateVerbinden").disabled = false;
+    });
+  } catch (e) {
+    document.getElementById("gateStatus").textContent = "TonConnect konnte nicht gestartet werden: " + e.message;
+  }
+}
 </script>
 </body>
 </html>
