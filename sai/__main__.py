@@ -94,15 +94,21 @@ def reward_engine_apy(zyklus: int):
 
 
 def cmd_motor(args) -> int:
-    from sai.core.motor import waehle_formel, KONTEXT_FORMELN
+    from sai.core.motor import waehle_formel, waehle_formel_fuer_kette, KONTEXT_FORMELN, KETTEN_KONTEXTE
     schritte = max(0, min(int(args.schritte), 64))
-    formel = waehle_formel(args.kontext)
-    print(f"Kontext '{args.kontext}' → das System waehlt SELBST: Formel '{formel}' (ohne User-Entscheid)")
+    if getattr(args, "kette", None):
+        formel = waehle_formel_fuer_kette(args.kette)
+        print(f"Kette '{args.kette}' → die KETTE waehlt SELBST: Formel '{formel}' (ohne User-Entscheid)")
+    else:
+        formel = waehle_formel(args.kontext)
+        print(f"Kontext '{args.kontext}' → das System waehlt SELBST: Formel '{formel}' (ohne User-Entscheid)")
     motor = DualerMotor(formel=formel)
     for t, rate, menge in (motor.schritt() for _ in range(schritte)):
         print(f"  Schritt {t}: r = {rate:>10,} · Menge = {menge:>15,}u · faellt nie: {motor.supply_faellt_nie()}")
     print(f"  Kontext-Tabelle ({len(KONTEXT_FORMELN)} Eintraege, gebunden): "
           + " · ".join(f"{k}→{v}" for k, v in sorted(KONTEXT_FORMELN.items())))
+    print(f"  Ketten-Tabelle ({len(KETTEN_KONTEXTE)} Eintraege, gebunden): "
+          + " · ".join(f"{k}→{v}" for k, v in sorted(KETTEN_KONTEXTE.items())))
     return 0
 
 
@@ -277,6 +283,9 @@ def cmd_verzahnung(args) -> int:
         return 0
     bericht = v.verzahne()
     print(f"Verzahnung: {bericht['dateien']} MD-Dateien · {bericht['neu']} neu · {bericht['aktualisiert']} aktualisiert (nur an der exakten Stelle) · {bericht['unveraendert']} unverändert · {bericht['entfernt']} entfernt (verbleibt als Eintrag)")
+    if getattr(args, "netz", False):
+        n = v.netz()
+        print(f"Verzahnungs-Netz: {n['knoten']} Knoten · {n['kanten']} Kanten — jeder Abschnitt zitiert 2 Partner (1 gleiche Datei + 1 andere Datei, deterministisch)")
     abweichungen = v.pruefe()
     print("Verzahnung heil — nichts zerstört, Inhalt nie verändert." if not abweichungen else f"ABWEICHUNG: {abweichungen}")
     return 0
@@ -376,6 +385,36 @@ def cmd_bridge(_args) -> int:
     return 0
 
 
+def cmd_bridgekette(args) -> int:
+    from sai.core.bridge_kette import BridgeKette
+    k = BridgeKette(wurzel=args.wurzel)
+    if args.vorgang:
+        ergebnis = k.erster_echter_vorgang()
+        if ergebnis["ausgefuehrt"]:
+            block = ergebnis["block"]
+            print(f"ERSTER ECHTER BRIDGE-VORGANG: Block {block['nummer']} · {block['richtung']} · {block['coin']} · {block['menge']}u (REGEL 1+3: Lock statt Burning, 1:1-Abbildung)")
+        else:
+            print(f"Erster Vorgang existiert bereits — idempotent, nichts wiederholt ({ergebnis['grund']})")
+    if args.out:
+        coin, menge = args.out
+        block = k.vorgang_out(int(coin), Fraction(menge.replace(",", ".")))
+        k._speichere()
+        print(f"out: Block {block['nummer']} · SAI {coin} · {menge}u gelockt + 1:1 abgebildet")
+    if args.zurueck:
+        coin, menge = args.zurueck
+        block = k.vorgang_in(int(coin), Fraction(menge.replace(",", ".")))
+        k._speichere()
+        print(f"in:  Block {block['nummer']} · SAI {coin} · {menge}u freigegeben (REGEL 2: Gegenwert bestätigt)")
+    fehler = k.pruefe()
+    if fehler:
+        for f in fehler:
+            print(f"BRIDGE-KETTE: {f}")
+        return 1
+    s = k.status()
+    print(f"Bridge-Kette heil: {s['vorgaenge']} Vorgänge · locked {s['locked']}u · Abbildung {s['abbildung']}u · treu={s['treu']} · Spitze {s['spitze'][:16]}…")
+    return 0
+
+
 def cmd_jettons(_args) -> int:
     jettons = jettons_bauen()
     print("SAI Jettons auf TON (TEP-74) — ReadyPlayerOneTON-SAI.md, Part 2")
@@ -462,6 +501,7 @@ def main(argv=None) -> int:
     unter.add_parser("status", help="Kern-Größen zeigen").set_defaults(func=cmd_status)
     unter.add_parser("zyklen", help="3 Zyklen + t* + Vermietung zeigen").set_defaults(func=cmd_zyklen)
     p_motor = unter.add_parser("motor", help="Dualer Motor R⟷M: das System waehlt die Formel SELBST per Kontext (summe = Zyklen-Daten, produkt = Superexponentiell) — ohne User-Entscheid")
+    p_motor.add_argument("--kette", default=None, help="Kette C1..C9 / t_stern / tonne: die KETTE waehlt ihre Formel selbst")
     p_motor.add_argument("--kontext", default="zyklen", help="Spec-Kontext (zyklen|menge|supply|superexponentiell|...)")
     p_motor.add_argument("--schritte", type=int, default=3, help="Motor-Schritte (max 64)")
     p_motor.set_defaults(func=cmd_motor)
@@ -495,6 +535,12 @@ def main(argv=None) -> int:
     unter.add_parser("chains", help="Chain-Manager + PoW + KI-Rate + Coin-Regel + DB (1:1 Backend-Specs)").set_defaults(func=cmd_chains)
     unter.add_parser("wert", help="Wert-Pfad SAI→USDT + Statistik 0–10 + Paare + Chart-Bilanz").set_defaults(func=cmd_wert)
     unter.add_parser("bridge", help="Side-Chain-Logik SAI 0 ⟷ SAI 10 (Bridge-Regeln 1–5)").set_defaults(func=cmd_bridge)
+    p_bk = unter.add_parser("bridgekette", help="Bridge-KETTE: jeder Vorgang als SHA-256-Block ab Genesis — der erste ECHTE Bridge-Vorgang, nachweisbar außerhalb von GitHub")
+    p_bk.add_argument("--vorgang", action="store_true", help="ersten echten Vorgang ausführen (idempotent: 1u SAI 0 gelockt + abgebildet)")
+    p_bk.add_argument("--out", nargs=2, metavar=("COIN", "MENGE"), help="Vorgang SAI 0 → SAI 10 (Lock + 1:1-Abbildung)")
+    p_bk.add_argument("--zurueck", nargs=2, metavar=("COIN", "MENGE"), help="Vorgang SAI 10 → SAI 0 (REGEL 2: nur bei bestätigtem Gegenwert)")
+    p_bk.add_argument("--wurzel", default=".")
+    p_bk.set_defaults(func=cmd_bridgekette)
     unter.add_parser("jettons", help="SAI Jettons auf TON (TEP-74): 10 Jettons + 18 LP + Gas").set_defaults(func=cmd_jettons)
     unter.add_parser("kette", help="Cell-Kette: Vermietung · Remieten · Revermiete (Stufen 0–4)").set_defaults(func=cmd_kette)
     p_ui = unter.add_parser("ui", help="Frontend-Ansichten (9 Specs): dashboard|chains|coins|lock_vermietung|rewards|ki_status|charts_81|user|ux_flows|alle")
@@ -540,6 +586,7 @@ def main(argv=None) -> int:
     p_hist.add_argument("--wurzel", default=".")
     p_hist.set_defaults(func=cmd_historie)
     p_vzn = unter.add_parser("verzahnung", help="Verschränkte Verzahnung: jeder MD-Abschnitt zitiert sich (Id + Hash), Updates nur an der exakten Stelle — nichts zerstört")
+    p_vzn.add_argument("--netz", action="store_true", help="Verzahnungs-NETZ: jeder Abschnitt zitiert 2 Partner (deterministisch)")
     p_vzn.add_argument("--pruefe", action="store_true", help="Registry ↔ Datei-Gegenwart abgleichen")
     p_vzn.add_argument("--wurzel", default=".")
     p_vzn.set_defaults(func=cmd_verzahnung)

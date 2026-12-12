@@ -389,5 +389,50 @@
    "github": "SAI 10"
   },
   "hash": "836b54a9d977e610dac2eb60fcac09c52a6f39c8520a397ce56e18ebae87cae7"
+ },
+ {
+  "nummer": 26,
+  "zeit": "2026-12-12T14:51:56Z",
+  "datei": "README.md",
+  "coin": "SAI 6",
+  "art": "aenderung",
+  "vorher": "c6986a9abb7f1d508868392332cee4ab4e5bdb5dc2cdbea24db7f40141b21ca8",
+  "neu": "2539b9cf35ebbf3271cd20220629db6ab0994aa5a1234d6df2a7a9de51cdbb3e",
+  "vorher_hash": "836b54a9d977e610dac2eb60fcac09c52a6f39c8520a397ce56e18ebae87cae7",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "7c6ec5131e97c7cccf4d6f414f84d858db2e627a0313027afb79eda10907b42a"
+ },
+ {
+  "nummer": 27,
+  "zeit": "2026-12-12T14:51:56Z",
+  "datei": "tests/test_bridge_kette.py",
+  "coin": "SAI 6",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "fd36258bad6b33961b3a2ff71c1f60059eb5ec875d6c2f155f5b3d15de6f088a",
+  "vorher_hash": "7c6ec5131e97c7cccf4d6f414f84d858db2e627a0313027afb79eda10907b42a",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "6ec6813f879eb1f68ce692b6ca811bcaaf2f1b1702cf4734c005d9ea9c2881d5"
+ },
+ {
+  "nummer": 28,
+  "zeit": "2026-12-12T14:52:20Z",
+  "datei": "README.md",
+  "coin": "SAI 6",
+  "art": "aenderung",
+  "vorher": "2539b9cf35ebbf3271cd20220629db6ab0994aa5a1234d6df2a7a9de51cdbb3e",
+  "neu": "28fb4814b7b8166874df3e887c8f340d154c0c7092f48680a687eca3a8d78dcf",
+  "vorher_hash": "6ec6813f879eb1f68ce692b6ca811bcaaf2f1b1702cf4734c005d9ea9c2881d5",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "7e6d1ee1e0b59398004bd3ecc1f00f5457fa9ce59f55ba740038a50a7e1eefd4"
  }
 ]

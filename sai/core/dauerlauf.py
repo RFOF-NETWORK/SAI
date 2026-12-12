@@ -99,6 +99,7 @@ def standard_befehle() -> List[Tuple[str, List[str]]]:
         ("chain_manager", _sai_argv("chains")),
         ("wert_pfad", _sai_argv("wert")),
         ("side_chain_bridge", _sai_argv("bridge")),
+        ("bridge_kette", _sai_argv("bridgekette")),
         ("historie", _sai_argv("historie")),
         ("verzahnung", _sai_argv("verzahnung")),
         ("seiten_status", _sai_argv("seiten")),

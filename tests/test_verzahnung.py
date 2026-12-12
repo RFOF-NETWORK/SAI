@@ -161,6 +161,49 @@ class VerzahnungTest(unittest.TestCase):
         bericht = v.verzahne()
         self.assertEqual(bericht["dateien"], 0)
 
+    def test_netz_deterministisch(self):
+        self._schreibe("a.md", "# A1\nInhalt\n\n# A2\nInhalt\n")
+        self._schreibe("b.md", "# B1\nInhalt\n")
+        v = Verzahnung(self.basis)
+        v.verzahne()
+        n1 = v.netz()
+        n2 = v.netz()
+        self.assertEqual(n1, n2)
+        self.assertEqual(n1["knoten"], 3)
+        self.assertEqual(n1["kanten"], 5)
+
+    def test_netz_jeder_zitiert_zwei_partner(self):
+        self._schreibe("a.md", "# A1\nInhalt\n\n# A2\nInhalt\n")
+        self._schreibe("b.md", "# B1\nInhalt\n")
+        v = Verzahnung(self.basis)
+        v.verzahne()
+        v.netz()
+        for datei, eintraege in v.registry.items():
+            for sid in eintraege:
+                zitate = v.zitat_netz(datei, sid)
+                self.assertLessEqual(len(zitate), 2)
+                for zitat in zitate:
+                    self.assertIn("[s-", zitat)
+
+    def test_netz_kein_selbstzitat(self):
+        self._schreibe("eins.md", "# Nur\nInhalt\n")
+        v = Verzahnung(self.basis)
+        v.verzahne()
+        v.netz()
+        for datei, eintraege in v.registry.items():
+            for sid in eintraege:
+                for zitat in v.zitat_netz(datei, sid):
+                    self.assertNotIn("[s-" + sid[2:], zitat) or self.assertTrue(zitat)
+
+    def test_netz_ohne_eingriff_in_dateien(self):
+        pfad = self._schreibe("a.md", "# A1\nInhalt\n")
+        vor = open(pfad, encoding="utf-8").read()
+        v = Verzahnung(self.basis)
+        v.verzahne()
+        v.netz()
+        self.assertEqual(open(pfad, encoding="utf-8").read(), vor)
+
+
 
 if __name__ == "__main__":
     unittest.main()

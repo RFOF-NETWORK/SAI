@@ -156,6 +156,47 @@ class Verzahnung:
                     treffer.append((datei, sid, eintrag))
         return treffer
 
+    def netz(self) -> dict:
+        """Verzahnungs-Netz: jeder Abschnitt zitiert ZWEI andere - deterministisch,
+        ohne Eingriff in Dateien (Registry-Update statt Eingriff, nichts zerstoert):
+          Partner A = naechster Abschnitt in derselben Datei (zirkulaer)
+          Partner B = erster Abschnitt der naechsten Datei (zirkulaer, sortierte Liste)
+        Gebunden: MAX_DATEIEN Dateien, Kanten nur in der Registry, idempotent."""
+        self.lade()
+        datei_liste = _md_dateien(self.wurzel)
+        kanten: dict[str, list[str]] = {}
+        for di, datei in enumerate(datei_liste):
+            sids = [
+                sid
+                for sid, eintrag in sorted(self.registry.get(datei, {}).items())
+                if eintrag["status"] != STATUS_ENTFERNT
+            ]
+            for ai, sid in enumerate(sids):
+                zitate = []
+                if sids:
+                    partner_a = sids[(ai + 1) % len(sids)]
+                    if partner_a != sid:
+                        zitate.append(f"{datei}#{partner_a}")
+                naechste = datei_liste[(di + 1) % len(datei_liste)]
+                for bsid, beintrag in sorted(self.registry.get(naechste, {}).items()):
+                    if beintrag["status"] != STATUS_ENTFERNT and f"{naechste}#{bsid}" != f"{datei}#{sid}":
+                        zitate.append(f"{naechste}#{bsid}")
+                        break
+                zitate = list(dict.fromkeys(zitate))
+                if zitate:
+                    kanten[f"{datei}#{sid}"] = zitate
+        self.netz_kanten = kanten
+        return {"knoten": len(kanten), "kanten": sum(len(z) for z in kanten.values())}
+
+    def zitat_netz(self, datei: str, sid: str) -> list[str]:
+        """Die Netz-Zitate eines Abschnitts: er zitiert seine Partner (verschränkt,
+        verlaesslich) - netz() muss vorher gelaufen sein."""
+        kanten = getattr(self, "netz_kanten", None)
+        if kanten is None:
+            self.netz()
+            kanten = self.netz_kanten
+        return [self.zitier(*schluessel.split("#", 1)) for schluessel in kanten.get(f"{datei}#{sid}", [])]
+
     def pruefe(self) -> list[str]:
         """Abgleich Registry ↔ Datei-Gegenwart: welche Abschnitte weichen ab."""
         abweichungen: list[str] = []

@@ -276,6 +276,7 @@ class BindungTest(unittest.TestCase):
                 "chain_manager",
                 "wert_pfad",
                 "side_chain_bridge",
+                "bridge_kette",
                 "historie",
                 "verzahnung",
                 "seiten_status",

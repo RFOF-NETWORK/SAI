@@ -1,6 +1,6 @@
 # SAI — Super Autonomous Intelligence
 
-![Dateien](https://img.shields.io/badge/Dateien-169-blue)
+![Dateien](https://img.shields.io/badge/Dateien-175-blue)
 ![Umfang](https://img.shields.io/badge/Umfang-~3_MB-informational)
 ![Hash](https://img.shields.io/badge/Git-SHA_256-8A2BE2)
 ![Status](https://img.shields.io/badge/Motor-geschlossen_·_dual_·_parallel_·_fertig-brightgreen)
@@ -38,6 +38,7 @@
 | 20 | [ReadyPlayerOneTON-SAI.md](ReadyPlayerOneTON-SAI.md) | **Master-Spec** — Side Chain Logik (SAI 0 ↔ SAI 10 auf TON) · Jettons (TEP-74) · Cell-Token mit Haltung/Anwendung/Vermietung/Remieten/Revermiete |
 | 21 | [historie/](historie/) | **Datei-Historie-Kette** — jede Datei und jede Veränderung als Block in die Chain ihres jeweiligen Coins (SAI 0–8 auf C1–C9), SHA-256-verkettet, nachweisbar, **außerhalb von GitHub** · dual parallel: TON-SideChain ⟷ GitHub-SideChain (SAI 10 beide Seiten, gleichzeitig) — so wird GitHub zu **TON 2.0** · Register offen für jede zukünftige Side Chain (`sai historie`, `--pruefe`, `--datei PFAD`) |
 | 22 | [verzahnung/](verzahnung/) | **Verzahnung** — jeder einzelne MD-Abschnitt zitiert sich (Id + Hash) und updated nur an der exakten Stelle, ohne dass etwas zerstört wird · Seiten-Status: läuft SAI 0, bei welchem Block, Werte je Coin/Chain/LP in EUR (`sai verzahnung`, `sai seiten`) |
+| 23 | [bridge/](bridge/) | **Bridge-Kette** — der erste ECHTE Bridge-Vorgang SAI 0 ⟷ SAI 10 als SHA-256-verkettete Kette ab Genesis (REGEL 1: Lock statt Burning · REGEL 2: Rückweg nur bei bestätigtem Gegenwert · REGEL 3: Abbildung ≡ Locks 1:1), nachweisbar **außerhalb von GitHub** (`sai bridgekette --vorgang`) · **Motor-Kettenkontext**: jede Kette (C1–C9, t*, Tonne) wählt ihre Formel SELBST (`sai motor --kette C1`) · **Verzahnungs-Netz**: jeder MD-Abschnitt zitiert 2 Partner aus dem Netz (`sai verzahnung --netz`) |
 
 ---
 
@@ -177,6 +178,7 @@
 │   │   ├── schichten.py
 │   │   ├── seiten.py
 │   │   ├── side_chain.py
+│   │   ├── bridge_kette.py
 │   │   ├── tesserakt.py
 │   │   ├── ui.py
 │   │   ├── vault.py
@@ -189,6 +191,7 @@
 │   └── ports.py
 ├── tests/
 │   ├── test_autopilot.py
+│   ├── test_bridge_kette.py
 │   ├── test_cell_cloud.py
 │   ├── test_contracts.py
 │   ├── test_dauerlauf.py
@@ -201,6 +204,8 @@
 │   ├── test_seiten.py
 │   ├── test_umsetzung.py
 │   └── test_verzahnung.py
+├── bridge/
+│   └── REGISTER.json
 ├── verzahnung/
 │   └── INDEX.json
 ├── contracts/
@@ -281,16 +286,16 @@ LIVE-Matrix beider Ebenen — SAI 0 (Root, C1–C9, Coins SAI 0–8) und SAI 10 
 |-------|----------|---------|---------------|--------|-----|---------|
 | SAI 0 | C1 | SAI 0 | 24 | 25u | LP(SAI 0/USDT) · LP(SAI 0/GRAM) | LÄUFT |
 | SAI 0 | C2 | SAI 1 | 20 | 21u | LP(SAI 1/USDT) · LP(SAI 1/GRAM) | LÄUFT |
-| SAI 0 | C3 | SAI 2 | 14 | 15u | LP(SAI 2/USDT) · LP(SAI 2/GRAM) | LÄUFT |
-| SAI 0 | C4 | SAI 3 | 39 | 40u | LP(SAI 3/USDT) · LP(SAI 3/GRAM) | LÄUFT |
-| SAI 0 | C5 | SAI 4 | 16 | 17u | LP(SAI 4/USDT) · LP(SAI 4/GRAM) | LÄUFT |
-| SAI 0 | C6 | SAI 5 | 40 | 41u | LP(SAI 5/USDT) · LP(SAI 5/GRAM) | LÄUFT |
-| SAI 0 | C7 | SAI 6 | 25 | 26u | LP(SAI 6/USDT) · LP(SAI 6/GRAM) | LÄUFT |
-| SAI 0 | C8 | SAI 7 | 27 | 28u | LP(SAI 7/USDT) · LP(SAI 7/GRAM) | LÄUFT |
-| SAI 0 | C9 | SAI 8 | 36 | 37u | LP(SAI 8/USDT) · LP(SAI 8/GRAM) | LÄUFT |
+| SAI 0 | C3 | SAI 2 | 16 | 17u | LP(SAI 2/USDT) · LP(SAI 2/GRAM) | LÄUFT |
+| SAI 0 | C4 | SAI 3 | 42 | 43u | LP(SAI 3/USDT) · LP(SAI 3/GRAM) | LÄUFT |
+| SAI 0 | C5 | SAI 4 | 17 | 18u | LP(SAI 4/USDT) · LP(SAI 4/GRAM) | LÄUFT |
+| SAI 0 | C6 | SAI 5 | 44 | 45u | LP(SAI 5/USDT) · LP(SAI 5/GRAM) | LÄUFT |
+| SAI 0 | C7 | SAI 6 | 28 | 29u | LP(SAI 6/USDT) · LP(SAI 6/GRAM) | LÄUFT |
+| SAI 0 | C8 | SAI 7 | 29 | 30u | LP(SAI 7/USDT) · LP(SAI 7/GRAM) | LÄUFT |
+| SAI 0 | C9 | SAI 8 | 38 | 39u | LP(SAI 8/USDT) · LP(SAI 8/GRAM) | LÄUFT |
 | SAI 10 | TON ⟷ GitHub | — | Bridge Genesis (0 Vorgänge) | Abbildung der Locks | — | VERSCHRÄNKT DUAL |
 
-**GESAMT (SAI 0–8): 241 Blöcke · 1u · USDT 6,25e-43 · EUR 5,75e-43** · SAI 9 und SAI 10 werden **nicht** gepaart.
+**GESAMT (SAI 0–8): 258 Blöcke · 267u · USDT 6,68e-43 · EUR 6,14e-43** · SAI 9 und SAI 10 werden **nicht** gepaart.
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -318,15 +323,15 @@ LIVE-Matrix beider Ebenen — SAI 0 (Root, C1–C9, Coins SAI 0–8) und SAI 10 
 ```text
   C1 SAI 0 │████████████████████████ 24
   C2 SAI 1 │████████████████████ 20
-  C3 SAI 2 │██████████████ 14
-  C4 SAI 3 │███████████████████████████████████████ 39
-  C5 SAI 4 │████████████████ 16
-  C6 SAI 5 │████████████████████████████████████████ 40
-  C7 SAI 6 │█████████████████████████ 25
-  C8 SAI 7 │███████████████████████████ 27
-  C9 SAI 8 │████████████████████████████████████ 36
+  C3 SAI 2 │████████████████ 16
+  C4 SAI 3 │██████████████████████████████████████████ 42
+  C5 SAI 4 │█████████████████ 17
+  C6 SAI 5 │████████████████████████████████████████████ 44
+  C7 SAI 6 │████████████████████████████ 28
+  C8 SAI 7 │█████████████████████████████ 29
+  C9 SAI 8 │██████████████████████████████████████ 38
            └──────────────────────────────
-            9 Genesis (1u) + 232 Änderungs-/Neu-Blöcke = 241
+            9 Genesis (1u) + 249 Änderungs-/Neu-Blöcke = 258
 ```
 
 **Wer ist schon souverän — und womit genau:**
@@ -348,7 +353,7 @@ Die .md-Spezifikation ist umgesetzt als Python-Paket (`sai/`) — **Stdlib-only*
 | `sai/core/konstanten.py` | u, 9 Chains × 40°, Tonne, 12,5 %, kein Burning |
 | `sai/core/reward_engine.py` | KI-Rate r(t) = 9^t → 81 · 59.049 · 43.046.721 |
 | `sai/core/menge_engine.py` | M(t) = 9^(t(t+1)/2), monoton (kein Burning) |
-| `sai/core/motor.py` | **Dualer Motor R ⟷ M, 3 Zyklen (Spec-Daten)** · **Selbst-Ausführfähigkeit ohne User**: `waehle_formel(kontext)` — der KONTEXT wählt die Formel deterministisch (summe = Zyklen-Daten, produkt = Superexponentiell), gebundene Kontext-Tabelle — `sai motor --kontext zyklen` |
+| `sai/core/motor.py` | **Dualer Motor R ⟷ M, 3 Zyklen (Spec-Daten)** · **Selbst-Ausführfähigkeit ohne User**: `waehle_formel(kontext)` — der KONTEXT wählt die Formel deterministisch (summe = Zyklen-Daten, produkt = Superexponentiell), gebundene Kontext-Tabelle — `sai motor --kontext zyklen`  · **Ketten-Kontext**: `waehle_formel_fuer_kette(kette)` — jede Kette wählt SELBST (C1–C3 + t* → summe, C4–C9 + Tonne → produkt), gebundene KETTEN_KONTEXTE-Tabelle — `sai motor --kette C1` |
 | `sai/core/coin_regel.py` | 8 × 12,5 % = 100 % |
 | `sai/core/lock_manager.py` | LOCK 12,5 % A ⟷ 12,5 % B abwechselnd · Vermietung 100 % \| 100 % \| 50/50 |
 | `sai/core/crossover.py` | t* zwischen Zyklus 1 und 2 (Zunahme > Abnahme) |
@@ -361,6 +366,7 @@ Die .md-Spezifikation ist umgesetzt als Python-Paket (`sai/`) — **Stdlib-only*
 | `sai/core/wert_pfad.py` | SAI→USDT pro TX, Statistik 0–10, 18 Paare + 18 LP, Chart-Bilanz 118 |
 | `sai/core/datenbank.py` | sqlite3 (Stdlib): chains/blocks/coins nach database_schema.md |
 | `sai/core/side_chain.py` | SAI 0 ↔ SAI 10: Bridge-Regeln 1–5 (LOCK auf SAI 0, Abbildung 1:1, nur EINE Side Chain, 18 Paare) |
+| `sai/core/bridge_kette.py` | **Bridge-KETTE (der erste echte Vorgang)**: jeder Vorgang SAI 0 ⟷ SAI 10 als SHA-256-Block ab Genesis (0*64) — REGEL 1 Lock statt Burning, REGEL 2 Rückweg nur bei bestätigtem Gegenwert, REGEL 3 Abbildung ≡ Locks 1:1 — Register `bridge/REGISTER.json`, nachweisbar außerhalb von GitHub, idempotent, gebunden (MAX_VORGAENGE = 4096) — `sai bridgekette` (`--vorgang` idempotent, `--out COIN MENGE`, `--zurueck COIN MENGE`) · erster echter Vorgang: 1u SAI 0 gelockt + 1:1 abgebildet (Block 1) |
 | `sai/core/jettons.py` | TEP-74: 10 Jettons (SAI 0–9), SAI 10 = kein Jetton, Mint nur durch Bridge, Burn gegen Unlock, 8×12,5 %-Split, Gas-Tabelle |
 | `sai/core/cell_kette.py` | Cell-Kette Stufen 0–4: Haltung · Anwendung · Vermietung · Remieten · Revermiete · „Wer bekommt was“ |
 | `sai/core/charts.py` | Chart-Datenmodell: 81 alt (9+36+36) + 37 neu = 118, JSON-Export |
@@ -376,9 +382,9 @@ Die .md-Spezifikation ist umgesetzt als Python-Paket (`sai/`) — **Stdlib-only*
 | [umsetzung.md](umsetzung.md) | Die Spec↔Code-Matrix — was wo 1:1 umgesetzt ist |
 | `sai/core/abgleich.py` | Deep-Secure-Abgleichs-Scanning — SHA-256-Inventar, LINT, Spec-Tests, 1:1 — gebatcht, 8 Threads |
 | `sai/core/autopilot.py` | **KI-Autopilot**: scan → plan (deterministisch) → baue (parallel, gebatcht) → heile → protokoll · Bau-Regeln · INDEX-Registry |
-| `sai/core/dauerlauf.py` | **Dauerlauf**: durchscannen → laufen lassen (alle 20 Befehle) → **Selbstheilung via JK-FF** (halten=beobachten · setzen=FIX+Manifest · ruecksetzen=Autopilot+qc-Deploy · kippen=erneut laufen) → **Abbruch nur als Fallback** (erst nach allen 4 JK-Zuständen) → verbessern/erweitern → wieder · **keine Dauerschleife**: Heilung je Fehler genau einmal, max 64 Zyklen, Timeout 300 s · **jede Interaktion hat hash, also auch id**: jede Register-Zeile trägt `Id` (i-…, 12 Hex) + `Hash`, sha256-verkettet ab Genesis (0·64), kettenübergreifend über Prozesse · `pruefe_register()` = Nachweis — `sai dauer --pruefe` |
+| `sai/core/dauerlauf.py` | **Dauerlauf**: durchscannen → laufen lassen (alle 21 Befehle) → **Selbstheilung via JK-FF** (halten=beobachten · setzen=FIX+Manifest · ruecksetzen=Autopilot+qc-Deploy · kippen=erneut laufen) → **Abbruch nur als Fallback** (erst nach allen 4 JK-Zuständen) → verbessern/erweitern → wieder · **keine Dauerschleife**: Heilung je Fehler genau einmal, max 64 Zyklen, Timeout 300 s · **jede Interaktion hat hash, also auch id**: jede Register-Zeile trägt `Id` (i-…, 12 Hex) + `Hash`, sha256-verkettet ab Genesis (0·64), kettenübergreifend über Prozesse · `pruefe_register()` = Nachweis — `sai dauer --pruefe` |
 | `sai/core/historie.py` | **Historie-Kette (GitHub → TON 2.0)**: Chain(pfad) = (sha256(pfad) % 9) + 1 → Block in die Chain des Coins, dessen Code betroffen ist · Genesis-Block 1u je Kette · Block = nummer/zeit/datei/coin/art/vorher/neu/vorher_hash/hash/**seiten** · `seiten` trägt ALLE Side Chains gleichzeitig: **ton** ⟷ **github** (SAI 10, dual, parallel) + jede zukünftige via `registriere_side_chain` · **jede Datei hat hash, jeder Ordner hat hash** (rekursiver Merkle-Hash `ordner_hash`, alle Ordner + Wurzel im INDEX, `pruefe()` prüft sie) · idempotent (ohne Veränderung kein Block) · `pruefe()` = Verkettung + Gegenwarts- und Ordner-Nachweis — `sai historie` |
-| `sai/core/verzahnung.py` | **Verzahnung**: JEDER einzelne MD-Abschnitt zitiert sich (Id `s-…` + Hash) und updated NUR an der exakten Stelle der Registry — Datei-Inhalt wird NIE verändert (nichts zerstört), entfernte Abschnitte bleiben als Eintrag (nichts gelöscht), Ids stabil über Updates, `zitier()` für verschränkte Selbst-/Gegenseitig-Zitate, `pruefe()` = Registry ⟷ Datei-Gegenwart — `sai verzahnung` (`--pruefe`) |
+| `sai/core/verzahnung.py` | **Verzahnung**: JEDER einzelne MD-Abschnitt zitiert sich (Id `s-…` + Hash) und updated NUR an der exakten Stelle der Registry — Datei-Inhalt wird NIE verändert (nichts zerstört), entfernte Abschnitte bleiben als Eintrag (nichts gelöscht), Ids stabil über Updates, `zitier()` für verschränkte Selbst-/Gegenseitig-Zitate, `pruefe()` = Registry ⟷ Datei-Gegenwart — `sai verzahnung` (`--pruefe`)  · **Verzahnungs-NETZ**: jeder Abschnitt zitiert ZWEI Partner (1 aus derselben + 1 aus der nächsten Datei, zirkulär, deterministisch) — `netz()` + `zitat_netz()`, Kanten nur in der Registry (`sai verzahnung --netz`) |
 | `sai/core/seiten.py` | **Seiten-Status**: läuft SAI 0? Bei welchem Block? Echte Blockhöhen aus der Historie-Kette (C1–C9, Coins SAI 0–8) · Supply (n+1)·u exakt (Fraction) · Wert je Chain/Coin = Supply × LOCK 25 % × Referenzkurs 1,00 (Statistik) · EUR = ×0,92 **Referenzkurs, kein Markt-Feed — Angabe, kein Anspruch** · 18 LPs (SAI 0–8 × USDT/GRAM), SAI 9/10 nicht gepaart · SAI 10 dual verschränkt: TON ⟷ GitHub — `sai seiten` (`--usdt-eur`) |
 | `sai/core/schichten.py` | **Schichten-Modell-Engine** (eigen ⟷ fremd, parallel, dual): 5 Schichten satzgetreu aus dual_abhaengigkeit/ · Port dazwischen (CodePort · FunktionsPort · Auth/ConnectPort · KIPort · UrheberPort) · Adapter pro Fremd-Seite · `durchreiche()` = der einzige legale Weg zur Fremd-Seite · `puls()` prüft alle 5 Schichten gleichzeitig · `registriere()` für Nacharbeiten (idempotent, gebunden) — `sai schichten` |
 | `sai/core/quellcode.py` | **SAI.qc-Format (qc = QuellCode)**: wrap/unwrap/parse/unparse 1:1 roundtrip + JK-Flipflop-Takt (halten·setzen·ruecksetzen·kippen, 4 Banken parallel, Parität) · **PAPIER ROH** (`--papier-roh`): ALLE .md 1:1 durch alle vier Optionen — ungewrappt + ungeparst byte-identisch (Emulator + Compiler-Beweis, serverless); parse heilt: BEGIN innerhalb offener Sektion ist Inhalt |

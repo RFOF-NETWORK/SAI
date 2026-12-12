@@ -4,20 +4,21 @@
   "github"
  ],
  "ordner": {
-  ".": "38cf0454a47cc8d00de3b01eeb98187d604f38043287f4adcc32d3f2ec9c59ad",
+  ".": "82d009b3ccb20196628f4f8507714c086e398bca74ccfdfb17ee1304742a7fdc",
   ".github": "115e4e4a210395c144cb6e1c843ff498d7516ef086e1e8c300b48a62e2ba6995",
+  "bridge": "09e143e2082912d4823bb1d91cb9ac65066a0df438369eca7f39e5589bb8869e",
   "cli": "115fe94bd420f107717f6a7f5a3951244324e3cc1e895a17c7a42cf58a1c2124",
   "contracts": "1f8b55fa35ee36bcef614ac37c3d827033ab466be9ffdf9ede944556569601d6",
   "dual_abhaengigkeit": "94e204b6f2314d6763b24c88393331088b473af818416f788fc63481f37d1518",
   "fullstack": "01648c93588c9fafab8257df094744a01ba996ae086343b70f89a0c85cddcd42",
   "gesendet": "917fd5c4cd5e596b0352f5e6356569347b0230b3fa11cd89ba67106b0741f983",
   "ordner": "9fbed3dfe5694b9dc607245692c3b9d4f05b8f9449b568c1ddaafe89d10a4516",
-  "sai": "bb063a4fe3b1601a28bf97c81a7128b8eab091804ac58fa52e664d59a8b3a783",
-  "tests": "498c455ce241fd410675c5f9b2f9cbe4fa20a400707afbddade7e95f0d09492d",
-  "verzahnung": "b417cc1975be2c65a4142a99f64b0e13d8cf7fc9058c08beb44af277565a38bd",
+  "sai": "a6c381ec7247c2d769cc67886c175d424d58fe9ea7ed5e3f60ccfe8f6dfc7698",
+  "tests": "9047a5536d62daca8d44f0c36246d7149be3465a737a7b339042dfa62fc8880b",
+  "verzahnung": "f2aff3479e82d78aea7c9d9e676f6eeadcefa752effcf7f231009b16ddad4992",
   ".github/workflows": "299f8d7eff6fb514570d8638f00367d505b80ad3860bfbf4a9f1b63e967bbe62",
   "sai/adapters": "06e1d9a48ba283bfdb8912c47015b4b6eb76cce279b09686f50fe7783e1d9d91",
-  "sai/core": "bcc630e607e02b6de5f49b999c484c9e55098c5898f1e75d155d5b351013c14c",
+  "sai/core": "312c6e4782e33869d4030a859de42e35579bafa086ae886b12fe3f3bcaf833bd",
   "sai/tests": "689e3228967e99727347118b24beff7ea604292b0b08c6643d10e873f624d7b0",
   "sai/core/kombi": "de4d730c7bcb3ea6118804723b02266aca1685653d88ca8a29ca91a4349678cc",
   "fullstack/backend": "06a56af3c369667b1d019ce51dc1117759498a9c155f27ba50956dd1d5920b7d",
@@ -36,38 +37,38 @@
   },
   "C3": {
    "coin": "SAI 2",
-   "bloecke": 15,
-   "spitze": "0e1a01e1e076692d2dd984cdc554c055eb109cbab5cbaf61613c8a355078b490"
+   "bloecke": 16,
+   "spitze": "d14b723b73e43e8235f08080322ade639c420f9da54e3b91f6175271d2ff9b7b"
   },
   "C4": {
    "coin": "SAI 3",
-   "bloecke": 40,
-   "spitze": "729317e2e5dba1be3bd88762c01f5128f36dfdcf660c8c1efad31a24e4390d02"
+   "bloecke": 43,
+   "spitze": "8b93d4716743ab7521e95e41dded639cd2251ea3e69de2874283fc416c8b13e1"
   },
   "C5": {
    "coin": "SAI 4",
-   "bloecke": 16,
-   "spitze": "fb07e457e30ecc4d99d9170c49c053de525ff5fa04a5ae50de6f2bfc6956a10a"
+   "bloecke": 17,
+   "spitze": "44e0a10c53e24e5b64f1a813d25cf3e3da10d21b451092b199e9a4b5c11dc20b"
   },
   "C6": {
    "coin": "SAI 5",
-   "bloecke": 40,
-   "spitze": "af12364874df0923b906d6d0f575646f7b874e285014162804b2c86754bff649"
+   "bloecke": 45,
+   "spitze": "4b0aeb6fdb6bb89a105c20b586d46743803cb096261ae3bcf468f415207a0fad"
   },
   "C7": {
    "coin": "SAI 6",
-   "bloecke": 26,
-   "spitze": "836b54a9d977e610dac2eb60fcac09c52a6f39c8520a397ce56e18ebae87cae7"
+   "bloecke": 29,
+   "spitze": "7e6d1ee1e0b59398004bd3ecc1f00f5457fa9ce59f55ba740038a50a7e1eefd4"
   },
   "C8": {
    "coin": "SAI 7",
-   "bloecke": 27,
-   "spitze": "e1ff210ca49118fcee186832f7c17b66978a90fe75f4f24e892cba03a840c358"
+   "bloecke": 29,
+   "spitze": "4880f4998c2aa3d41948c57bc52c7a87bbae96a97174a89b68314519aa84e9fd"
   },
   "C9": {
    "coin": "SAI 8",
-   "bloecke": 36,
-   "spitze": "1819959b649f329d2eb01b7f7f3436fab6ee69ac5733318daeff2e97438b122e"
+   "bloecke": 39,
+   "spitze": "1876537ee78b820bf2f0c44e55aa2f099087d2bbc6086bb8eaa58d5802dd62e4"
   }
  }
 }
