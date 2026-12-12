@@ -1,11 +1,5 @@
 # Reihenfolge-Analyse (4 Nachrichten)
 
-> Wörtlich aus [gesamter_chatverlauf.md](gesamter_chatverlauf.md) — NACHRICHT 32, 1:1, nichts gelöscht (Erhaltungsheilung).
-
----
-
-## NACHRICHT 32 — REIHENFOLGE-ANALYSE (4 Nachrichten)
-
 ```text
 ════════════════════════════════════════════════════════════════════════════════
 ```
@@ -14,6 +8,7 @@
 Ja, ich sehe es jetzt. Es sind 4 Nachrichten.
 ```
 
+```text
 NACHHER / REIHENFOLGE:
 1  „Nun machen wir was ich sagte eigene und dritte parallel …"
    → Schichten-Modell: SAI ⟷ Python/Tact/Tolk/FunC/HTML/CSS
@@ -21,7 +16,9 @@ NACHHER / REIHENFOLGE:
    → SAI (= eAI) ⟷ Cocoon
    → Erfinder/Urheber: eigen ⟷ fremd (nacharbeiten)
    → Ergebnis: schichten_uebersicht.md + schicht_1…5.md
+```
 
+```text
 2  „Nun habe ich ohne fremd währung … nur durch SAI wert erschaffen …"
    → SAI 0 = Blockchain aller Blockchains
    → SAI 1–9 = Coins · SAI 10 = TON Side Chain Extension
@@ -29,17 +26,23 @@ NACHHER / REIHENFOLGE:
    → 18 neue Paare (SAI 0–8 × USDT/GRAM) + 18 LP
    → alte 36 Paare + 36 LP bleiben
    → SAI 9 und SAI 10: nicht gepaart
+```
 
+```text
 3  „Jetzt ein kleines diagram das die ersten Interaktionen ab start …"
    → Genesis 1u → 3 Zyklen → interner Wert
    → TX → 25% LOCK → USDT-Dokumentation
    → USDT_Value_per_TX = TX × 25% × USDT_per_Lock_Unit
+```
 
+```text
 4  „Gebe eher Statistik von weg und allen parallelen … 0–10 SAI"
    → Tabelle 0–10 SAI · LOCK 25% · USDT @ 0,50/1,00/2,00
    → SAI-Kurs neben USDT-Kurs parallel
    → SAI-Kurs(tx) = tx × 0,25
    → USDT-Kurs(tx) = tx × 0,25 × USDT_per_Lock_Unit
+```
+
 ```text
 Nachweis der Kette:
 

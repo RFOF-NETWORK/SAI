@@ -1,10 +1,4 @@
-# Statistik 0–10 SAI
-
-> Wörtlich aus [gesamter_chatverlauf.md](gesamter_chatverlauf.md) — NACHRICHT 31, 1:1, nichts gelöscht (Erhaltungsheilung).
-
----
-
-## NACHRICHT 31 — STATISTIK 0–10 SAI
+# Transaktions-Statistik 0–10 SAI · USDT parallel
 
 ```text
 ════════════════════════════════════════════════════════════════════════════════
@@ -21,8 +15,11 @@
 Kurz (Formel):
 ```
 
+```text
 USDT_per_TX  =  TX_SAI  ×  0,25  ×  USDT_per_Lock_Unit
 Beispiel-Kurs:  1 SAI  ≡  0,50 USDT  (USDT_per_Lock_Unit = 0,50)
+```
+
 ```text
 Statistik-Tabelle: 0–10 SAI:
 ```
@@ -67,14 +64,19 @@ Parallel: SAI-Kurs ⟷ USDT-Kurs:
 └─────────┴──────────────┴──────────────┴──────────────┘
 ```
 
+```text
 SAI-Kurs  = TX × 25%              (Menge SAI, die in LOCK geht)
 USDT-Kurs = SAI-Kurs × 0,50       (dokumentiert in USDT)
 Differenz = USDT-Anteil parallel zum SAI-Kurs
+```
+
 ```text
 Kompakt:
 ```
 
+```text
 TX SAI
+```
 
 ```text
   │
@@ -82,10 +84,12 @@ TX SAI
   └── USDT-Kurs (×0,50) ──────▶  0,00 → 0,125 → 0,25 → … → 1,25 USDT
 ```
 
+```text
                                               parallel · gleichzeitig
 SAI-Kurs(tx)   =  tx × 0,25
 USDT-Kurs(tx)  =  SAI-Kurs(tx) × USDT_per_Lock_Unit = tx × 0,25 × USDT_per_Lock_Unit
 Beispiel 10 SAI: SAI-Kurs = 10×0,25 = 2,50 SAI, USDT-Kurs = 2,50×0,50 = 1,25 USDT
+```
 
 ```text
 ╔══════════════════════════════════════════════════════════════════════╗

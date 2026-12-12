@@ -36,52 +36,101 @@
 
 ```text
 SAI/
-├── README.md
-├── kern.md
-├── ordner/                          # 17 Kern-Grafiken
-│   ├── zirkel_mandala.md            #   Zirkel / Spirale / Mandala
-│   ├── richtung_rechenraum.md       #   Richtung als Ganzes
-│   ├── dimensionen.md               #   Richtung = Dimension
-│   ├── ki_system.md                 #   KI := SYSTEM
-│   ├── kleinste_einheit_u.md        #   u = 10^-44
-│   ├── coin_regel_8x12_5.md         #   8×12,5% = 100%
-│   ├── genesis_9_chains.md          #   9 Chains à 40°, Genesis 1u
-│   ├── block_kette_ki.md            #   Blockchain: ROOT + 9 Children
-│   ├── 81_charts.md                 #   81 Charts = 9 + 36 + 36
-│   ├── reward_beschreibung.md       #   PoW + PoS Reward
-│   ├── crossover_t_star.md          #   Crossover t*
-│   ├── menge_zu_reward.md           #   Menge → Reward
-│   ├── dualer_motor.md              #   R ⟷ M, geschlossen
-│   ├── tonne.md                     #   9u ≡ 1 Tonne
-│   ├── korrekturen.md               #   Alle Korrekturen
-│   ├── gesamtbild.md                #   Gesamtübersicht
-│   └── anhang.md                    #   Begriffe / Abgrenzungen
-├── gesamtes_system_user_ki.md       # Start → Zyklus 3, komplett
+├── dual_abhaengigkeit/
+│   ├── schicht_1_codesprachen.md
+│   ├── schicht_2_funktionen.md
+│   ├── schicht_3_login_connect.md
+│   ├── schicht_4_ki.md
+│   ├── schicht_5_erfinder_urheber.md
+│   └── schichten_uebersicht.md
 ├── fullstack/
-│   ├── frontend/                    # 9 UI-Dateien (Dashboard … UX-Flows)
-│   ├── backend/                     # 9 Engines (Reward, KI-Rate, Lock, …)
+│   ├── backend/
+│   │   ├── api_endpoints.md
+│   │   ├── block_producer_pow.md
+│   │   ├── chain_manager.md
+│   │   ├── coin_regel_engine.md
+│   │   ├── database_schema.md
+│   │   ├── fullstack_verbindung.md
+│   │   ├── ki_rate_engine.md
+│   │   ├── lock_manager.md
+│   │   └── reward_engine.md
+│   ├── frontend/
+│   │   ├── ui_chains.md
+│   │   ├── ui_charts_81.md
+│   │   ├── ui_coins.md
+│   │   ├── ui_dashboard.md
+│   │   ├── ui_ki_status.md
+│   │   ├── ui_lock_vermietung.md
+│   │   ├── ui_rewards.md
+│   │   ├── ui_user.md
+│   │   └── ux_flows.md
 │   └── kern.md
-├── fullstack_repo.md
+├── gesendet/
+│   ├── alles_gesendet.md
+│   ├── gesendet_00_meine_nachricht.md
+│   ├── gesendet_01_abhaengigkeit_dualitaet.txt
+│   ├── gesendet_02_fullstack_repo.txt
+│   ├── gesendet_03_repo_struktur.txt
+│   ├── gesendet_04_gesamtes_system_user_ki.txt
+│   ├── gesendet_05_vollstaendige_zusammenfuehrung.txt
+│   ├── gesendet_06_gesamter_chatverlauf.txt
+│   └── MANIFEST.sha256
+├── ordner/
+│   ├── 81_charts.md
+│   ├── anhang.md
+│   ├── block_kette_ki.md
+│   ├── coin_regel_8x12_5.md
+│   ├── crossover_t_star.md
+│   ├── dimensionen.md
+│   ├── dualer_motor.md
+│   ├── genesis_9_chains.md
+│   ├── gesamtbild.md
+│   ├── ki_system.md
+│   ├── kleinste_einheit_u.md
+│   ├── korrekturen.md
+│   ├── menge_zu_reward.md
+│   ├── reward_beschreibung.md
+│   ├── richtung_rechenraum.md
+│   ├── tonne.md
+│   └── zirkel_mandala.md
+├── sai/
+│   ├── adapters/
+│   │   ├── __init__.py
+│   │   └── local_file.py
+│   ├── core/
+│   │   ├── __init__.py
+│   │   ├── abgleich.py
+│   │   ├── cell_cloud.py
+│   │   ├── coin_regel.py
+│   │   ├── crossover.py
+│   │   ├── konstanten.py
+│   │   ├── lock_manager.py
+│   │   ├── menge_engine.py
+│   │   ├── motor.py
+│   │   ├── reward_engine.py
+│   │   └── vault.py
+│   ├── tests/
+│   │   └── __init__.py
+│   ├── __init__.py
+│   ├── __main__.py
+│   └── ports.py
+├── tests/
+│   ├── test_cell_cloud.py
+│   └── test_invariants.py
+├── cell_cloud.md
 ├── dual_abhaengigkeit.md
-├── dual_abhaengigkeit/              # Schichten-Modell (eigen ⟷ fremd)
-│   ├── schichten_uebersicht.md
-│   ├── schicht_1_codesprachen.md    #   SAI ⟷ Python/Tact/Tolk/FunC/HTML/CSS
-│   ├── schicht_2_funktionen.md      #   Ports + Adapter
-│   ├── schicht_3_login_connect.md   #   SAI Login/Connect ⟷ Telegram/TON
-│   ├── schicht_4_ki.md              #   SAI (= eAI) ⟷ Cocoon (TON)
-│   └── schicht_5_erfinder_urheber.md
+├── fullstack_repo.md
+├── gesamter_chatverlauf.md
+├── gesamtes_system_user_ki.md
 ├── heilung_ci_cd.md
-├── gesamter_chatverlauf.md          # 34 Nachrichten, vollständig
-├── zusammenfuehrung.md
-└── gesendet/                        # wörtliche 1:1-Archive
-    ├── gesendet_00_meine_nachricht.md
-    ├── gesendet_01_abhaengigkeit_dualitaet.txt
-    ├── gesendet_02_fullstack_repo.txt
-    ├── gesendet_03_repo_struktur.txt
-    ├── gesendet_04_gesamtes_system_user_ki.txt
-    ├── gesendet_05_vollstaendige_zusammenfuehrung.txt
-    ├── gesendet_06_gesamter_chatverlauf.txt
-    └── alles_gesendet.md            # EINE Nachricht, durchgezogen (00 → 06)
+├── kern.md
+├── README.md
+├── reihenfolge_analyse.md
+├── sai_0_bis_10_ton_side_chain.md
+├── sai_ton_usdt_extension.md
+├── statistik_0_bis_10_sai.md
+├── wert_pfad_pro_tx.md
+└── zusammenfuehrung.md
 ```
 
 ---

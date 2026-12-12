@@ -1,11 +1,5 @@
 # SAI 0–10 + TON Side Chain + USDT + 18 neue Paare
 
-> Wörtlich aus [gesamter_chatverlauf.md](gesamter_chatverlauf.md) — NACHRICHT 29, 1:1, nichts gelöscht (Erhaltungsheilung).
-
----
-
-## NACHRICHT 29 — SAI 0–10 + TON SIDE CHAIN + USDT + 18 NEUE PAARE
-
 ```text
 ════════════════════════════════════════════════════════════════════════════════
 ```
@@ -64,8 +58,10 @@ Alte Paare bleiben: 36 alte Paare + 36 alte LP-Token (über dreißig, nicht verg
 ╚══════════════════════════════════════════════════════════════════════════════╝
 ```
 
+```text
                         SAI 0
                   (Blockchain aller Blockchains)
+```
 
 ```text
                           │
@@ -73,7 +69,9 @@ Alte Paare bleiben: 36 alte Paare + 36 alte LP-Token (über dreißig, nicht verg
         ▼     ▼     ▼     ▼     ▼     ▼     ▼     ▼     ▼
 ```
 
+```text
       SAI1  SAI2  SAI3  SAI4  SAI5  SAI6  SAI7  SAI8  SAI9
+```
 
 ```text
         │     │     │     │     │     │     │     │     │
@@ -82,8 +80,10 @@ Alte Paare bleiben: 36 alte Paare + 36 alte LP-Token (über dreißig, nicht verg
                           ▼
 ```
 
+```text
                        SAI 10
                   (TON Extension)
+```
 
 ```text
   SAI 0 ──┬── SAI0/USDT  ── LP(SAI0/USDT)
@@ -92,7 +92,9 @@ Alte Paare bleiben: 36 alte Paare + 36 alte LP-Token (über dreißig, nicht verg
           └── SAI1/GRAM  ── LP(SAI1/GRAM)
 ```
 
+```text
   …
+```
 
 ```text
   SAI 8 ──┬── SAI8/USDT  ── LP(SAI8/USDT)

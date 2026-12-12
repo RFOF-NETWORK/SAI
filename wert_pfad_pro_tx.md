@@ -1,10 +1,4 @@
-# Wert-Pfad pro TX
-
-> Wörtlich aus [gesamter_chatverlauf.md](gesamter_chatverlauf.md) — NACHRICHT 30, 1:1, nichts gelöscht (Erhaltungsheilung).
-
----
-
-## NACHRICHT 30 — WERT-PFAD PRO TX
+# SAI → USDT · Wert-Pfad pro Transaktion
 
 ```text
 ════════════════════════════════════════════════════════════════════════════════
