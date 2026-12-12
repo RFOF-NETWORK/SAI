@@ -31,7 +31,7 @@ jobs:
       - name: Kern-Invarianten
         run: python3 -m sai verify
 
-      - name: Dauerlauf (20 Befehle, gebunden: max 64 Zyklen, Timeout 300 s, Heilung je Fehler genau einmal)
+      - name: "Dauerlauf (21 Befehle, gebunden — max 64 Zyklen, Timeout 300 s, Heilung je Fehler genau einmal)"
         run: python3 -m sai dauer --zyklen 1
 
       - name: Interaktions-Kette prüfen (jede Interaktion hat Hash und Id)
