@@ -49,8 +49,11 @@ werden lokal gesperrt und bei veraltetem Stand abgelehnt. Eine nach Abbruch
 verbliebene Sperre `bridge/.bridge-lock` nur entfernen, wenn sicher kein
 Bridge-Schreiber mehr aktiv ist. Die Contract-Build-Befunde stehen in
 [`contracts/README.md`](contracts/README.md).
-Ein isolierter TON-Sandbox-Test bestätigte Miet- und Kündigungsnachrichten,
-zeigte aber auch akzeptierte Null-Laufzeiten und fehlende Mietpreisprüfung.
+Ein TON-Sandbox-Test prüft positive Zellzahlen und Laufzeiten sowie den
+eingehenden Nachrichtenwert gegen den konfigurierten Mietpreis. Der
+Nachrichtenwert enthält auch Gas; eine vollständige Zahlungsabwicklung,
+Auszahlung und Speicherbereitstellung fehlen weiterhin. Der Contract ist
+nicht für echte Mieten geeignet.
 
 Der QR-Scanner nutzt nur nach ausdrücklichem Start die Kamera und die
 `BarcodeDetector`-API des Browsers. Er übernimmt ausschließlich reine

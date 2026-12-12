@@ -12,16 +12,24 @@ Dateien bereits einzeln an Syntax- oder Typfehlern: `bridge.tact` und
 `vermietung.tact` bestand diese isolierte Syntax-/Typprüfung. Dies ist **kein**
 Beleg für sichere oder vollständige Vertragslogik. Insbesondere verbucht der
 Pair-Entwurf Beträge, ohne Token-Ein- und Auszahlungen umzusetzen. Eine
-projektweite Tact-Konfiguration und funktionale Sandbox-Transaktionstests
+projektweite Tact-Konfiguration und vollständige Sandbox-Transaktionstests
 fehlen. Vor einem Deployment müssen Implementierung, Nachrichtenformate,
 Berechtigungen, Rückabwicklung und Sicherheitsaudit vollständig geklärt werden.
 
-Ein isolierter Sandbox-Test des gebauten Mietvertrags zeigte: Miete anlegen
-und berechtigt beenden funktionieren; unberechtigtes Beenden und ungültiger
-Modus werden abgelehnt. Der Entwurf akzeptiert jedoch eine Mietanfrage mit
-0 Zellen und 0 Tagen sowie 0,1 TON Nachrichtenwert bei konfigurierten
-10 TON Miete pro Zelle/Tag. Preis- und Zahlungsdurchsetzung fehlen damit;
-der Sandbox-Test belegt keine Bereitstellung von Speicher oder Auszahlung.
+Ein Sandbox-Test prüft positive Zellzahlen und Laufzeiten sowie, ob der
+eingehende Nachrichtenwert mindestens `mieteProCellTag × zellen × tage`
+beträgt. Der Nachrichtenwert enthält auch Gas und ist kein Nachweis einer
+vollständigen Zahlung oder Auszahlung. Eine frühere Sandbox-Prüfung zeigte,
+dass der Entwurf 0,1 TON bei 10 TON Miete pro Zelle/Tag akzeptierte. Der
+Contract implementiert weiterhin keine vollständige Zahlungsabwicklung,
+Bereitstellung von Speicher oder Auszahlung.
+
+Mit Node.js 22 oder neuer lässt sich der Sandbox-Test reproduzieren:
+`npm ci --prefix contracts --ignore-scripts` und `npm test --prefix contracts`.
+Er baut nur `vermietung.tact`, nicht die übrigen Contracts. Der festgelegte
+Tact-Compiler ist eingestellt; `npm audit` meldet Sicherheitslücken in seinen
+Entwicklungsabhängigkeiten. Die Testumgebung nicht für fremde, nicht
+vertrauenswürdige Contract-Dateien oder mit sensiblen Daten verwenden.
 
 Die Dateien beziehen sich auf `ReadyPlayerOneTON-SAI.md`. Der Python-Kern
 (`sai/core/`) ist davon unabhängig.

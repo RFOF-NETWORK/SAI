@@ -7,6 +7,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   heilung:
     name: Tests + Deep-Secure-Abgleich
@@ -33,6 +36,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Node.js für Tact einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
       - name: Kern-Invarianten prüfen
         run: python3 -m sai verify
 
@@ -44,3 +52,8 @@ jobs:
 
       - name: Deep-Secure-Abgleich (LINT + TEST + gesendet/ 1:1)
         run: python3 -m sai scan
+
+      - name: Miet-Contract in der TON-Sandbox prüfen
+        run: |
+          npm ci --prefix contracts --ignore-scripts --no-audit --no-fund
+          npm test --prefix contracts
