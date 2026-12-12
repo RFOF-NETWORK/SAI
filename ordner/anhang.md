@@ -1,3 +1,6 @@
+# ANHANG / BEGRIFFE / ABGRENZUNGEN
+
+```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │  ANHANG / BEGRIFFE / ABGRENZUNGEN                                            │
 │                                                                              │
@@ -14,3 +17,4 @@
 │  KI := SYSTEM := 1 BLOCKCHAIN ALLER CHAINS · kein User nötig                 │
 │  81 Charts = 9 Single + 36 Paar + 36 LP   (nicht 81 Paare)                  │
 └──────────────────────────────────────────────────────────────────────────────┘
+```

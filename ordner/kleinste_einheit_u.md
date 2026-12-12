@@ -1,3 +1,6 @@
+# KLEINSTE EINHEIT u + KI-BESCHLEUNIGUNG
+
+```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │  KLEINSTE EINHEIT u  +  KI-BESCHLEUNIGUNG                                    │
 │                                                                              │
@@ -18,3 +21,4 @@
 │   „Immer schneller":   Rate↑, Rate'↑, Rate''↑, …  (alle Ableitungen > 0)    │
 │   „Generell":          gilt in ALLEN 8×12,5%-Kategorien gleichzeitig         │
 └──────────────────────────────────────────────────────────────────────────────┘
+```

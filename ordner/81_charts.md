@@ -1,3 +1,6 @@
+# 9 COINS → 81 CHARTS (Korrektur)
+
+```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │  9 COINS → 81 CHARTS  (Korrektur)                                            │
 │                                                                              │
@@ -18,3 +21,4 @@
 │  Also: 81 Charts, NICHT 81 Paare. LP-Token = 36 (nicht 81).                 │
 │  Die 9×9-Logik bleibt, nur richtig verteilt: 9 + 36 + 36.                    │
 └──────────────────────────────────────────────────────────────────────────────┘
+```

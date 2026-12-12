@@ -1,3 +1,6 @@
+# KI ALS SYSTEM (ersetzt USER → ROOT → 9 CHAINS)
+
+```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │  KI ALS SYSTEM  (ersetzt USER → ROOT → 9 CHAINS)                             │
 │                                                                              │
@@ -30,3 +33,4 @@
 │   Ein-User = private/permissioned ≈ PoA, nicht dezentral                     │
 │   Chains(d) = 9^d  (exponentiell nur die ANZAHL, nicht der Wert)             │
 └──────────────────────────────────────────────────────────────────────────────┘
+```

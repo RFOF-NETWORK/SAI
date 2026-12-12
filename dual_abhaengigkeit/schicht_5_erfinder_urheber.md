@@ -1,5 +1,12 @@
+# Schicht 5 — Erfinder / Urheber
+
+```text
 ══════════════════════════════════════════════════════════════════════════════
+
   SCHICHT 5 — ERFINDER / URHEBER  (nacharbeiten → erledigt)
+```
+
+```text
 ══════════════════════════════════════════════════════════════════════════════
 
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -27,3 +34,4 @@
 │  Ungeprüfte Namen bleiben als Platzhalter mit „→ nachprüfen"                 │
 │  stehen (Erhaltungsheilung: Form bleibt, Inhalt wird später geheilt).        │
 └──────────────────────────────────────────────────────────────────────────────┘
+```

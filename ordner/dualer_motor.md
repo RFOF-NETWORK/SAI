@@ -1,3 +1,6 @@
+# DUALER PARALLELER MOTOR (geschlossen, fertig)
+
+```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │  DUALER PARALLELER MOTOR  (geschlossen, fertig)                              │
 │                                                                              │
@@ -41,3 +44,4 @@
 │   Beide Schichten: Crossover t* überholt die Abnahme gleichzeitig            │
 │   Der Motor ist dual, parallel, geschlossen — fertig.                        │
 └──────────────────────────────────────────────────────────────────────────────┘
+```

@@ -1,9 +1,17 @@
-════════════════════════════════════════════════════════════════════════
-  ABHÄNGIGKEITS-DUALITÄT  —  UNABHÄNGIG UND ABHÄNGIG GLEICHZEITIG
-  lokal/global · offline/online · eigen/fremd · privat/öffentlich
+# Abhängigkeits-Dualität — unabhängig und abhängig gleichzeitig
+
+```text
 ════════════════════════════════════════════════════════════════════════
 ```
 
+  ABHÄNGIGKEITS-DUALITÄT  —  UNABHÄNGIG UND ABHÄNGIG GLEICHZEITIG
+  lokal/global · offline/online · eigen/fremd · privat/öffentlich
+
+```text
+════════════════════════════════════════════════════════════════════════
+```
+
+```text
 Kurz gesagt (Text)
 
 Dritte Abhängigkeiten unabhängig machen und trotzdem nutzen heißt: Du definierst eigene Schnittstellen (Ports). Die Fremd-Bibliothek wird in einen Adapter verpackt. Dein Kern importiert nur den Port, nie die Fremd-Bibliothek direkt. Damit bist du unabhängig (Kern kennt sie nicht) und abhängig (du nutzt ihre Funktion durch den Port) – dual, parallel, gleichzeitig. Willst du die Bibliothek tauschen, tauschst du nur den Adapter. Der Kern bleibt unberührt.
@@ -17,6 +25,7 @@ Privat heißt: für dich unverschlüsselt, für andere verschlüsselt. Deine Sic
 Öffentlich heißt: entweder empfänger-verschlüsselt (nur der gemeinte Empfänger kann mit seinem Private Key entschlüsseln) oder maskiert (Zero-Knowledge / Commitment: jeder kann verifizieren, niemand kann lesen – unangreifbar, aber gleich fähig).
 
 Die Dualitäten (Tabelle)
+```
 
 ```text
 ┌──────────────────────┬──────────────────────┬──────────────────────┐
@@ -29,13 +38,14 @@ Die Dualitäten (Tabelle)
 │ Sichtbarkeit privat  │ ich: plaintext       │ andere: ciphertext   │
 │ Sichtbarkeit öffentl.│ Empfänger: decrypt   │ Welt: maskiert       │
 └──────────────────────┴──────────────────────┴──────────────────────┘
-
-Jede Zeile: BEIDE Pole gelten GLEICHZEITIG. Parallel. Dual.
 ```
 
+Jede Zeile: BEIDE Pole gelten GLEICHZEITIG. Parallel. Dual.
+```text
 ---
 
 1. Abhängigkeit: unabhängig UND abhängig
+```
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -76,7 +86,6 @@ Jede Zeile: BEIDE Pole gelten GLEICHZEITIG. Parallel. Dual.
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-```text
 BEISPIEL:
 
   Kern:     "speichere(schluessel, wert)"
@@ -88,11 +97,11 @@ BEISPIEL:
   Kern ruft NUR Storage.put() auf.
   Welche DB dahinter steckt, entscheidet der Adapter.
   Kern = unabhängig.  Nutzung = abhängig.  Beides gleichzeitig.
-```
-
+```text
 ---
 
 2. Lokal ↔ Global / Offline ↔ Online
+```
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -138,9 +147,11 @@ BEISPIEL:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
+```text
 ---
 
 3. Eigen ↔ Fremd / Intern ↔ Extern
+```
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -196,9 +207,11 @@ BEISPIEL:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
+```text
 ---
 
 4. Privat: für dich plaintext, für andere ciphertext
+```
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -230,18 +243,17 @@ BEISPIEL:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-```text
 BEISPIEL:  dein Tagebuch
 
   lokal:    Klartext-Datei, nur du hast Zugriff (Dateisystem-Rechte)
   Export:   AES-256 verschlüsselt, Key bleibt bei dir
   Andere:   sehen nur den ciphertext, können nichts lesen
   Du:       entschlüsselst mit deinem Key (oder automatisch beim Login)
-```
-
+```text
 ---
 
 5. Öffentlich: empfänger-verschlüsselt ODER maskiert
+```
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -294,9 +306,11 @@ BEISPIEL:  dein Tagebuch
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
+```text
 ---
 
 6. Alles zusammen: die vollständige Dual-Architektur
+```
 
 ```text
 ╔══════════════════════════════════════════════════════════════════════════════╗
@@ -383,9 +397,11 @@ BEISPIEL:  dein Tagebuch
 ╚══════════════════════════════════════════════════════════════════════════════╝
 ```
 
+```text
 ---
 
 7. Mapping auf dein Blockchain-System
+```
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -447,9 +463,11 @@ BEISPIEL:  dein Tagebuch
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
+```text
 ---
 
 8. Die Adapter-Regel (das Herz der Unabhängigkeit)
+```
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -479,9 +497,11 @@ BEISPIEL:  dein Tagebuch
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
+```text
 ---
 
 9. Die Verschlüsselungs-Regel (privat / öffentlich)
+```
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -515,9 +535,11 @@ BEISPIEL:  dein Tagebuch
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
+```text
 ---
 
 10. Kern in einer Zeile
+```
 
 ```text
 ╔══════════════════════════════════════════════════════════════════════╗
@@ -545,3 +567,4 @@ BEISPIEL:  dein Tagebuch
 ║  Jede Zeile: BEIDE Pole gleichzeitig. Dual. Parallel. Fertig.       ║
 ║                                                                      ║
 ╚══════════════════════════════════════════════════════════════════════╝
+```

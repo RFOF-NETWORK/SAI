@@ -1,3 +1,6 @@
+# KORREKTUREN & IHR ZUSAMMENSPIEL
+
+```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │  KORREKTUREN & IHR ZUSAMMENSPIEL                                             │
 │                                                                              │
@@ -30,3 +33,4 @@
 │  Speicher = Tesserakt (4D-Fixpunkt):  4D = 5D & 5D = 3D → 4D                 │
 │  Kein Burning:  LOCK permanent · Supply monoton · Price relativ              │
 └──────────────────────────────────────────────────────────────────────────────┘
+```

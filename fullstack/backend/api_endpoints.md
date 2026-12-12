@@ -1,3 +1,6 @@
+# BACKEND — API ENDPOINTS
+
+```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │  BACKEND — API ENDPOINTS                                                     │
 │                                                                              │
@@ -32,3 +35,4 @@
 │  GET  /api/user                →  User-Modus (Beobachter/Vermieter)          │
 │  POST /api/user/mode           →  Modus wechseln                             │
 └──────────────────────────────────────────────────────────────────────────────┘
+```
