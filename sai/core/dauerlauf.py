@@ -102,6 +102,7 @@ def standard_befehle() -> List[Tuple[str, List[str]]]:
         ("bridge_kette", _sai_argv("bridgekette")),
         ("eigentuemer", _sai_argv("owner")),
         ("telegram_bot", _sai_argv("bot", "--trocken")),
+        ("tonviewer", _sai_argv("tonviewer", "--trocken")),
         ("historie", _sai_argv("historie")),
         ("verzahnung", _sai_argv("verzahnung")),
         ("seiten_status", _sai_argv("seiten")),

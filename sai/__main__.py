@@ -498,6 +498,34 @@ def cmd_bot(args) -> int:
     return 0
 
 
+def cmd_tonviewer(args) -> int:
+    from sai.adapters.tonviewer import TonViewerAdapter, tonviewer_url
+    v = TonViewerAdapter(trocken=args.trocken)
+    if args.adresse:
+        e = v.scan(args.adresse)
+        if not e["ok"]:
+            print(f"TON-Viewer: TROCKENLAUF — kein Netz, Abgleich nur offline (zu_uns={e['gehoert_zu_uns']})")
+            print(f"  Tiefe: {e['viewer']}")
+            return 0
+        print(f"TON-Viewer-Scan {e['adresse']}:")
+        print(f"  Status: {e['status']} · existiert on-chain: {'JA' if e['existiert'] else 'NEIN'} · Vertrag: {e['vertrag_typ']} · Schnittstellen: {', '.join(e['schnittstellen']) or '-'}")
+        print(f"  Balance: {e['balance_ton']} TON · gehört zu uns (festcodiert): {'JA' if e['gehoert_zu_uns'] else 'NEIN'} · durch Owner erschaffen: {'JA' if e['durch_owner_erschaffen'] else 'NEIN'}")
+        print(f"  Tiefe: {e['viewer']}")
+        return 0
+    print("TON-Viewer-Scan der Owner — wer gehört zu uns, was ist schon erschaffen (Tonviewer + TON-API, ohne Dritte):")
+    for r in v.pruefe_owner():
+        d, k = r["dns_abgleich"], r["konto"]
+        if not d["ok"] or not k["ok"]:
+            print(f"  {r['dns']} [{r['rolle']}]: TROCKENLAUF — festcodiert bleibt die Wahrheit ({d.get('festcodiert')})")
+            continue
+        print(f"  {r['dns']} [{r['rolle']}]:")
+        print(f"    DNS-NFT: verankert={'JA' if d['verankert'] else 'NEIN'} · NFT-Owner={d.get('nft_owner')} · Ablauf={d.get('ablauf')}")
+        print(f"    Wallet: {k['vertrag_typ']} · aktiv={'JA' if k['existiert'] else 'NEIN'} · {k['balance_ton']} TON · {', '.join(k['schnittstellen'])}")
+        print(f"    gehört zu uns: {'JA' if k['gehoert_zu_uns'] else 'NEIN'} · bereits durch Owner erschaffen: {'JA' if k['durch_owner_erschaffen'] else 'NEIN'}")
+        print(f"    Tiefe: {tonviewer_url(k['adresse'])}")
+    return 0
+
+
 def cmd_jettons(_args) -> int:
     jettons = jettons_bauen()
     print("SAI Jettons auf TON (TEP-74) — ReadyPlayerOneTON-SAI.md, Part 2")
@@ -643,6 +671,10 @@ def main(argv=None) -> int:
     p_bot.add_argument("--chat-id", default="", help="Telegram-Chat-Id des Admins")
     p_bot.add_argument("--trocken", action="store_true", help="Trockenlauf: nichts senden")
     p_bot.set_defaults(func=cmd_bot)
+    p_tv = unter.add_parser("tonviewer", help="TON-Viewer-Scan (fremd, via TON-API): wer geh\u00f6rt zu uns, was existiert on-chain, DNS-Verankerung der Owner — ohne Dritte")
+    p_tv.add_argument("--adresse", default="", help="eine TON-Adresse abscannen")
+    p_tv.add_argument("--trocken", action="store_true", help="Trockenlauf: kein Netz, nur offline-Abgleich")
+    p_tv.set_defaults(func=cmd_tonviewer)
     unter.add_parser("jettons", help="SAI Jettons auf TON (TEP-74): 10 Jettons + 18 LP + Gas").set_defaults(func=cmd_jettons)
     unter.add_parser("kette", help="Cell-Kette: Vermietung · Remieten · Revermiete (Stufen 0–4)").set_defaults(func=cmd_kette)
     p_ui = unter.add_parser("ui", help="Frontend-Ansichten (9 Specs): dashboard|chains|coins|lock_vermietung|rewards|ki_status|charts_81|user|ux_flows|alle")

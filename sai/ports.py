@@ -61,3 +61,11 @@ class BotPort(ABC):
     @abstractmethod
     def setze_menu_button(self, web_app_url: str) -> dict:
         ...
+
+
+class TonViewerPort(ABC):
+    """Schicht 3: Tonviewer — eigen: SAI-Abgleich, fremd: TON-Viewer/API via Adapter."""
+
+    @abstractmethod
+    def scan(self, adresse: str) -> dict:
+        ...

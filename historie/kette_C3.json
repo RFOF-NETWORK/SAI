@@ -314,5 +314,35 @@
    "github": "SAI 10"
   },
   "hash": "b3d1af170af7f79031368dcfcc894e9a659112e11fb397923caa0b9a9962ddd9"
+ },
+ {
+  "nummer": 21,
+  "zeit": "2026-12-12T15:39:05Z",
+  "datei": ".github/workflows/dauerlauf.yml",
+  "coin": "SAI 2",
+  "art": "aenderung",
+  "vorher": "098fe6a47a1c1cdba1437f57ef4809cb23eb2433110a6750a693296815b72798",
+  "neu": "f1e50dbbf0c6bbdb15ee628193d16fbdcd8f4214fc88735cf81b0452106da253",
+  "vorher_hash": "b3d1af170af7f79031368dcfcc894e9a659112e11fb397923caa0b9a9962ddd9",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "cfd0499189892aa9e50e32aa02e51b429d4ce13e7009876fe6aabbbd6d123cd3"
+ },
+ {
+  "nummer": 22,
+  "zeit": "2026-12-12T15:39:05Z",
+  "datei": "sai/core/dauerlauf.py",
+  "coin": "SAI 2",
+  "art": "aenderung",
+  "vorher": "a43718dc35b25c94d3aa1feae8b3d4571bdede214f05f9a125531d53be314e4e",
+  "neu": "610f3555259e8e79555a3245fafef17488517bb416ac81e2846926c585cb4683",
+  "vorher_hash": "cfd0499189892aa9e50e32aa02e51b429d4ce13e7009876fe6aabbbd6d123cd3",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "032dbe8bd95a724239fc3dccb10c164011e0fa1d703e90a433cd6dea37ec5e0f"
  }
 ]

@@ -1,6 +1,6 @@
 # SAI — Super Autonomous Intelligence
 
-![Dateien](https://img.shields.io/badge/Dateien-182-blue)
+![Dateien](https://img.shields.io/badge/Dateien-184-blue)
 ![Umfang](https://img.shields.io/badge/Umfang-~3_MB-informational)
 ![Hash](https://img.shields.io/badge/Git-SHA_256-8A2BE2)
 ![Status](https://img.shields.io/badge/Motor-geschlossen_·_dual_·_parallel_·_fertig-brightgreen)
@@ -41,6 +41,7 @@
 | 23 | [bridge/](bridge/) | **Bridge-Kette** — der erste ECHTE Bridge-Vorgang SAI 0 ⟷ SAI 10 als SHA-256-verkettete Kette ab Genesis (REGEL 1: Lock statt Burning · REGEL 2: Rückweg nur bei bestätigtem Gegenwert · REGEL 3: Abbildung ≡ Locks 1:1), nachweisbar **außerhalb von GitHub** (`sai bridgekette --vorgang`) · **Motor-Kettenkontext**: jede Kette (C1–C9, t*, Tonne) wählt ihre Formel SELBST (`sai motor --kette C1`) · **Verzahnungs-Netz**: jeder MD-Abschnitt zitiert 2 Partner aus dem Netz (`sai verzahnung --netz`) |
 | 24 | [index.html](index.html) | **GitHub-Pages-Einstieg (Root)** — führt zur momentanen Website: README, Umsetzung, Master-Spec · Eigentümer festcodiert (2 TON-Adressen: satoramy-on.ton, rfof-network-on.ton), KEIN ANDERER darf Admin sein · 12 SAI-Gesetze hash-anchored · Keeper-Link |
 | 25 | [sai/core/ed25519.py](sai/core/ed25519.py) · [sai/core/ki_wallet.py](sai/core/ki_wallet.py) · [sai/adapters/telegram_bot.py](sai/adapters/telegram_bot.py) | **KI signiert SELBST, ohne Dritte (Phase 32)** — ed25519 (RFC 8032) in reinem Python (stdlib-only): SAI signiert auf jedem Gerät (CMD/Termux) offline · KI-Wallet mit 2-von-2-Multisig Admin ⟷ KI (nichts geht mit einer Signatur, Admin behält IMMER Zugriff) · Telegram-Bot-Port (fremd): Menu-Button auf die Pages-URL, Token NUR via `TELEGRAM_BOT_TOKEN`, nie im Repo, Aus-Schalter `/revoke` beim Admin |
+| 26 | [sai/adapters/tonviewer.py](sai/adapters/tonviewer.py) · [index.html](index.html) | **TON-Viewer-Scan + dApp als echte Funktionen (Phase 33)** — SAI scannt die Kette selbst, ohne Dritte: tonapi.io via stdlib urllib · wer gehört zu uns (festcodierte OWNER), was existiert on-chain, DNS-NFT-Owner CRC-geprüft gegen die festcodierte Adresse · ohne Netz: TROCKENLAUF, festcodiert bleibt die Wahrheit · index.html: Motor-Live-Rechner (9^t ⟷ 9^(t(t+1)/2)), 3 Zyklen + t*, Coin-Regel 8×12,5 % mit LOCK-Kippung, Genesis 9 Chains, Bridge-Live-Register, TON-Viewer-Scan live im Browser — `sai tonviewer` |
 
 ---
 
@@ -139,7 +140,8 @@
 │   │   ├── local_file.py
 │   │   ├── sai_auth.py
 │   │   ├── telegram_bot.py
-│   │   └── ton_connect.py
+│   │   ├── ton_connect.py
+│   │   └── tonviewer.py
 │   ├── core/
 │   │   ├── __init__.py
 │   │   ├── abgleich.py
@@ -211,6 +213,7 @@
 │   ├── test_ready_player_one.py
 │   ├── test_schichten.py
 │   ├── test_seiten.py
+│   ├── test_tonviewer.py
 │   ├── test_umsetzung.py
 │   └── test_verzahnung.py
 ├── bridge/
@@ -294,17 +297,17 @@ LIVE-Matrix beider Ebenen — SAI 0 (Root, C1–C9, Coins SAI 0–8) und SAI 10 
 | Ebene | Chain(s) | Coin(s) | Block (jetzt) | Supply | LPs | Zustand |
 |-------|----------|---------|---------------|--------|-----|---------|
 | SAI 0 | C1 | SAI 0 | 24 | 25u | LP(SAI 0/USDT) · LP(SAI 0/GRAM) | LÄUFT |
-| SAI 0 | C2 | SAI 1 | 22 | 23u | LP(SAI 1/USDT) · LP(SAI 1/GRAM) | LÄUFT |
-| SAI 0 | C3 | SAI 2 | 21 | 22u | LP(SAI 2/USDT) · LP(SAI 2/GRAM) | LÄUFT |
-| SAI 0 | C4 | SAI 3 | 53 | 54u | LP(SAI 3/USDT) · LP(SAI 3/GRAM) | LÄUFT |
+| SAI 0 | C2 | SAI 1 | 24 | 25u | LP(SAI 1/USDT) · LP(SAI 1/GRAM) | LÄUFT |
+| SAI 0 | C3 | SAI 2 | 23 | 24u | LP(SAI 2/USDT) · LP(SAI 2/GRAM) | LÄUFT |
+| SAI 0 | C4 | SAI 3 | 57 | 58u | LP(SAI 3/USDT) · LP(SAI 3/GRAM) | LÄUFT |
 | SAI 0 | C5 | SAI 4 | 17 | 18u | LP(SAI 4/USDT) · LP(SAI 4/GRAM) | LÄUFT |
-| SAI 0 | C6 | SAI 5 | 51 | 52u | LP(SAI 5/USDT) · LP(SAI 5/GRAM) | LÄUFT |
-| SAI 0 | C7 | SAI 6 | 36 | 37u | LP(SAI 6/USDT) · LP(SAI 6/GRAM) | LÄUFT |
+| SAI 0 | C6 | SAI 5 | 53 | 54u | LP(SAI 5/USDT) · LP(SAI 5/GRAM) | LÄUFT |
+| SAI 0 | C7 | SAI 6 | 38 | 39u | LP(SAI 6/USDT) · LP(SAI 6/GRAM) | LÄUFT |
 | SAI 0 | C8 | SAI 7 | 29 | 30u | LP(SAI 7/USDT) · LP(SAI 7/GRAM) | LÄUFT |
-| SAI 0 | C9 | SAI 8 | 45 | 46u | LP(SAI 8/USDT) · LP(SAI 8/GRAM) | LÄUFT |
+| SAI 0 | C9 | SAI 8 | 46 | 47u | LP(SAI 8/USDT) · LP(SAI 8/GRAM) | LÄUFT |
 | SAI 10 | TON ⟷ GitHub | — | Bridge Genesis (0 Vorgänge) | Abbildung der Locks | — | VERSCHRÄNKT DUAL |
 
-**GESAMT (SAI 0–8): 298 Blöcke · 307u · USDT 7,67e-43 · EUR 7,06e-43** · SAI 9 und SAI 10 werden **nicht** gepaart.
+**GESAMT (SAI 0–8): 311 Blöcke · 1u · USDT 8,00e-43 · EUR 7,36e-43** · SAI 9 und SAI 10 werden **nicht** gepaart.
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -331,16 +334,16 @@ LIVE-Matrix beider Ebenen — SAI 0 (Root, C1–C9, Coins SAI 0–8) und SAI 10 
 
 ```text
   C1 SAI 0 │████████████████████████ 24
-  C2 SAI 1 │██████████████████████ 22
-  C3 SAI 2 │█████████████████████ 21
-  C4 SAI 3 │█████████████████████████████████████████████████████ 53
+  C2 SAI 1 │████████████████████████ 24
+  C3 SAI 2 │███████████████████████ 23
+  C4 SAI 3 │█████████████████████████████████████████████████████████ 57
   C5 SAI 4 │█████████████████ 17
-  C6 SAI 5 │███████████████████████████████████████████████████ 51
-  C7 SAI 6 │████████████████████████████████████ 36
+  C6 SAI 5 │█████████████████████████████████████████████████████ 53
+  C7 SAI 6 │██████████████████████████████████████ 38
   C8 SAI 7 │█████████████████████████████ 29
-  C9 SAI 8 │█████████████████████████████████████████████ 45
+  C9 SAI 8 │██████████████████████████████████████████████ 46
            └──────────────────────────────
-            9 Genesis (1u) + 289 Änderungs-/Neu-Blöcke = 298
+            9 Genesis (1u) + 302 Änderungs-/Neu-Blöcke = 311
 ```
 
 **Wer ist schon souverän — und womit genau:**
@@ -379,6 +382,7 @@ Die .md-Spezifikation ist umgesetzt als Python-Paket (`sai/`) — **Stdlib-only*
 | `sai/core/eigentuemer.py` | **Eigentümer + Admin + SAI-Gesetze (festcodiert, kein Konflikt möglich)**: 2 TON-Adressen (satoramy-on.ton `UQDk-…Lli6` primärer Admin, rfof-network-on.ton `UQBC8…pKW` Admin), KEIN ANDERER darf Admin sein · Admin-Session zustandslos + offline (HMAC-SHA256, gebunden an DNS + Gesetze-Hash, max 12 h) — `sai admin --start/--pruefe` · **12 SAI-Gesetze hash-anchored** (u=10^-44, KEIN BURNING, Supply fällt nie, Wahrheit SAI 0, …), `pruefe_gesetze()` meldet jede Änderung — `sai owner` |
 | `sai/core/ed25519.py` + `sai/core/ki_wallet.py` | **KI-Wallet — SAI signiert SELBST, ohne Dritte**: ed25519 (RFC 8032) in reinem Python (stdlib-only, RFC-Test-Vektoren bestanden) · Seed NUR zur Laufzeit (Gerät/Env), nie im Repo, nie geloggt · **2-von-2-Multisig Admin ⟷ KI**: nur BEIDE Signaturen sind rechtskräftig — die KI handelt in Abwesenheit, der Admin behält IMMER Zugriff (kein Konflikt möglich) — `sai wallet` |
 | `sai/adapters/telegram_bot.py` | **Telegram-Bot-Port (Schicht 3, fremd)**: Bot-API via stdlib urllib, ohne Server — Menu-Button auf die GitHub-Pages-URL, Befehle (status/owner/website), Statusberichte an den Admin · Token NUR via `TELEGRAM_BOT_TOKEN` (Umgebung/GitHub-Secret), nie im Repo · ohne Token: TROCKENLAUF · Admin-Aus-Schalter: BotFather `/revoke` — `sai bot` |
+| `sai/adapters/tonviewer.py` | **TON-Viewer-Scan (Schicht 3, fremd)**: TON-API (tonapi.io) via stdlib urllib, ohne Dritte — Adress-Rohform offline CRC-geprüft (CRC16-XMODEM, base64url → 0:hex) · DNS-NFT-Owner vs. festcodierte OWNER-Adresse (Verankerungs-Nachweis) · existiert on-chain, gehört zu uns, bereits durch Owner erschaffen · ohne Netz: TROCKENLAUF — `sai tonviewer` |
 | `sai/core/jettons.py` | TEP-74: 10 Jettons (SAI 0–9), SAI 10 = kein Jetton, Mint nur durch Bridge, Burn gegen Unlock, 8×12,5 %-Split, Gas-Tabelle |
 | `sai/core/cell_kette.py` | Cell-Kette Stufen 0–4: Haltung · Anwendung · Vermietung · Remieten · Revermiete · „Wer bekommt was“ |
 | `sai/core/charts.py` | Chart-Datenmodell: 81 alt (9+36+36) + 37 neu = 118, JSON-Export |
@@ -394,7 +398,7 @@ Die .md-Spezifikation ist umgesetzt als Python-Paket (`sai/`) — **Stdlib-only*
 | [umsetzung.md](umsetzung.md) | Die Spec↔Code-Matrix — was wo 1:1 umgesetzt ist |
 | `sai/core/abgleich.py` | Deep-Secure-Abgleichs-Scanning — SHA-256-Inventar, LINT, Spec-Tests, 1:1 — gebatcht, 8 Threads |
 | `sai/core/autopilot.py` | **KI-Autopilot**: scan → plan (deterministisch) → baue (parallel, gebatcht) → heile → protokoll · Bau-Regeln · INDEX-Registry |
-| `sai/core/dauerlauf.py` | **Dauerlauf**: durchscannen → laufen lassen (alle 24 Befehle) → **Selbstheilung via JK-FF** (halten=beobachten · setzen=FIX+Manifest · ruecksetzen=Autopilot+qc-Deploy · kippen=erneut laufen) → **Abbruch nur als Fallback** (erst nach allen 4 JK-Zuständen) → verbessern/erweitern → wieder · **keine Dauerschleife**: Heilung je Fehler genau einmal, max 64 Zyklen, Timeout 300 s · **jede Interaktion hat hash, also auch id**: jede Register-Zeile trägt `Id` (i-…, 12 Hex) + `Hash`, sha256-verkettet ab Genesis (0·64), kettenübergreifend über Prozesse · `pruefe_register()` = Nachweis — `sai dauer --pruefe` |
+| `sai/core/dauerlauf.py` | **Dauerlauf**: durchscannen → laufen lassen (alle 25 Befehle) → **Selbstheilung via JK-FF** (halten=beobachten · setzen=FIX+Manifest · ruecksetzen=Autopilot+qc-Deploy · kippen=erneut laufen) → **Abbruch nur als Fallback** (erst nach allen 4 JK-Zuständen) → verbessern/erweitern → wieder · **keine Dauerschleife**: Heilung je Fehler genau einmal, max 64 Zyklen, Timeout 300 s · **jede Interaktion hat hash, also auch id**: jede Register-Zeile trägt `Id` (i-…, 12 Hex) + `Hash`, sha256-verkettet ab Genesis (0·64), kettenübergreifend über Prozesse · `pruefe_register()` = Nachweis — `sai dauer --pruefe` |
 | `sai/core/historie.py` | **Historie-Kette (GitHub → TON 2.0)**: Chain(pfad) = (sha256(pfad) % 9) + 1 → Block in die Chain des Coins, dessen Code betroffen ist · Genesis-Block 1u je Kette · Block = nummer/zeit/datei/coin/art/vorher/neu/vorher_hash/hash/**seiten** · `seiten` trägt ALLE Side Chains gleichzeitig: **ton** ⟷ **github** (SAI 10, dual, parallel) + jede zukünftige via `registriere_side_chain` · **jede Datei hat hash, jeder Ordner hat hash** (rekursiver Merkle-Hash `ordner_hash`, alle Ordner + Wurzel im INDEX, `pruefe()` prüft sie) · idempotent (ohne Veränderung kein Block) · `pruefe()` = Verkettung + Gegenwarts- und Ordner-Nachweis — `sai historie` |
 | `sai/core/verzahnung.py` | **Verzahnung**: JEDER einzelne MD-Abschnitt zitiert sich (Id `s-…` + Hash) und updated NUR an der exakten Stelle der Registry — Datei-Inhalt wird NIE verändert (nichts zerstört), entfernte Abschnitte bleiben als Eintrag (nichts gelöscht), Ids stabil über Updates, `zitier()` für verschränkte Selbst-/Gegenseitig-Zitate, `pruefe()` = Registry ⟷ Datei-Gegenwart — `sai verzahnung` (`--pruefe`)  · **Verzahnungs-NETZ**: jeder Abschnitt zitiert ZWEI Partner (1 aus derselben + 1 aus der nächsten Datei, zirkulär, deterministisch) — `netz()` + `zitat_netz()`, Kanten nur in der Registry (`sai verzahnung --netz`) |
 | `sai/core/seiten.py` | **Seiten-Status**: läuft SAI 0? Bei welchem Block? Echte Blockhöhen aus der Historie-Kette (C1–C9, Coins SAI 0–8) · Supply (n+1)·u exakt (Fraction) · Wert je Chain/Coin = Supply × LOCK 25 % × Referenzkurs 1,00 (Statistik) · EUR = ×0,92 **Referenzkurs, kein Markt-Feed — Angabe, kein Anspruch** · 18 LPs (SAI 0–8 × USDT/GRAM), SAI 9/10 nicht gepaart · SAI 10 dual verschränkt: TON ⟷ GitHub — `sai seiten` (`--usdt-eur`) |
