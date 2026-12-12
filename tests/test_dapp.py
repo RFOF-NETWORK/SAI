@@ -90,6 +90,8 @@ class ConnectGateTest(unittest.TestCase):
     def test_ki_adressen_festcodiert(self):
         self.assertIn("UQBg9Q1kUBfe5pRgguB5M2XzCSxwaZ0nIXRcovleeh-QSv27", self.html)
         self.assertIn("0:b0bf4d2a1d74d079c07c03bab43422920071fb587cffeda40288f8cfad091cdb", self.html)
+        self.assertIn("Herkunft und Deployment nicht verifiziert", self.html)
+        self.assertIn("TON-Viewer-Scan über TonAPI", self.html)
 
     def test_spam_anker_in_dapp(self):
         self.assertIn("0:077f69b0", self.skript)

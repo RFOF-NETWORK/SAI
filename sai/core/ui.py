@@ -80,9 +80,9 @@ def lock_vermietung() -> list[str]:
         [
             f"LOCK: 12,5%{lock.aktiv} ⟷ 12,5%{'B' if lock.aktiv == 'A' else 'A'} · Block {lock.block}",
             "Vereint 25% = vermietbarer Cloud-Speicher",
-            f"Vermietungs-Modi: {VERMIETUNG_MODI[0]} | {VERMIETUNG_MODI[1]} | {VERMIETUNG_MODI[2]}",
+            f"Vermietungs-Modi: {VERMIETUNG_MODI[0]} Reward | {VERMIETUNG_MODI[1]} Speicher | {VERMIETUNG_MODI[2]}",
             "Cell Cloud: +9 Zellen pro Sperrung · Miete → 12,5% ewiges Eigentum",
-            "Status: BEREIT",
+            "Status: SIMULATION",
         ],
     )
 

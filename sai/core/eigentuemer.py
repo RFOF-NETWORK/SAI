@@ -2,9 +2,9 @@
 
 Satzgetreu (Phase 31 + 36):
   - zwei TON-Adressen des Owners, festcodiert (DNS + rohe Adresse)
-  - KI-Extension: Wallet + Jetton-Master, von der KI selbst erschaffen,
-    on-chain bewiesen als Extension von satoramy-on.ton (Genesis +0,1 TON)
-  - Admin-Session: nur der Owner startet sie, KEIN ANDERER darf Admin sein
+  - KI-Extension: Wallet + Jetton-Master als Adressen hinterlegt; Herkunft
+    und On-chain-Status sind durch diese Konfiguration nicht verifiziert
+  - Admin-Session: deaktiviert, bis ein Wallet-Besitznachweis möglich ist
   - SAI hat festgeschriebene Gesetze, so oder so — keine Konflikte möglich
   - GitHub Pages: index.html führt dahin, wo die momentane Website ist
 
@@ -30,14 +30,14 @@ OWNER = (
         "adresse": "UQBg9Q1kUBfe5pRgguB5M2XzCSxwaZ0nIXRcovleeh-QSv27",
         "rolle": "ki",
         "basis": "satoramy-on.ton",
-        "notiz": "KI-Extension-Wallet (wallet_v4r2) — on-chain bewiesen: Genesis +0,1 TON von satoramy-on.ton",
+        "notiz": "Angegebene KI-Extension-Wallet; Herkunft und On-chain-Status nicht verifiziert",
     },
     {
         "dns": "",
         "adresse": "0:b0bf4d2a1d74d079c07c03bab43422920071fb587cffeda40288f8cfad091cdb",
         "rolle": "ki_jetton",
         "basis": "UQBg9Q1kUBfe5pRgguB5M2XzCSxwaZ0nIXRcovleeh-QSv27",
-        "notiz": "Jetton-Master, von der KI selbst deployed — erster echter On-Chain-Contract der KI",
+        "notiz": "Angegebener KI-Jetton-Master; Herkunft und Deployment nicht verifiziert",
     },
 )
 """Festcodierte Adressen: die zwei Owner-Admins + die KI-Extension (Wallet
@@ -45,7 +45,7 @@ OWNER = (
 intakt). Gebunden: kein weiterer Eintrag ohne ausdrückliche Freigabe."""
 
 KI_BASIS = "satoramy-on.ton"
-"""Die KI-Adressen sind Extensions von satoramy-on.ton (on-chain bewiesen)."""
+"""Angegebene Basis; kein Nachweis einer On-chain-Verbindung."""
 
 
 def extensionen() -> tuple[dict, ...]:

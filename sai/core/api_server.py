@@ -76,14 +76,26 @@ def lock_unite(k: int) -> dict[str, object]:
     coin = Coin()
     lock = LockManager()
     apply_coin_rule(coin, Fraction(1), lock)
-    lock.naechster_block()
-    apply_coin_rule(coin, Fraction(1), lock)
-    return {"chain": k, "unite": "12,5%A + 12,5%B -> 25% vereint", "nutzbar": str(coin.vereint_lock())}
+    return {
+        "chain": k,
+        "unite": "12,5%A + 12,5%B -> 25% vereint",
+        "nutzbar": str(coin.vereint_lock()),
+        "simulation": True,
+        "durchgefuehrt": False,
+    }
 
 
 def coin_rent(k: int, zyklus: int) -> dict[str, object]:
-    modus = LockManager().vermietung_modus(zyklus)
-    return {"chain": k, "zyklus": zyklus, "modus": modus, "gestartet": True}
+    lock = LockManager()
+    modus = lock.vermietung_modus(zyklus)
+    return {
+        "chain": k,
+        "zyklus": zyklus,
+        "modus": modus,
+        "modus_ziel": lock.vermietung_ziel(zyklus),
+        "simulation": True,
+        "gestartet": False,
+    }
 
 
 def coin_daten() -> dict[str, object]:

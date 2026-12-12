@@ -11,6 +11,9 @@ BLOCKS_PER_WECHSEL = 1
 VERMIETUNG_MODI = ("100%", "100%", "50/50")
 """Vermietungs-Modus pro Zyklus (Spec-Reihenfolge)."""
 
+VERMIETUNG_ZIELE = ("reward", "speicher", "reward_und_speicher")
+"""Bedeutung der Modi in derselben Reihenfolge wie VERMIETUNG_MODI."""
+
 
 class LockManager:
     """Zustandsautomat: A und B wechseln sich blockweise ab, niemals beide gleichzeitig."""
@@ -49,3 +52,7 @@ class LockManager:
         if zyklus not in (1, 2, 3):
             raise ValueError("Zyklus muss 1, 2 oder 3 sein.")
         return VERMIETUNG_MODI[zyklus - 1]
+
+    def vermietung_ziel(self, zyklus: int) -> str:
+        self.vermietung_modus(zyklus)
+        return VERMIETUNG_ZIELE[zyklus - 1]

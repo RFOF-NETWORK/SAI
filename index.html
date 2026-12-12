@@ -271,7 +271,7 @@
 <section>
   <h2>Bridge SAI 0 ⟷ SAI 10 — lokales Register (Simulation)</h2>
   <div class="zahlen">
-    <div class="zahl"><div class="l">Vorgänge in bridge/REGISTER.json (SAH-256-Kette)</div><div class="w" id="bridgeBloecke">…</div></div>
+    <div class="zahl"><div class="l">Vorgänge in bridge/REGISTER.json (SHA-256-Kette)</div><div class="w" id="bridgeBloecke">…</div></div>
     <div class="zahl"><div class="l">Regel</div><div class="w">Lock statt Burning</div></div>
     <div class="zahl"><div class="l">Rückweg</div><div class="w">nur bei bestätigtem Gegenwert</div></div>
     <div class="zahl"><div class="l">Paarung</div><div class="w">nur SAI 0–8 → 18 Paare</div></div>
@@ -282,7 +282,7 @@
 
 <!-- ═════════════ TON-VIEWER-SCAN ═════════════ -->
 <section>
-  <h2>TON-Viewer-Scan — wer gehört zu uns, was existiert schon on-chain (ohne Dritte)</h2>
+  <h2>TON-Viewer-Scan über TonAPI</h2>
   <div class="zeile">
     <button data-tv="owner">Alle festcodierten Adressen scannen</button>
     <input type="text" id="tvAdresse" placeholder="beliebige TON-Adresse (48 Zeichen, UQ…)" style="flex:1; min-width:280px">
@@ -299,7 +299,7 @@
     <li><span class="adresse">satoramy-on.ton</span> → <code>UQDk-1Gqc4YIC22LTAAZLxomhkyp-V52B0yaeHgmk3t9Lli6</code> — <strong>primärer Admin</strong></li>
     <li><span class="adresse">rfof-network-on.ton</span> → <code>UQBC897o_c95hU1CH0ehymckpE4m1C8wbn0EzMHnJC-_BpKW</code> — Admin</li>
     <li><span class="adresse">KI-Extension</span> → <code>UQBg9Q1kUBfe5pRgguB5M2XzCSxwaZ0nIXRcovleeh-QSv27</code> — Rolle <strong>ki</strong>, Basis satoramy-on.ton, <em>keine Admin-Rechte</em></li>
-    <li><span class="adresse">KI-Jetton-Master</span> → <code>0:b0bf4d2a1d74d079c07c03bab43422920071fb587cffeda40288f8cfad091cdb</code> — Rolle <strong>ki_jetton</strong>, von der KI selbst deployed, <em>keine Admin-Rechte</em></li>
+    <li><span class="adresse">Angegebener KI-Jetton-Master</span> → <code>0:b0bf4d2a1d74d079c07c03bab43422920071fb587cffeda40288f8cfad091cdb</code> — Rolle <strong>ki_jetton</strong>, Herkunft und Deployment nicht verifiziert, <em>keine Admin-Rechte</em></li>
   </ul>
   <p class="unter">Festcodiert in <code>sai/core/eigentuemer.py</code>. Die Wallet-Verbindung beweist auf dieser statischen Seite keine Identität; die bisherige Admin-Session ist deaktiviert.</p>
 </section>
@@ -373,7 +373,7 @@ var OWNER = [
 
 function rohform(a) {
   /* user-friendly (48, base64url) → '0:hex', CRC16-XMODEM — wie sai/adapters/tonviewer.py */
-  if (!a || a.length !== 48) { return null; }
+  if (typeof a !== "string" || !/^[A-Za-z0-9_-]{48}$/.test(a)) { return null; }
   var s = a.replace(/-/g, "+").replace(/_/g, "/");
   while (s.length % 4) { s += "="; }
   var roh;
@@ -381,6 +381,7 @@ function rohform(a) {
   if (roh.length !== 36) { return null; }
   var bytes = [];
   for (var i = 0; i < 36; i++) { bytes.push(roh.charCodeAt(i)); }
+  if ((bytes[0] !== 0x11 && bytes[0] !== 0x51) || bytes[1] !== 0) { return null; }
   function crc16(daten) {
     var crc = 0;
     for (var j = 0; j < daten.length; j++) {
@@ -642,8 +643,40 @@ function spamPruefe(a) {
   return null;
 }
 
-function tvZeile(label, wert, gut) {
-  return "<div>" + label + ": " + (gut === undefined ? wert : '<span class="' + (gut ? "ok" : "nein") + '">' + wert + "</span>") + "</div>";
+function tvZeile(box, label, wert, gut) {
+  var zeile = document.createElement("div");
+  zeile.appendChild(document.createTextNode(label + ": "));
+  if (gut === undefined) {
+    zeile.appendChild(document.createTextNode(String(wert)));
+  } else {
+    var status = document.createElement("span");
+    status.className = gut ? "ok" : "nein";
+    status.textContent = String(wert);
+    zeile.appendChild(status);
+  }
+  box.appendChild(zeile);
+}
+
+function tvTitel(box, titel) {
+  var kopf = document.createElement("div");
+  kopf.className = "l";
+  kopf.textContent = titel;
+  box.appendChild(kopf);
+}
+
+function tvLink(box, adresse) {
+  var gueltig = adressePruefen(adresse);
+  if (!gueltig) { return; }
+  var zeile = document.createElement("div");
+  var link = document.createElement("a");
+  var url = tonviewerUrl(gueltig);
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = url;
+  zeile.appendChild(document.createTextNode("Tiefe: "));
+  zeile.appendChild(link);
+  box.appendChild(zeile);
 }
 
 function tvRendere(titel, e) {
@@ -651,23 +684,20 @@ function tvRendere(titel, e) {
   var d = document.createElement("div");
   d.className = "zahl";
   d.style.marginBottom = ".6rem";
+  tvTitel(d, titel);
   if (!e.ok) {
-    d.innerHTML = "<div class='l'>" + titel + "</div>" +
-      tvZeile("Ergebnis", e.trocken ? "TROCKENLAUF / kein Netz — Abgleich offline" : "Fehler", false) +
-      tvZeile("gehört zu uns (festcodiert)", e.gehoert_zu_uns ? "JA" : "NEIN", e.gehoert_zu_uns) +
-      "<div>Tiefe: <a href='" + e.viewer + "' target='_blank' rel='noopener'>" + e.viewer + "</a></div>";
+    tvZeile(d, "Ergebnis", e.trocken ? "TROCKENLAUF / kein Netz — Abgleich offline" : "Fehler", false);
+    tvZeile(d, "In Adressliste", e.gehoert_zu_uns ? "JA" : "NEIN", e.gehoert_zu_uns);
+    tvLink(d, e.adresse);
   } else {
     var vertrag = e.contract || {};
     var spam = spamPruefe(e.adresse);
-    d.innerHTML = "<div class='l'>" + titel + "</div>" +
-      tvZeile("Status", e.status + " · existiert on-chain: " + (e.status === "active" ? "JA" : "NEIN")) +
-      tvZeile("Vertrag", (vertrag.type || "wallet") + " · " + ((e.interfaces || []).join(", ") || "-")) +
-      tvZeile("Balance", ((e.balance || 0) / 1e9).toFixed(6) + " TON") +
-      tvZeile("gehört zu uns (festcodiert)", gehoertZuUns(e.adresse) ? "JA" : "NEIN", gehoertZuUns(e.adresse)) +
-      tvZeile("bereits durch Owner erschaffen", gehoertZuUns(e.adresse) && e.status === "active" ? "JA" : "NEIN",
-        gehoertZuUns(e.adresse) && e.status === "active") +
-      tvZeile("Spam", spam ? "JA — " + spam.name : "NEIN", !spam) +
-      "<div>Tiefe: <a href='" + tonviewerUrl(e.adresse) + "' target='_blank' rel='noopener'>" + tonviewerUrl(e.adresse) + "</a></div>";
+    tvZeile(d, "Status", e.status + " · existiert on-chain: " + (e.status === "active" ? "JA" : "NEIN"));
+    tvZeile(d, "Vertrag", (vertrag.type || "wallet") + " · " + ((Array.isArray(e.interfaces) ? e.interfaces : []).join(", ") || "-"));
+    tvZeile(d, "Balance", ((e.balance || 0) / 1e9).toFixed(6) + " TON");
+    tvZeile(d, "In Adressliste (kein Eigentumsnachweis)", gehoertZuUns(e.adresse) ? "JA" : "NEIN", gehoertZuUns(e.adresse));
+    tvZeile(d, "Spam", spam ? "JA — " + spam.name : "NEIN", !spam);
+    tvLink(d, e.adresse);
   }
   box.appendChild(d);
 }
@@ -677,19 +707,18 @@ function tvRendereDns(titel, e) {
   var d = document.createElement("div");
   d.className = "zahl";
   d.style.marginBottom = ".6rem";
+  tvTitel(d, titel);
   if (!e.ok) {
-    d.innerHTML = "<div class='l'>" + titel + "</div>" +
-      tvZeile("DNS-Abgleich", e.trocken ? "TROCKENLAUF — festcodiert bleibt die Wahrheit" : "Fehler", false);
+    tvZeile(d, "DNS-Abgleich", e.trocken ? "TROCKENLAUF — keine Online-Prüfung" : "Fehler", false);
   } else {
     var item = e.item || {};
     var besitzer = (item.owner || {}).address;
     var verankert = rohform(e.festcodiert) !== null && rohform(e.festcodiert) === besitzer;
     var fake = e.domain === FAKE_DNS;
-    d.innerHTML = "<div class='l'>" + titel + "</div>" +
-      tvZeile("DNS-NFT-Owner on-chain", besitzer || "—") +
-      tvZeile("verankert mit festcodierter Adresse", verankert ? "JA — dieselbe Adresse, CRC-geprüft" : "NEIN", verankert) +
-      (fake ? tvZeile("FAKE-DNS (Spam)", "JA — " + FAKE_DNS + " ist als Fälschung verankert", false) : "") +
-      "<div>Tiefe: <a href='" + tonviewerUrl(e.festcodiert) + "' target='_blank' rel='noopener'>" + tonviewerUrl(e.festcodiert) + "</a></div>";
+    tvZeile(d, "DNS-NFT-Owner on-chain", besitzer || "—");
+    tvZeile(d, "verankert mit festcodierter Adresse", verankert ? "JA — dieselbe Adresse, CRC-geprüft" : "NEIN", verankert);
+    if (fake) { tvZeile(d, "FAKE-DNS (Spam)", "JA — " + FAKE_DNS + " ist als Fälschung verankert", false); }
+    tvLink(d, e.festcodiert);
   }
   box.appendChild(d);
 }
@@ -698,7 +727,7 @@ function tvScanne(adresse, titel) {
   fetch("https://tonapi.io/v2/accounts/" + adresse)
     .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
     .then(function (j) { j.adresse = adresse; j.ok = true; tvRendere(titel, j); })
-    .catch(function () { tvRendere(titel, { ok: false, trocken: true, gehoert_zu_uns: gehoertZuUns(adresse), viewer: tonviewerUrl(adresse) }); });
+    .catch(function () { tvRendere(titel, { ok: false, trocken: true, gehoert_zu_uns: gehoertZuUns(adresse), adresse: adresse }); });
 }
 
 function tvScanneDns(domain, festcodiert, titel) {
