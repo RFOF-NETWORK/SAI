@@ -625,6 +625,12 @@ def cmd_api(args) -> int:
     return 0
 
 
+def cmd_chat_server(args) -> int:
+    from sai.core.chat_server import serve
+    serve(args.port)
+    return 0
+
+
 def cmd_manifest(_args) -> int:
     anzahl = ab.schreibe_manifest(".")
     print(f"✓ 1:1-Manifest geschrieben: {anzahl} Datei(en) in gesendet/MANIFEST.sha256")
@@ -717,6 +723,9 @@ def main(argv=None) -> int:
     p_api = unter.add_parser("api", help="HTTP-API nach api_endpoints.md — NUR 127.0.0.1 (Loopback)")
     p_api.add_argument("--port", type=int, default=0)
     p_api.set_defaults(func=cmd_api)
+    p_chat = unter.add_parser("chat-server", help="Lokales Portal mit Ollama-Chat auf 127.0.0.1 starten")
+    p_chat.add_argument("--port", type=int, default=0)
+    p_chat.set_defaults(func=cmd_chat_server)
     p_auto = unter.add_parser("auto", help="KI-Autopilot: autonom weiterbauen in Abwesenheit (Bau-Regeln, gebatcht)")
     p_auto.add_argument("--zyklen", type=int, default=1)
     p_auto.add_argument("--batch", type=int, default=4)

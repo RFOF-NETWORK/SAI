@@ -10,6 +10,36 @@
 > Historische Beschreibungen weiter unten, die etwas anderes behaupten, gelten
 > nicht mehr. Die Wallet-Auswahl und Bridges benötigen Internet.
 
+## Portal: Profil, Wallet, KI und DEX
+
+Die Navigation auf `index.html` öffnet die Bereiche Profil, Einstellungen,
+Wallet, KI-Chat und DEX innerhalb derselben TonConnect-Sitzung. Nach ausdrücklichem
+Klick fragt die Wallet das native TON-Guthaben über TonAPI ab; dabei wird die
+verbundene Adresse an TonAPI übertragen. Mainnet und Testnet werden getrennt
+abgefragt. Die Anzeige ist weder ein Eigentumsnachweis noch eine Gesamtbewertung.
+
+STON.fi und DeDust öffnen ihre eigenen Handelsoberflächen; ein SAI-Pool, seine
+Liquidität und ein Tausch SAI↔TON werden hier nicht bestätigt. Die vorhandenen
+Pool-Contracts sind nicht produktionsreif. Senden, QR-Scanner, Jetton-Guthaben,
+interner Handel, Futures, KI-Chat auf GitHub Pages, GitHub-Login und
+Repo-Bearbeitung sind nicht implementiert. KI kann keine verlustfreien
+Geschäfte garantieren.
+
+Für den **lokalen Ollama-Chat** zunächst Ollama starten und ein Modell
+installieren (z. B. `ollama pull qwen2.5-coder:7b`). Danach im Repository
+`python -m sai chat-server` ausführen und die angezeigte `127.0.0.1`-Adresse
+öffnen. Das funktioniert mit Python auf Windows, Linux und Termux, sofern
+Ollama und das Modell auf dem Gerät laufen. Der Server lauscht nur lokal,
+akzeptiert Chat-Anfragen nur vom eigenen Ursprung mit Sitzungstoken und sendet
+Nachrichten an `127.0.0.1:11434`; der Gesprächsverlauf bleibt im Browser.
+Ein lokal installiertes Modell verwenden: Ollama kann je nach gewähltem Modell
+und Konfiguration Daten an externe Dienste weiterleiten.
+Code kann eingefügt und Antworten können kopiert werden. Der Chat liest,
+verändert und veröffentlicht keine Dateien und meldet niemanden bei GitHub an.
+Auf GitHub Pages ist dieser lokale Chat nicht verfügbar. Modell-Downloads
+benötigen Internet; die Wallet-Auswahl benötigt ebenfalls Internet.
+Rechenleistung und Speicherplatz sind nicht unbegrenzt.
+
 ## Motor-Block und CLI-Netz
 
 `python -m sai ki-block --lauf-id mein-lauf` prüft die Hashes der Einträge in
