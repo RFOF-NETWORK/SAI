@@ -1,24 +1,17 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
-import { copyFileSync, mkdtempSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { toNano } from "@ton/core";
 import { Blockchain } from "@ton/sandbox";
+import { withCompiledContracts } from "./compile";
 
-test("Miete erfordert positive Zellzahl, Laufzeit und ausreichenden Nachrichtenwert", async () => {
-  const contractsDir = join(__dirname, "..");
-  const tempDir = mkdtempSync(join(contractsDir, ".sandbox-"));
-  try {
-    copyFileSync(join(contractsDir, "vermietung.tact"), join(tempDir, "vermietung.tact"));
-    execFileSync(process.execPath, [
-      join(contractsDir, "node_modules/@tact-lang/compiler/bin/tact.js"),
-      "--quiet", "--output", "output", "vermietung.tact",
-    ], { cwd: tempDir });
-    const { SaiVermietung } = await import(join(tempDir, "output/vermietung.tact_SaiVermietung.ts"));
+test("Miete prüft Eingaben und Kündigungsberechtigung", async () => {
+  await withCompiledContracts(["vermietung.tact"], async (outputDir) => {
+    const { SaiVermietung } = await import(join(outputDir, "vermietung.tact_SaiVermietung.ts"));
     const blockchain = await Blockchain.create();
     const owner = await blockchain.treasury("owner");
     const renter = await blockchain.treasury("renter");
+    const outsider = await blockchain.treasury("outsider");
     const contract = blockchain.openContract(await SaiVermietung.fromInit(owner.address, 0n, toNano("1")));
 
     for (const [queryId, zellen, tage] of [[1n, 0n, 1n], [2n, 1n, 0n], [3n, 0n, 0n]]) {
@@ -37,7 +30,17 @@ test("Miete erfordert positive Zellzahl, Laufzeit und ausreichenden Nachrichtenw
     assert.equal(rental?.aktiv, true);
     assert.equal(rental?.zellen, 2n);
     assert.equal(rental?.tage, 2n);
-  } finally {
-    rmSync(tempDir, { recursive: true, force: true });
-  }
+
+    await contract.send(outsider.getSender(), { value: toNano("0.1") },
+      { $$type: "Mietende", queryId: 6n, mietId: 0n });
+    assert.equal((await contract.getGetVertrag(0n))?.aktiv, true);
+
+    await contract.send(renter.getSender(), { value: toNano("0.1") },
+      { $$type: "Mietende", queryId: 7n, mietId: 0n });
+    assert.equal((await contract.getGetVertrag(0n))?.aktiv, false);
+
+    await contract.send(renter.getSender(), { value: toNano("2") },
+      { $$type: "Miete", queryId: 8n, zellen: 1n, tage: 1n, modus: 3n });
+    assert.equal(await contract.getGetVertrag(1n), null);
+  });
 });

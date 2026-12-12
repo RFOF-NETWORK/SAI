@@ -5,9 +5,58 @@
 > eine Wallet-Verbindung her, aber keinen verifizierten Login. Eine
 > Admin-Authentifizierung benötigt ein vertrauenswürdiges Backend zur
 > `ton_proof`-Prüfung; die statische GitHub-Pages-Seite hat keines. Der
-> Python-`TONConnectAdapter` ist nicht implementiert.
+> Python-`TONConnectAdapter` ist nicht implementiert. Frühere Angaben über
+> Herkunft oder Deployment der angegebenen KI-Adressen sind hier nicht
+> verifiziert; eine festcodierte Adresse ist kein Eigentumsnachweis.
+> Die Python-Adapter für SAI- und Telegram-Login sind ebenfalls deaktiviert,
+> da sie keine Anmeldedaten beziehungsweise Signaturen verifizieren.
 
-> Jede .md-Spec ist mit dem `sai/`-Code abgeglichen. Diese Datei ist die laufende
+> **Transaktionsstatus:** Die nachfolgenden historischen ✓-Markierungen
+> beschreiben überwiegend Modelle und Textabgleiche, keine bestätigten
+> Zahlungen oder produktionsreifen Contracts. Maßgeblich sind die Tabelle
+> unten und die Warnung in [contracts/README.md](contracts/README.md).
+
+## Transaktionsabgleich
+
+Alle 66 im Repository verfolgten Markdown-Dateien wurden automatisiert
+vollständig nach Transaktionsbegriffen durchsucht; das ist keine vollständige
+manuelle Prüfung jedes Absatzes und kein Vollständigkeitsbeweis. Die folgende
+Tabelle unterscheidet Dokumentation, Simulation und echte Transaktionswege.
+
+| Vorgang und zentrale Quellen | Umsetzung und Nachweis |
+|---|---|
+| TON senden und empfangen | [`wallet-transfer.js`](wallet-transfer.js) erstellt eine TonConnect-Anfrage oder einen Tonkeeper-Link; `tests/test_wallet_transfer.js` simuliert Wallet-Antworten. Die Wallet muss bestätigen; kein On-chain-Transfer wurde hier nachgewiesen. |
+| Jetton-Transfer, Mint, Burn, Custom-Split ([Master-Spec](ReadyPlayerOneTON-SAI.md#L647), [Mint/Split/Burn](ReadyPlayerOneTON-SAI.md#L970)) | Jetton-Guthabenabfrage vorhanden; Contract-Entwurf [`jetton.tact`](contracts/jetton.tact) kompiliert isoliert nicht. Kein sicherer Jetton-Transaktionspfad nachgewiesen. |
+| Bridge Lock/Mint und Burn/Unlock ([Master-Spec](ReadyPlayerOneTON-SAI.md#L62)) | [`bridge_kette.py`](sai/core/bridge_kette.py) simuliert ein lokales Register. [`bridge.tact`](contracts/bridge.tact) kompiliert isoliert nicht; kein tatsächlicher Lock oder Gegenwert nachgewiesen. |
+| Liquidität, LP-Ausgabe/-Rückgabe und Swap ([Master-Spec](ReadyPlayerOneTON-SAI.md#L901)) | [`pair.tact`](contracts/pair.tact) kompiliert isoliert nicht und hat keine vollständige Token-Abwicklung. Externe DEX-Links sind keine integrierten SAI-Swaps. 0,3 % Swap-Gebühr, je zur Hälfte für Pool und Treasury, sind geplant, nicht implementiert. |
+| Cloud-Zellen, Miete, Remiete, Revermiete ([TON-CELL](ReadyPlayerOneTON-SAI.md#L1636), [SAI-0-ZELL](ReadyPlayerOneTON-SAI.md#L2583), [Cell Cloud](cell_cloud.md)) | Python-Modelle simulieren Regeln; [`vermietung.tact`](contracts/vermietung.tact) hat keine vollständige Zahlung oder Speicherbereitstellung. CELL-Mint und Transfer sind isoliert in der Sandbox getestet, aber nicht TEP-74-konform oder mit der Bridge verbunden. Der ZELL-Entwurf setzt auf Admin-Freigaben, belegt aber weder Sperrung noch Miete oder eine native SAI-0-Blockchain. |
+| LOCK-Vereinigung und Miete über lokale API ([API-Spec](fullstack/backend/api_endpoints.md)) | [`api_server.py`](sai/core/api_server.py) berechnet lokale Beispiele; die Antworten kennzeichnen Simulation und melden keine tatsächlich gestartete Miete oder Vereinigung. |
+| GitHub-Tokenisierung und Futures | Kein nachgewiesener produktiver Tokenisierungs- oder Futures-Transaktionsweg. |
+
+Der gezielte Abgleich von [`wert_pfad_pro_tx.md`](wert_pfad_pro_tx.md),
+[`cell_cloud.md`](cell_cloud.md), [`lock_manager.md`](fullstack/backend/lock_manager.md),
+[`ui_lock_vermietung.md`](fullstack/frontend/ui_lock_vermietung.md),
+[`api_endpoints.md`](fullstack/backend/api_endpoints.md) und
+[`sai_0_bis_10_ton_side_chain.md`](sai_0_bis_10_ton_side_chain.md) zeigt
+weitere offene Grenzen:
+
+| Dokumentierte Regel | Abweichung oder Klärungsbedarf |
+|---|---|
+| Die zusammengeführte Quelle unterscheidet die ursprüngliche 4×25%-Regel mit 50 % LOCK vom Split in 25 % LOCK und je 12,5 % PoW/PoS. `wert_pfad_pro_tx.md` nennt weiterhin beide LOCK-Anteile. | Beide Angaben tauchen auch nach der Split-Beschreibung auf; ihre Anwendung auf reale Transaktionen ist nicht eindeutig festgelegt. Die USDT-Formel belegt weder einen Marktpreis noch USDT-Reserven. |
+| `coin_regel_engine.md` schreibt pro Transaktion je 12,5 % auf LOCK A und B und unterscheidet deren Aktivität. | `apply_coin_rule` modelliert beide Anteile und den Aktivitätswechsel; der Price-Anteil wird nicht als Asset verbucht. Die Simulation belegt deshalb keine vollständige 8×12,5%-Vermögensverteilung. |
+| `lock_manager.md` beschreibt dauerhaften LOCK ohne Unlock; die TON-Bridge beschreibt Burn und Unlock. | Ob dies unterschiedliche Sperren betrifft, ist nicht nachgewiesen. Keine Freigabe auf eine bloße lokale Simulation stützen. |
+| `cell_cloud.md` beschreibt neun Zellen je Sperrung und 12,5 % Eigentumswandlung je Miete. | Python modelliert diese Regeln; die ZELL-Adminfreigabe beweist weder eine echte Sperrung noch Miete oder Speicherleistung. |
+| `lock_manager.md` und die UI-Spec versprechen nach LOCK-Vereinigung reale Vermietung, Speicher und Mining. | Die lokale API kennzeichnet ihre Antwort als Simulation und unterscheidet die drei Modusziele; die UI ist kein Nachweis für eine bereitgestellte Leistung. Der bisherige Anzeigewert `100%` bleibt aus Kompatibilitätsgründen für beide Einzelmodi erhalten. |
+| `sai_0_bis_10_ton_side_chain.md` beschreibt 18 Handelspaare und LP-Token. | Es sind weder deren Deployment und Liquidität noch funktionierende Swaps und LP-Auszahlungen belegt. |
+
+Die SAI-/USDT- und Paper-Trading-Formeln bleiben als Spezifikationen erhalten.
+Ihre deterministischen Ausgaben sind Modellwerte, keine bestätigten
+Marktpreise, realen USDT-Reserven oder Einnahmen. Ein autonomer Dauerlauf
+beweist allein weder Eigentum noch Urheberschaft oder einen garantierten
+wirtschaftlichen Wert für den Urheber oder andere.
+
+> Die nachfolgende historische Matrix ist kein vollständiger Nachweis, dass jede
+> .md-Spec mit dem `sai/`-Code abgeglichen wurde. Sie ist eine laufende
 > Matrix: **Spec → Modul → Umsetzung**. Wo noch Lücken sind, werden sie nachgefüllt —
 > nie gelöscht, nur korrigiert, zusammengeführt, mehr gemacht.
 

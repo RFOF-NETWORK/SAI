@@ -86,6 +86,7 @@ class EigentuemerTest(unittest.TestCase):
         self.assertEqual(len(ext), 2)
         self.assertEqual({e["rolle"] for e in ext}, {"ki", "ki_jetton"})
         for e in ext:
+            self.assertIn("nicht verifiziert", e["notiz"])
             self.assertTrue(all(e["adresse"] != a["adresse"] for a in admins()))
             self.assertNotIn(e["adresse"], [a["adresse"] for a in admins()])
         self.assertEqual(KI_BASIS, "satoramy-on.ton")

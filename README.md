@@ -9,6 +9,20 @@
 > Backend mit Nonce, `ton_proof`-Prüfung und Autorisierung erforderlich.
 > Historische Beschreibungen weiter unten, die etwas anderes behaupten, gelten
 > nicht mehr. Die Wallet-Auswahl und Bridges benötigen Internet.
+> Festcodierte Adressen beweisen weder Eigentum noch Deployment oder Herkunft
+> eines Jettons; frühere anderslautende Angaben sind hier nicht verifiziert.
+Der TON-Viewer-Abgleich fragt TonAPI im Mainnet ab; Testnet-Adressen und
+andere Workchains werden dort nicht als Mainnet-Adressen interpretiert.
+Die Python-Platzhalter für SAI- und Telegram-Login sind ebenfalls deaktiviert;
+sie prüfen weder Anmeldedaten noch Telegram-Signaturen.
+
+**Einordnung der SAI-/USDT- und Paper-Trading-Formeln:** Die Formeln und
+Spezifikationen bleiben als deterministische Modellregeln erhalten. Ihre
+berechneten Ergebnisse sind reproduzierbare Modellwerte, keine Behauptung,
+dass ein Markt diesen Preis zahlt oder USDT-Reserven vorhanden sind. Dass ein
+System ohne Anwesenheit seines Urhebers weiterrechnet, belegt für sich allein
+weder reale Einnahmen noch Eigentum, Urheberschaft oder einen garantierten
+Wert für eine Person oder die Allgemeinheit.
 
 ## Portal: Profil, Wallet, KI und DEX
 
@@ -53,6 +67,10 @@ werden lokal gesperrt und bei veraltetem Stand abgelehnt. Eine nach Abbruch
 verbliebene Sperre `bridge/.bridge-lock` nur entfernen, wenn sicher kein
 Bridge-Schreiber mehr aktiv ist. Die Contract-Build-Befunde stehen in
 [`contracts/README.md`](contracts/README.md).
+Die lokale API simuliert LOCK-Vereinigung und Mietmodus; sie startet keine
+echten Transaktionen und kennzeichnet ihre Antworten entsprechend. Der
+[Transaktionsabgleich](umsetzung.md#transaktionsabgleich) führt Quellen,
+Implementierungs- und Teststatus getrennt auf.
 Ein TON-Sandbox-Test prüft positive Zellzahlen und Laufzeiten sowie den
 eingehenden Nachrichtenwert gegen den konfigurierten Mietpreis. Der
 Nachrichtenwert enthält auch Gas; eine vollständige Zahlungsabwicklung,
@@ -523,7 +541,7 @@ Die .md-Spezifikation ist umgesetzt als Python-Paket (`sai/`) — **Stdlib-only*
 | `sai/core/ui.py` | Die 9 Frontend-Specs als Text-Ansichten aus live Engine-Werten |
 | `sai/core/persistenz.py` | Cell-Cloud + Chains als JSON über den StoragePort (1:1 laden) |
 | `sai/core/tesserakt.py` | Tesserakt 4D nach dimensionen.md: 16 Ecken, 32 Kanten, Kollaps-Regel 4D=5D&5D=3D |
-| `sai/adapters/sai_auth.py` | Schicht 3: eigen SAI Login (HMAC) ⟷ fremd Telegram Login (AuthPort) |
+| `sai/adapters/sai_auth.py` | Schicht 3: deaktivierte Platzhalter für SAI- und Telegram-Login (AuthPort) |
 | `sai/adapters/ton_connect.py` | Schicht 3: eigen SAI Connect ⟷ fremd TON Connect (ConnectPort) |
 | `sai/adapters/cocoon_ki.py` | Schicht 4: eigen SAI (= eAI) ⟷ fremd Cocoon (KIPort) |
 | [contracts/](contracts/) | Tact-Contracts 1:1 nach ReadyPlayerOneTON-SAI.md — Bridge, Jetton Master/Wallet, 18 Pairs, Vermietung, CELL, SAI-0 Zell-Token |

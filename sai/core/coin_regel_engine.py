@@ -64,10 +64,8 @@ def apply_coin_rule(coin: Coin, tx_menge: Fraction, lock: LockManager) -> Coin:
         raise ValueError("Transaktionsmenge muss > 0 sein.")
     coin.supply += tx_menge * ANTEIL_SUPPLY
     coin.price = price_relativ(coin.price, tx_menge, coin.supply)
-    if lock.aktiv == LockManager.SEITE_A:
-        coin.lock_a += tx_menge * ANTEIL_LOCK
-    else:
-        coin.lock_b += tx_menge * ANTEIL_LOCK
+    coin.lock_a += tx_menge * ANTEIL_LOCK
+    coin.lock_b += tx_menge * ANTEIL_LOCK
     coin.pow += tx_menge * ANTEIL_POW
     coin.pos += tx_menge * ANTEIL_POS
     coin.tx_zaehler += 1

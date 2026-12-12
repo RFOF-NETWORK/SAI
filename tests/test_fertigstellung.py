@@ -54,19 +54,19 @@ class AuthAdapterTest(unittest.TestCase):
     def test_sai_auth_eigen(self):
         a = SAIAuthAdapter()
         self.assertIsInstance(a, AuthPort)
-        self.assertTrue(a.login("user", b"geheim"))
-        self.assertTrue(a.ist_eingeloggt("user"))
-        self.assertEqual(len(a.token("user", b"geheim")), 32)
-        self.assertFalse(a.login("", b""))
-        self.assertTrue(a.login("fremd", b"x"))
+        with self.assertRaises(NotImplementedError):
+            a.login("user", b"geheim")
+        with self.assertRaises(NotImplementedError):
+            a.token("user", b"geheim")
+        self.assertFalse(a.ist_eingeloggt("user"))
 
     def test_telegram_auth_fremd(self):
         t = TelegramAuthAdapter()
         self.assertIsInstance(t, AuthPort)
         gut = b"id=42&auth_date=1700000000&hash=" + b"a" * 64
-        self.assertTrue(t.login("tg-user", gut))
-        self.assertFalse(t.login("tg-user", b"id=42"))
-        self.assertFalse(t.login("tg-user", b"id=42&auth_date=1&hash=zu-kurz"))
+        with self.assertRaises(NotImplementedError):
+            t.login("tg-user", gut)
+        self.assertFalse(t.ist_eingeloggt("tg-user"))
 
 
 class ConnectAdapterTest(unittest.TestCase):
@@ -163,12 +163,22 @@ class ApiServerTest(unittest.TestCase):
         code, unite = self._post("/api/coins/1/lock/unite", {})
         self.assertEqual(code, 200)
         self.assertEqual(unite["nutzbar"], "1/4")
+        self.assertTrue(unite["simulation"])
+        self.assertFalse(unite["durchgefuehrt"])
         code, rent = self._post("/api/coins/1/rent", {"zyklus": 1})
         self.assertEqual(code, 200)
         self.assertEqual(rent["modus"], "100%")
+        self.assertEqual(rent["modus_ziel"], "reward")
+        self.assertTrue(rent["simulation"])
+        self.assertFalse(rent["gestartet"])
+        code, rent2 = self._post("/api/coins/1/rent", {"zyklus": 2})
+        self.assertEqual(code, 200)
+        self.assertEqual(rent2["modus"], "100%")
+        self.assertEqual(rent2["modus_ziel"], "speicher")
         code, rent3 = self._post("/api/coins/2/rent", {"zyklus": 3})
         self.assertEqual(code, 200)
         self.assertEqual(rent3["modus"], "50/50")
+        self.assertEqual(rent3["modus_ziel"], "reward_und_speicher")
         with self.assertRaises(urllib.error.HTTPError) as ctx:
             self._post("/api/coins/1/rent", {"zyklus": 4})
         self.assertEqual(ctx.exception.code, 400)
