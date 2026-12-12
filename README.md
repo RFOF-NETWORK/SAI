@@ -1,6 +1,6 @@
 # SAI — Super Autonomous Intelligence
 
-![Dateien](https://img.shields.io/badge/Dateien-162-blue)
+![Dateien](https://img.shields.io/badge/Dateien-167-blue)
 ![Umfang](https://img.shields.io/badge/Umfang-~3_MB-informational)
 ![Hash](https://img.shields.io/badge/Git-SHA_256-8A2BE2)
 ![Status](https://img.shields.io/badge/Motor-geschlossen_·_dual_·_parallel_·_fertig-brightgreen)
@@ -37,6 +37,7 @@
 | 19 | [lauf_register.md](lauf_register.md) | **Dauerlauf-Register** — jeder Befehl, der etwas zum Laufen gebracht hat (`sai dauer`): durchscannen → laufen lassen → abbrechen → verbessern/erweitern → wieder, und so weiter und so fort |
 | 20 | [ReadyPlayerOneTON-SAI.md](ReadyPlayerOneTON-SAI.md) | **Master-Spec** — Side Chain Logik (SAI 0 ↔ SAI 10 auf TON) · Jettons (TEP-74) · Cell-Token mit Haltung/Anwendung/Vermietung/Remieten/Revermiete |
 | 21 | [historie/](historie/) | **Datei-Historie-Kette** — jede Datei und jede Veränderung als Block in die Chain ihres jeweiligen Coins (SAI 0–8 auf C1–C9), SHA-256-verkettet, nachweisbar, **außerhalb von GitHub** · dual parallel: TON-SideChain ⟷ GitHub-SideChain (SAI 10 beide Seiten, gleichzeitig) — so wird GitHub zu **TON 2.0** · Register offen für jede zukünftige Side Chain (`sai historie`, `--pruefe`, `--datei PFAD`) |
+| 22 | [verzahnung/](verzahnung/) | **Verzahnung** — jeder einzelne MD-Abschnitt zitiert sich (Id + Hash) und updated nur an der exakten Stelle, ohne dass etwas zerstört wird · Seiten-Status: läuft SAI 0, bei welchem Block, Werte je Coin/Chain/LP in EUR (`sai verzahnung`, `sai seiten`) |
 
 ---
 
@@ -170,10 +171,12 @@
 │   │   ├── quellcode.py
 │   │   ├── reward_engine.py
 │   │   ├── schichten.py
+│   │   ├── seiten.py
 │   │   ├── side_chain.py
 │   │   ├── tesserakt.py
 │   │   ├── ui.py
 │   │   ├── vault.py
+│   │   ├── verzahnung.py
 │   │   └── wert_pfad.py
 │   ├── tests/
 │   │   └── __init__.py
@@ -191,7 +194,11 @@
 │   ├── test_quellcode.py
 │   ├── test_ready_player_one.py
 │   ├── test_schichten.py
-│   └── test_umsetzung.py
+│   ├── test_seiten.py
+│   ├── test_umsetzung.py
+│   └── test_verzahnung.py
+├── verzahnung/
+│   └── INDEX.json
 ├── contracts/
 │   ├── README.md
 │   ├── bridge.tact
@@ -299,8 +306,10 @@ Die .md-Spezifikation ist umgesetzt als Python-Paket (`sai/`) — **Stdlib-only*
 | [umsetzung.md](umsetzung.md) | Die Spec↔Code-Matrix — was wo 1:1 umgesetzt ist |
 | `sai/core/abgleich.py` | Deep-Secure-Abgleichs-Scanning — SHA-256-Inventar, LINT, Spec-Tests, 1:1 — gebatcht, 8 Threads |
 | `sai/core/autopilot.py` | **KI-Autopilot**: scan → plan (deterministisch) → baue (parallel, gebatcht) → heile → protokoll · Bau-Regeln · INDEX-Registry |
-| `sai/core/dauerlauf.py` | **Dauerlauf**: durchscannen → laufen lassen (alle 17 Befehle) → **Selbstheilung via JK-FF** (halten=beobachten · setzen=FIX+Manifest · ruecksetzen=Autopilot+qc-Deploy · kippen=erneut laufen) → **Abbruch nur als Fallback** (erst nach allen 4 JK-Zuständen) → verbessern/erweitern → wieder · **keine Dauerschleife**: Heilung je Fehler genau einmal, max 64 Zyklen, Timeout 300 s · **jede Interaktion hat hash, also auch id**: jede Register-Zeile trägt `Id` (i-…, 12 Hex) + `Hash`, sha256-verkettet ab Genesis (0·64), kettenübergreifend über Prozesse · `pruefe_register()` = Nachweis — `sai dauer --pruefe` |
+| `sai/core/dauerlauf.py` | **Dauerlauf**: durchscannen → laufen lassen (alle 19 Befehle) → **Selbstheilung via JK-FF** (halten=beobachten · setzen=FIX+Manifest · ruecksetzen=Autopilot+qc-Deploy · kippen=erneut laufen) → **Abbruch nur als Fallback** (erst nach allen 4 JK-Zuständen) → verbessern/erweitern → wieder · **keine Dauerschleife**: Heilung je Fehler genau einmal, max 64 Zyklen, Timeout 300 s · **jede Interaktion hat hash, also auch id**: jede Register-Zeile trägt `Id` (i-…, 12 Hex) + `Hash`, sha256-verkettet ab Genesis (0·64), kettenübergreifend über Prozesse · `pruefe_register()` = Nachweis — `sai dauer --pruefe` |
 | `sai/core/historie.py` | **Historie-Kette (GitHub → TON 2.0)**: Chain(pfad) = (sha256(pfad) % 9) + 1 → Block in die Chain des Coins, dessen Code betroffen ist · Genesis-Block 1u je Kette · Block = nummer/zeit/datei/coin/art/vorher/neu/vorher_hash/hash/**seiten** · `seiten` trägt ALLE Side Chains gleichzeitig: **ton** ⟷ **github** (SAI 10, dual, parallel) + jede zukünftige via `registriere_side_chain` · **jede Datei hat hash, jeder Ordner hat hash** (rekursiver Merkle-Hash `ordner_hash`, alle Ordner + Wurzel im INDEX, `pruefe()` prüft sie) · idempotent (ohne Veränderung kein Block) · `pruefe()` = Verkettung + Gegenwarts- und Ordner-Nachweis — `sai historie` |
+| `sai/core/verzahnung.py` | **Verzahnung**: JEDER einzelne MD-Abschnitt zitiert sich (Id `s-…` + Hash) und updated NUR an der exakten Stelle der Registry — Datei-Inhalt wird NIE verändert (nichts zerstört), entfernte Abschnitte bleiben als Eintrag (nichts gelöscht), Ids stabil über Updates, `zitier()` für verschränkte Selbst-/Gegenseitig-Zitate, `pruefe()` = Registry ⟷ Datei-Gegenwart — `sai verzahnung` (`--pruefe`) |
+| `sai/core/seiten.py` | **Seiten-Status**: läuft SAI 0? Bei welchem Block? Echte Blockhöhen aus der Historie-Kette (C1–C9, Coins SAI 0–8) · Supply (n+1)·u exakt (Fraction) · Wert je Chain/Coin = Supply × LOCK 25 % × Referenzkurs 1,00 (Statistik) · EUR = ×0,92 **Referenzkurs, kein Markt-Feed — Angabe, kein Anspruch** · 18 LPs (SAI 0–8 × USDT/GRAM), SAI 9/10 nicht gepaart · SAI 10 dual verschränkt: TON ⟷ GitHub — `sai seiten` (`--usdt-eur`) |
 | `sai/core/schichten.py` | **Schichten-Modell-Engine** (eigen ⟷ fremd, parallel, dual): 5 Schichten satzgetreu aus dual_abhaengigkeit/ · Port dazwischen (CodePort · FunktionsPort · Auth/ConnectPort · KIPort · UrheberPort) · Adapter pro Fremd-Seite · `durchreiche()` = der einzige legale Weg zur Fremd-Seite · `puls()` prüft alle 5 Schichten gleichzeitig · `registriere()` für Nacharbeiten (idempotent, gebunden) — `sai schichten` |
 | `sai/core/quellcode.py` | **SAI.qc-Format (qc = QuellCode)**: wrap/unwrap/parse/unparse 1:1 roundtrip + JK-Flipflop-Takt (halten·setzen·ruecksetzen·kippen, 4 Banken parallel, Parität) |
 | `sai/core/multi_cli.py` | **Multi-CLI-Deployer**: die EINE CI/CD (`sai qc`) deployed pro Sektion ein eigen-CLI (stdlib-only, offline, kein Server), Netz via cli/INDEX.json |

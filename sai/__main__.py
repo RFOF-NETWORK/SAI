@@ -56,6 +56,8 @@ from sai.core import multi_cli as mcli
 from sai.core import dauerlauf as dauer
 from sai.core import schichten as sch
 from sai.core import historie as hist
+from sai.core import verzahnung as vzn
+from sai.core import seiten as stn
 
 
 def cmd_status(_args) -> int:
@@ -236,6 +238,30 @@ def cmd_historie(args) -> int:
     fehler = h.pruefe()
     print("Ketten heil." if not fehler else f"VERLETZUNG: {fehler}")
     return 0 if not fehler else 1
+
+
+def cmd_verzahnung(args) -> int:
+    v = vzn.Verzahnung(wurzel=args.wurzel)
+    if args.pruefe:
+        abweichungen = v.pruefe()
+        if abweichungen:
+            for a in abweichungen:
+                print(f"ABWEICHUNG: {a}")
+            return 1
+        print("Verzahnung heil: jeder Abschnitt zitiert sich (Id + Hash), Gegenwart = Registry.")
+        return 0
+    bericht = v.verzahne()
+    print(f"Verzahnung: {bericht['dateien']} MD-Dateien · {bericht['neu']} neu · {bericht['aktualisiert']} aktualisiert (nur an der exakten Stelle) · {bericht['unveraendert']} unverändert · {bericht['entfernt']} entfernt (verbleibt als Eintrag)")
+    abweichungen = v.pruefe()
+    print("Verzahnung heil — nichts zerstört, Inhalt nie verändert." if not abweichungen else f"ABWEICHUNG: {abweichungen}")
+    return 0
+
+
+def cmd_seiten(args) -> int:
+    usdt_eur = Fraction(str(args.usdt_eur).replace(",", "."))
+    b = stn.bericht(wurzel=args.wurzel, usdt_eur=usdt_eur)
+    print(stn.drucke(b))
+    return 0
 
 
 def cmd_seal(args) -> int:
@@ -469,11 +495,19 @@ def main(argv=None) -> int:
     p_sch = unter.add_parser("schichten", help="Schichten-Modell eigen ⟷ fremd (parallel, dual): Übersicht + Prüfung + Nacharbeit")
     p_sch.add_argument("--registriere", nargs=3, metavar=("SCHICHT", "eigen|fremd", "NAME"), help="Eintrag nachtragen (idempotent, gebunden)")
     p_sch.set_defaults(func=cmd_schichten, registriere=None)
+    p_seiten = unter.add_parser("seiten", help="Seiten-Status: läuft SAI 0? Blockhöhen, Werte je Coin/Chain/LP, SAI 10 dual TON ⟷ GitHub, Euro (Referenz)")
+    p_seiten.add_argument("--usdt-eur", default="0,92", help="Referenzkurs USDT/EUR (Angabe, kein Markt-Feed)")
+    p_seiten.add_argument("--wurzel", default=".")
+    p_seiten.set_defaults(func=cmd_seiten)
     p_hist = unter.add_parser("historie", help="Datei-Historie-Kette: jede Datei/Veränderung als Block in die Chain ihres Coins — außerhalb von GitHub, dual parallel TON ⟷ GitHub")
     p_hist.add_argument("--pruefe", action="store_true", help="Verkettung + Gegenwarts-Nachweis prüfen")
     p_hist.add_argument("--datei", metavar="PFAD", help="Historie einer einzelnen Datei zeigen (Nachweis)")
     p_hist.add_argument("--wurzel", default=".")
     p_hist.set_defaults(func=cmd_historie)
+    p_vzn = unter.add_parser("verzahnung", help="Verschränkte Verzahnung: jeder MD-Abschnitt zitiert sich (Id + Hash), Updates nur an der exakten Stelle — nichts zerstört")
+    p_vzn.add_argument("--pruefe", action="store_true", help="Registry ↔ Datei-Gegenwart abgleichen")
+    p_vzn.add_argument("--wurzel", default=".")
+    p_vzn.set_defaults(func=cmd_verzahnung)
 
     args = parser.parse_args(argv)
     return args.func(args)

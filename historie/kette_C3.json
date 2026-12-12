@@ -149,5 +149,20 @@
    "github": "SAI 10"
   },
   "hash": "1282d71a49af60b302c42d4f6bc51cba96034a8dab627d9f9039cb3a81795d64"
+ },
+ {
+  "nummer": 10,
+  "zeit": "2026-12-12T13:41:24Z",
+  "datei": "sai/core/dauerlauf.py",
+  "coin": "SAI 2",
+  "art": "aenderung",
+  "vorher": "5493b7b0c95e2011aa5f063befa61d824d909bb2b9c99f94b211f0e42f65af04",
+  "neu": "4322960595feb072369775fc11713f290405ac300e14d8818c331203d9223f41",
+  "vorher_hash": "1282d71a49af60b302c42d4f6bc51cba96034a8dab627d9f9039cb3a81795d64",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "c188a7dfdae4c7bd8cc85ddfc02bd78e0d49bfe542fe5e47dc7e693035c95fe6"
  }
 ]
