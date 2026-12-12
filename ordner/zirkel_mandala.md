@@ -1,3 +1,6 @@
+# ZIRKEL / MANDALA / SPIRALE
+
+```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │  ZIRKEL / MANDALA / SPIRALE                                                  │
 │                                                                              │
@@ -8,3 +11,4 @@
 │         β > 360°/n → Überlappung      β < 360°/n → Lücke                     │
 │         Echte Spirale = offen, Mittelpunkt wandert, Radius wächst           │
 └──────────────────────────────────────────────────────────────────────────────┘
+```

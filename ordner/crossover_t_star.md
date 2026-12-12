@@ -1,3 +1,6 @@
+# CROSSOVER t* (Zunahme überholt Abnahme)
+
+```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │  CROSSOVER t*  (Zunahme überholt Abnahme)                                    │
 │                                                                              │
@@ -66,3 +69,4 @@
 │                            ▲                                                 │
 │                           t*   ← Crossover: Zunahme überholt Abnahme         │
 └──────────────────────────────────────────────────────────────────────────────┘
+```

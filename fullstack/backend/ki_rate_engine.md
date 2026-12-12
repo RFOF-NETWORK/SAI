@@ -1,3 +1,6 @@
+# BACKEND — KI-RATE ENGINE (Selbstbeschleunigung)
+
+```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │  BACKEND — KI-RATE ENGINE  (Selbstbeschleunigung)                            │
 │                                                                              │
@@ -42,3 +45,4 @@
 │  │    Danach: Sättigung, aber Regel bleibt: mehr und schneller.          │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 └──────────────────────────────────────────────────────────────────────────────┘
+```

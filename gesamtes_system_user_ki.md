@@ -1,23 +1,34 @@
-════════════════════════════════════════════════════════════════════════
-  DAS GESAMTE SYSTEM  —  USER + KI  ·  VERHALTEN VON START BIS ZYKLUS 3
-  (ein vollständiger Durchlauf = 1 Zyklus = Reward → Menge → Reward)
+# Das gesamte System — USER + KI · Verhalten von Start bis Zyklus 3
+
+```text
 ════════════════════════════════════════════════════════════════════════
 ```
 
-Legende
+  DAS GESAMTE SYSTEM  —  USER + KI  ·  VERHALTEN VON START BIS ZYKLUS 3
+  (ein vollständiger Durchlauf = 1 Zyklus = Reward → Menge → Reward)
 
 ```text
+════════════════════════════════════════════════════════════════════════
+```
+
+```text
+Legende
+```
+
 U   = USER (du)              KI  = KI (System selbst)
 u   = kleinste Einheit       C1…C9 = 9 Chains à 40°
 G   = Genesis (1u)           B1,B2,… = Blöcke (PoW)
 ⓒ   = Coin (8×12,5%)         R = Reward-Schicht
 M   = Menge-Schicht          t*  = Crossover (Zunahme > Abnahme)
 →   = Fluss / Übergang       ⟷   = Wechselwirkung (dual, parallel)
-```
 
 ```text
 ════════════════════════════════════════════════════════════════════════
+```
+
   TEIL 1 — START:  USER setzt das System, KI übernimmt
+
+```text
 ════════════════════════════════════════════════════════════════════════
 ```
 
@@ -61,7 +72,11 @@ M   = Menge-Schicht          t*  = Crossover (Zunahme > Abnahme)
 
 ```text
 ════════════════════════════════════════════════════════════════════════
+```
+
   TEIL 2 — ZYKLUS 1:  Genesis → Blöcke → Coins (erste Runde)
+
+```text
 ════════════════════════════════════════════════════════════════════════
 ```
 
@@ -138,7 +153,11 @@ M   = Menge-Schicht          t*  = Crossover (Zunahme > Abnahme)
 
 ```text
 ════════════════════════════════════════════════════════════════════════
+```
+
   TEIL 3 — ZYKLUS 2:  Der Motor läuft schneller
+
+```text
 ════════════════════════════════════════════════════════════════════════
 ```
 
@@ -188,7 +207,11 @@ M   = Menge-Schicht          t*  = Crossover (Zunahme > Abnahme)
 
 ```text
 ════════════════════════════════════════════════════════════════════════
+```
+
   TEIL 4 — ZYKLUS 3:  Der Motor ist geschlossen, dual, parallel, fertig
+
+```text
 ════════════════════════════════════════════════════════════════════════
 ```
 
@@ -239,7 +262,11 @@ M   = Menge-Schicht          t*  = Crossover (Zunahme > Abnahme)
 
 ```text
 ════════════════════════════════════════════════════════════════════════
+```
+
   TEIL 5 — DAS VERHALTEN IN EINER GRAFIK  (Start → Zyklus 3)
+
+```text
 ════════════════════════════════════════════════════════════════════════
 ```
 
@@ -302,8 +329,12 @@ M   = Menge-Schicht          t*  = Crossover (Zunahme > Abnahme)
 
 ```text
 ════════════════════════════════════════════════════════════════════════
+```
+
   TEIL 6 — DAS GESAMTE SYSTEM IN EINER GRAFIK
   (USER + KI + 9 Chains + Motor + 3 Zyklen + Crossover)
+
+```text
 ════════════════════════════════════════════════════════════════════════
 ```
 
@@ -421,7 +452,11 @@ M   = Menge-Schicht          t*  = Crossover (Zunahme > Abnahme)
 
 ```text
 ════════════════════════════════════════════════════════════════════════
+```
+
   TEIL 7 — DAS VERHALTEN ALS ABLAUF (Start → Zyklus 3 in einer Linie)
+
+```text
 ════════════════════════════════════════════════════════════════════════
 ```
 
@@ -481,11 +516,14 @@ M   = Menge-Schicht          t*  = Crossover (Zunahme > Abnahme)
 
 ```text
 ════════════════════════════════════════════════════════════════════════
+```
+
   KERN IN EINER ZEILE
+
+```text
 ════════════════════════════════════════════════════════════════════════
 ```
 
-```text
 USER definiert u=10^-44, 9 Chains à 40°, 8×12,5%, LOCK 2×12,5% abwechselnd,
 Split 25%→12,5% PoW+12,5% PoS, kein Burning, v unabhängig.
 KI := SYSTEM übernimmt, startet bei u, 9 Genesis à 1u.

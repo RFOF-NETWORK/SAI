@@ -1,3 +1,6 @@
+# REWARD-BESCHREIBUNG (PoW + PoS)
+
+```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │  REWARD-BESCHREIBUNG  (PoW + PoS)                                            │
 │                                                                              │
@@ -26,3 +29,4 @@
 │     absolute u-Menge ↑ → System „atmet" sich selbst aus                      │
 │     → kein Abnehmen, nur Anpassen                                            │
 └──────────────────────────────────────────────────────────────────────────────┘
+```

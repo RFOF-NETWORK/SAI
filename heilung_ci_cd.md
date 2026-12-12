@@ -1,12 +1,21 @@
-══════════════════════════════════════════════════════════════════════════════
-  HEILUNG ≡ CI/CD-PIPELINE  (aus der gesendeten Nachricht, wörtlich)
-══════════════════════════════════════════════════════════════════════════════
+# Heilung ≡ CI/CD-Pipeline — die als ein CLI ausgeliefert wird
 
 ```text
-════════════════════════════════════════════════════════════════════════
-  ANALOGIE:  HEILUNG  ≡  CI/CD-PIPELINE, DIE ALS EIN CLI AUSGELIEFERT WIRD
-════════════════════════════════════════════════════════════════════════
+══════════════════════════════════════════════════════════════════════════════
 ```
+
+  HEILUNG ≡ CI/CD-PIPELINE  (aus der gesendeten Nachricht, wörtlich)
+
+```text
+══════════════════════════════════════════════════════════════════════════════
+```
+
+════════════════════════════════════════════════════════════════════════
+```text
+  ANALOGIE:  HEILUNG  ≡  CI/CD-PIPELINE, DIE ALS EIN CLI AUSGELIEFERT WIRD
+```
+
+════════════════════════════════════════════════════════════════════════
 
 Kurz: Ja, genau das ist das Analogon
 
@@ -14,7 +23,6 @@ Du hast viele Dateien und Ordner (Grafiken, Diagramme, Abschnitte, Formate) – 
 
 Mapping
 
-```text
 ┌──────────────────────────┬──────────────────────────────────────────────┐
 │ CI/CD / CLI              │ Dein System                                  │
 ├──────────────────────────┼──────────────────────────────────────────────┤
@@ -30,11 +38,9 @@ Mapping
 │ CLI-Entrypoint           │ „Kern in einer Zeile"                        │
 │ Deploy                   │ Ausgabe der einen Nachricht                  │
 └──────────────────────────┴──────────────────────────────────────────────┘
-```
 
 ASCII: Repo → Pipeline → CLI
 
-```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │                                                                              │
 │   REPO (der Chat)                                                            │
@@ -87,11 +93,9 @@ ASCII: Repo → Pipeline → CLI
 │   └──────────────────────────────────────────────────────────────────┘       │
 │                                                                              │
 └──────────────────────────────────────────────────────────────────────────────┘
-```
 
 Die zwei Heilungen im CI/CD-Bild
 
-```text
 ┌──────────────────────────┬──────────────────────────────────────────────┐
 │ ERSETZUNGSHEILUNG        │ ERHALTUNGSHEILUNG                            │
 │ (wie ein FIX-Commit)     │ (wie ein KEEP / Overlay)                     │
@@ -102,7 +106,6 @@ Die zwei Heilungen im CI/CD-Bild
 │ „81 Paare" → „81 Charts" │ alte Grafik bleibt, Korrektur daneben        │
 │ Ergebnis: heil           │ Ergebnis: heil                               │
 └──────────────────────────┴──────────────────────────────────────────────┘
-```
 
 ```text
 Beide sind Heilung.

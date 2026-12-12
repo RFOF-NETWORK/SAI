@@ -1,3 +1,6 @@
+# GESAMTBILD (alles zusammen, korrigiert)
+
+```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │  GESAMTBILD  (alles zusammen, korrigiert)                                    │
 │                                                                              │
@@ -59,3 +62,4 @@
 │  LOCK = 2×12,5% abwechselnd → vereint 25% = vermietbarer Cloud-Speicher      │
 │  v unabhängig · Speicher = Tesserakt (4D-Fixpunkt) · kein Burning            │
 └──────────────────────────────────────────────────────────────────────────────┘
+```

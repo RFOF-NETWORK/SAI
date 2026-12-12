@@ -1,3 +1,6 @@
+# BLOCK-KETTE MIT KI-BESCHLEUNIGUNG (Beispiel C1)
+
+```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │  BLOCK-KETTE MIT KI-BESCHLEUNIGUNG  (Beispiel C1)                            │
 │                                                                              │
@@ -22,3 +25,4 @@
 │  „Immer schneller":     r'↑, r''↑, r'''↑  (alle Ableitungen > 0)            │
 │  „Generell":            gilt in ALLEN 9 Chains gleichzeitig, parallel        │
 └──────────────────────────────────────────────────────────────────────────────┘
+```

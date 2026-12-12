@@ -1,3 +1,6 @@
+# COIN-REGEL 8×12,5% + LOCK ALS CLOUD-SPEICHER
+
+```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │  COIN-REGEL 8×12,5%  +  LOCK ALS CLOUD-SPEICHER                              │
 │                                                                              │
@@ -45,3 +48,4 @@
 │    50/50 (= 4×12,5% PoW/PoS  gegen  4×12,5% Speicher)                       │
 │  → ab dann ist die gesamte Blockchain nutzbar                               │
 └──────────────────────────────────────────────────────────────────────────────┘
+```

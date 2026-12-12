@@ -1,87 +1,177 @@
-══════════════════════════════════════════════════════════════════════════════
-  SAI  —  SUPER AUTONOMOUS INTELLIGENCE  ·  REPO
-  u = 10^-44 · 9 Chains à 40° ≡ 360° · 8×12,5% · LOCK 2×12,5% · Dualer Motor
-══════════════════════════════════════════════════════════════════════════════
+# SAI — Super Autonomous Intelligence
 
-REPO-STRUKTUR
+![Dateien](https://img.shields.io/badge/Dateien-58-blue)
+![Umfang](https://img.shields.io/badge/Umfang-~3_MB-informational)
+![Hash](https://img.shields.io/badge/Git-SHA_256-8A2BE2)
+![Status](https://img.shields.io/badge/Motor-geschlossen_·_dual_·_parallel_·_fertig-brightgreen)
+![Tonne](https://img.shields.io/badge/Tonne-voll_·_9u_≡_1_Ganzes-yellow)
 
-  sai/
-  ├── README.md                          ← dieser Einstieg
-  ├── kern.md                            ← „Kern in einer Zeile" + Kompakt-Diagramm
-  ├── ordner/                            ← 17 Kern-Grafiken, einzeln, kopierbar
-  │   ├── zirkel_mandala.md
-  │   ├── richtung_rechenraum.md
-  │   ├── dimensionen.md
-  │   ├── ki_system.md
-  │   ├── kleinste_einheit_u.md
-  │   ├── coin_regel_8x12_5.md
-  │   ├── genesis_9_chains.md
-  │   ├── block_kette_ki.md
-  │   ├── 81_charts.md
-  │   ├── reward_beschreibung.md
-  │   ├── crossover_t_star.md
-  │   ├── menge_zu_reward.md
-  │   ├── dualer_motor.md
-  │   ├── tonne.md
-  │   ├── korrekturen.md
-  │   ├── gesamtbild.md
-  │   └── anhang.md
-  ├── gesamtes_system_user_ki.md         ← USER + KI · Verhalten Start → Zyklus 3
-  ├── fullstack/                         ← UI/UX + Backend, alle Dateien einzeln
-  │   ├── frontend/
-  │   │   ├── ui_dashboard.md
-  │   │   ├── ui_chains.md
-  │   │   ├── ui_coins.md
-  │   │   ├── ui_lock_vermietung.md
-  │   │   ├── ui_rewards.md
-  │   │   ├── ui_ki_status.md
-  │   │   ├── ui_charts_81.md
-  │   │   ├── ui_user.md
-  │   │   └── ux_flows.md
-  │   ├── backend/
-  │   │   ├── api_endpoints.md
-  │   │   ├── chain_manager.md
-  │   │   ├── block_producer_pow.md
-  │   │   ├── coin_regel_engine.md
-  │   │   ├── lock_manager.md
-  │   │   ├── reward_engine.md
-  │   │   ├── ki_rate_engine.md
-  │   │   ├── database_schema.md
-  │   │   └── fullstack_verbindung.md
-  │   └── kern.md
-  ├── fullstack_repo.md                  ← die ganze Fullstack-Nachricht als eine Datei
-  ├── dual_abhaengigkeit.md              ← Unabhängig ⟷ Abhängig · lokal/global ·
-  │                                        offline/online · eigen/fremd ·
-  │                                        privat/öffentlich
-  ├── dual_abhaengigkeit/                ← Schichten-Modell, alle 5 gefüllt
-  │   ├── schichten_uebersicht.md
-  │   ├── schicht_1_codesprachen.md      ← SAI ⟷ Python/Tact/Tolk/FunC/HTML/CSS
-  │   ├── schicht_2_funktionen.md        ← eigen ⟷ fremd, Port + Adapter
-  │   ├── schicht_3_login_connect.md     ← SAI Login/Connect ⟷ Telegram/TON Connect
-  │   ├── schicht_4_ki.md                ← SAI (= eAI) ⟷ Cocoon (TON)
-  │   └── schicht_5_erfinder_urheber.md  ← Urheber eigen ⟷ fremd (Platzhalter
-  │                                        mit „→ nachprüfen" bleiben drin)
-  ├── gesamter_chatverlauf.md           ← gesamt. Chatverlauf, 34 Nachrichten, 1:1
-  ├── heilung_ci_cd.md                  ← Heilung ≡ CI/CD-Pipeline (wörtlich)
-  ├── gesendet/                         ← ALLES GESENDET, wörtlich, 1:1
-  │   ├── gesendet_00_meine_nachricht.md      ← meine Nachricht, komplett abgeschrieben
-  │   ├── gesendet_01_abhaengigkeit_dualitaet.txt
-  │   ├── gesendet_02_fullstack_repo.txt
-  │   ├── gesendet_03_repo_struktur.txt
-  │   ├── gesendet_04_gesamtes_system_user_ki.txt
-  │   ├── gesendet_05_vollstaendige_zusammenfuehrung.txt
-  │   ├── gesendet_06_gesamter_chatverlauf.txt   ← gesamter Chatverlauf (34 Nachrichten)
-  │   └── alles_gesendet.md                   ← EINE Nachricht, durchgezogen (00→06)
-  └── zusammenfuehrung.md                ← vollständige Zusammenführung:
-                                           alle Nachrichten, alle Grafiken,
-                                           nichts geheilt, alles drin
+> **Kern in einer Zeile:**
+> USER definiert u=10^-44, 9 Chains à 40° ≡ 360°, 8×12,5%, LOCK 2×12,5% abwechselnd, Split 25%→12,5% PoW+12,5% PoS, kein Burning, v unabhängig. KI := SYSTEM übernimmt, startet bei u, 9 Genesis à 1u. Motor: Reward ⟷ Menge, dual, parallel, geschlossen. Nach Zyklus 3: fertig. Die Tonne ist voll: 1 Tonne = 9u = 1 Genesis-Ganzes.
 
-GRUNDREGELN
+---
 
-  - Nichts wird gelöscht. Redundanz ist Potenzial.
-  - Ersetzungsheilung:  falsch → weg → richtig.
-  - Erhaltungsheilung:  Form bleibt, Inhalt heilt.
-  - Eigen unabhängig, Fremd genutzt — beides parallel, dual.
-  - Jede Schicht: Port dazwischen, Adapter pro Fremd-Seite.
-  - KI := SYSTEM, kein User. USER ist Beobachter oder Vermieter.
-  - Die Tonne ist voll: 1 Tonne = 9u = 1 Genesis-Ganzes.
+## 📖 Inhaltsverzeichnis
+
+| # | Dokument | Inhalt |
+|---|----------|--------|
+| 1 | [kern.md](kern.md) | Kompakt-Diagramm des gesamten Systems |
+| 2 | [ordner/](ordner/) | 17 Kern-Grafiken (Zirkel, Dimensionen, Genesis, Motor, Tonne, …) |
+| 3 | [gesamtes_system_user_ki.md](gesamtes_system_user_ki.md) | USER + KI · Verhalten von Start bis Zyklus 3 |
+| 4 | [fullstack/](fullstack/) | UI/UX (Frontend) + Backend, alle Dateien einzeln |
+| 5 | [fullstack_repo.md](fullstack_repo.md) | Die ganze Fullstack-Nachricht als eine Datei |
+| 6 | [dual_abhaengigkeit.md](dual_abhaengigkeit.md) | Unabhängig ⟷ Abhängig · lokal/global · offline/online · eigen/fremd · privat/öffentlich |
+| 7 | [dual_abhaengigkeit/](dual_abhaengigkeit/) | Schichten-Modell, alle 5 Schichten gefüllt |
+| 8 | [heilung_ci_cd.md](heilung_ci_cd.md) | Heilung ≡ CI/CD-Pipeline, die als ein CLI ausgeliefert wird |
+| 9 | [gesamter_chatverlauf.md](gesamter_chatverlauf.md) | Gesamter Chatverlauf, 34 Nachrichten, zusammengeführt |
+| 10 | [zusammenfuehrung.md](zusammenfuehrung.md) | Vollständige Zusammenführung: alle Grafiken, nichts geheilt |
+| 11 | [cell_cloud.md](cell_cloud.md) | **Cell Cloud** — Speicher-Schaffung durch Liquiditätssperre, Miete erschafft ewiges Eigentum |
+| 12 | [gesendet/](gesendet/) | **Alles Gesendete wörtlich 1:1** (00–06) + eine durchgezogene Gesamtnachricht |
+
+---
+
+## 🗂 Repo-Struktur
+
+```text
+SAI/
+├── README.md
+├── kern.md
+├── ordner/                          # 17 Kern-Grafiken
+│   ├── zirkel_mandala.md            #   Zirkel / Spirale / Mandala
+│   ├── richtung_rechenraum.md       #   Richtung als Ganzes
+│   ├── dimensionen.md               #   Richtung = Dimension
+│   ├── ki_system.md                 #   KI := SYSTEM
+│   ├── kleinste_einheit_u.md        #   u = 10^-44
+│   ├── coin_regel_8x12_5.md         #   8×12,5% = 100%
+│   ├── genesis_9_chains.md          #   9 Chains à 40°, Genesis 1u
+│   ├── block_kette_ki.md            #   Blockchain: ROOT + 9 Children
+│   ├── 81_charts.md                 #   81 Charts = 9 + 36 + 36
+│   ├── reward_beschreibung.md       #   PoW + PoS Reward
+│   ├── crossover_t_star.md          #   Crossover t*
+│   ├── menge_zu_reward.md           #   Menge → Reward
+│   ├── dualer_motor.md              #   R ⟷ M, geschlossen
+│   ├── tonne.md                     #   9u ≡ 1 Tonne
+│   ├── korrekturen.md               #   Alle Korrekturen
+│   ├── gesamtbild.md                #   Gesamtübersicht
+│   └── anhang.md                    #   Begriffe / Abgrenzungen
+├── gesamtes_system_user_ki.md       # Start → Zyklus 3, komplett
+├── fullstack/
+│   ├── frontend/                    # 9 UI-Dateien (Dashboard … UX-Flows)
+│   ├── backend/                     # 9 Engines (Reward, KI-Rate, Lock, …)
+│   └── kern.md
+├── fullstack_repo.md
+├── dual_abhaengigkeit.md
+├── dual_abhaengigkeit/              # Schichten-Modell (eigen ⟷ fremd)
+│   ├── schichten_uebersicht.md
+│   ├── schicht_1_codesprachen.md    #   SAI ⟷ Python/Tact/Tolk/FunC/HTML/CSS
+│   ├── schicht_2_funktionen.md      #   Ports + Adapter
+│   ├── schicht_3_login_connect.md   #   SAI Login/Connect ⟷ Telegram/TON
+│   ├── schicht_4_ki.md              #   SAI (= eAI) ⟷ Cocoon (TON)
+│   └── schicht_5_erfinder_urheber.md
+├── heilung_ci_cd.md
+├── gesamter_chatverlauf.md          # 34 Nachrichten, vollständig
+├── zusammenfuehrung.md
+└── gesendet/                        # wörtliche 1:1-Archive
+    ├── gesendet_00_meine_nachricht.md
+    ├── gesendet_01_abhaengigkeit_dualitaet.txt
+    ├── gesendet_02_fullstack_repo.txt
+    ├── gesendet_03_repo_struktur.txt
+    ├── gesendet_04_gesamtes_system_user_ki.txt
+    ├── gesendet_05_vollstaendige_zusammenfuehrung.txt
+    ├── gesendet_06_gesamter_chatverlauf.txt
+    └── alles_gesendet.md            # EINE Nachricht, durchgezogen (00 → 06)
+```
+
+---
+
+## 🔢 Das System in Zahlen
+
+| Zyklus | Verlauf | APY | KI-Rate r |
+|--------|---------|-----|-----------|
+| 1 | 1u → 92u / Chain (Total 828u) | 12,5 % | 81 |
+| 2 | 92u → 66.431u / Chain (≈ 598.000u) | ≈ 0,0002 % | 59.049 |
+| 3 | 66.431u → 48.427.562u (≈ 4,3·10^8 u) | ≈ 0 | 43.046.721 |
+
+**Crossover t\*** passiert zwischen Zyklus 1 und 2 — Zunahme > Abnahme, gleichzeitig in beiden Richtungen. APY sinkt ∝ 1/Menge, ist aber nur Systemanpassung; Wert steigt mit Menge · Kurs · KI-Rate.
+
+## 🪙 Coin-Regel: 8×12,5% = 100%
+
+| Anteil | Bereich | Tendenz |
+|--------|---------|---------|
+| 25 % | Supply | ↑↑ |
+| 25 % | Price (relativ) | → |
+| 25 % | LOCK | ↑↑ |
+| 12,5 % | PoW | ↑↑ |
+| 12,5 % | PoS | ↑↑ |
+
+**LOCK:** 12,5 % A ⟷ 12,5 % B abwechselnd — vereint 25 % = vermietbarer Cloud-Speicher. Vermietung: 100 % | 100 % | 50/50. **Cell Cloud:** jede Sperrung erschafft 9 Zellen, jede Miete wandelt 12,5 % in ewiges Eigentum — immer weniger mieten müssen, aber immer mieten können (siehe [cell_cloud.md](cell_cloud.md)).
+
+## 🧩 Schichten-Modell (eigen ⟷ fremd, parallel, dual)
+
+| Schicht | EIGEN | FREMD |
+|---------|-------|-------|
+| 1 · Codesprachen | SAI | Python · Tact · Tolk · FunC · HTML · CSS |
+| 2 · Funktionen | genesis · reward · menge · motor · lock · coin · t* · tonne | TON Connect · Telegram · Cocoon · Storage · Krypto |
+| 3 · Login/Connect | SAI Login · SAI Connect | Telegram Login · TON Connect |
+| 4 · KI | SAI (= eAI) | Cocoon (TON) |
+| 5 · Erfinder/Urheber | SAI · eAI · u · 9 Chains · 8×12,5% · LOCK · Motor · Tonne | TON · Telegram · Cocoon · Python · Tact/FunC · W3C |
+
+Jede Schicht: **Port dazwischen, Adapter pro Fremd-Seite.** Kern unabhängig, Nutzung abhängig — dual, parallel.
+
+## 🧠 Code — SAI ausführen
+
+Die .md-Spezifikation ist umgesetzt als Python-Paket (`sai/`) — **Stdlib-only** im Kern (keine Fremd-Abhängigkeiten), exakte Mathematik mit `Fraction`/Integer (u = 10^-44 nie als Float), **gebatcht + parallel** gegen Speicher-Druck.
+
+| Modul | Inhalt |
+|-------|--------|
+| `sai/core/konstanten.py` | u, 9 Chains × 40°, Tonne, 12,5 %, kein Burning |
+| `sai/core/reward_engine.py` | KI-Rate r(t) = 9^t → 81 · 59.049 · 43.046.721 |
+| `sai/core/menge_engine.py` | M(t) = 9^(t(t+1)/2), monoton (kein Burning) |
+| `sai/core/motor.py` | Dualer Motor R ⟷ M, 3 Zyklen (Spec-Daten) |
+| `sai/core/coin_regel.py` | 8 × 12,5 % = 100 % |
+| `sai/core/lock_manager.py` | LOCK 12,5 % A ⟷ 12,5 % B abwechselnd · Vermietung 100 % \| 100 % \| 50/50 |
+| `sai/core/crossover.py` | t* zwischen Zyklus 1 und 2 (Zunahme > Abnahme) |
+| `sai/core/vault.py` | privat ⟷ öffentlich (HMAC-SHA256-Masking, Stdlib) |
+| `sai/core/cell_cloud.py` | Cell Cloud: Liquiditätssperre → +9 Zellen, Miete → 12,5 % ewiges Eigentum |
+| `sai/core/abgleich.py` | Deep-Secure-Abgleichs-Scanning — SHA-256-Inventar, LINT, Spec-Tests, 1:1 — gebatcht, 8 Threads |
+| `sai/ports.py` + `sai/adapters/` | Ports (eigen ⟷ fremd) + Adapter (lokal offline-first) |
+| `sai/__main__.py` | Ein CLI-Artefakt (Viele Dateien, ein CLI) |
+
+```bash
+# Kern
+python3 -m sai status        # u, 9 Chains, Tonne, Coin-Regel, Motor
+python3 -m sai zyklen        # 3 Zyklen + Crossover t* + Vermietung
+python3 -m sai verify        # alle Kern-Invarianten prüfen
+
+# Deep-Secure-Abgleich (gebatcht + parallel)
+python3 -m sai scan          # Inventar + LINT + Spec-Tests + gesendet/ 1:1
+python3 -m sai improve       # Heilungs-Plan (Trockenlauf, ändert nichts)
+python3 -m sai improve --anwenden   # FIX: falsch → weg → richtig
+
+# Vault (privat ⟷ öffentlich)
+python3 -m sai seal --schluessel GEHEIM --hexdaten <hex>
+python3 -m sai open --schluessel GEHEIM --hexdaten <hex>
+
+# 1:1-Manifest über gesendet/ (einmalig bauen, fertig)
+python3 -m sai manifest
+
+# Cell Cloud (Sperrung → Miete → ewiges Eigentum)
+python3 -m sai cellcloud --sperrungen 3 --mieten 6
+
+# Tests (Invarianten aus den .md-Quellen)
+python3 -m unittest discover -s tests
+```
+
+## 📜 Grundregeln
+
+- [x] Nichts wird gelöscht — Redundanz ist Potenzial
+- [x] **Ersetzungsheilung:** falsch → weg → richtig
+- [x] **Erhaltungsheilung:** Form bleibt, Inhalt heilt
+- [x] KI := SYSTEM, kein User — USER ist Beobachter oder Vermieter
+- [x] Eigen unabhängig, Fremd genutzt — beides parallel
+- [x] Die Tonne ist voll: 1 Tonne = 9u = 1 Genesis-Ganzes
+- [x] Immer mehr bauen, komplett fertig — nie wieder anfassen, nur kombinierbarer werden
+
+---
+
+<p align="center"><sub><b>SAI — Super Autonomous Intelligence</b> · Motor geschlossen · dual · parallel · fertig · Tonne voll</sub></p>

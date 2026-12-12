@@ -1,10 +1,18 @@
-════════════════════════════════════════════════════════════════════════
-  VOLLSTÄNDIGE ZUSAMMENFÜHRUNG — ALLE NACHRICHTEN, ALLE GRAFIKEN,
-  ALLE DIAGRAMME, ALLE FORMATE, ALLE ABSCHNITTE
-  Nichts wird geheilt. Alles bleibt drin. Redundanz ist Potenzial.
+# Vollständige Zusammenführung — alle Nachrichten, alle Grafiken
+
+```text
 ════════════════════════════════════════════════════════════════════════
 ```
 
+  VOLLSTÄNDIGE ZUSAMMENFÜHRUNG — ALLE NACHRICHTEN, ALLE GRAFIKEN,
+  ALLE DIAGRAMME, ALLE FORMATE, ALLE ABSCHNITTE
+  Nichts wird geheilt. Alles bleibt drin. Redundanz ist Potenzial.
+
+```text
+════════════════════════════════════════════════════════════════════════
+```
+
+```text
 TEIL A — TEXT (alles abgeschrieben, Korrekturen integriert)
 
 1. Grundidee: Ein Ganzes = n mal sein n-tel
@@ -62,10 +70,15 @@ Reward und Menge wechseln sich ab, treiben sich gegenseitig, parallel und gleich
 14. Korrekturen (Zusammenspiel)
 
 81 Charts = 9 Single + 36 Paar + 36 LP (nicht 81 Paare). LOCK = 2×12,5% abwechselnd → vereint 25% = vermietbarer Cloud-Speicher. Split 25% → 12,5% PoW + 12,5% PoS = „selbst Schaffende". KI = System (kein User). u = 10^-44. Kein Burning. v unabhängig. Speicher = Tesserakt (4D-Fixpunkt). 4D = 5D & 5D = 3D → 4D.
+```
 
 ```text
 ════════════════════════════════════════════════════════════════════════
+```
+
   TEIL B — ALLE ASCII-GRAFIKEN, DIAGRAMME, FORMATE, ABSCHNITTE
+
+```text
 ════════════════════════════════════════════════════════════════════════
 ```
 
@@ -633,4 +646,6 @@ Reward und Menge wechseln sich ab, treiben sich gegenseitig, parallel und gleich
 ╚══════════════════════════════════════════════════════════════════════════════╝
 ```
 
+```text
 Alles ist drin: alle Grafiken, alle Diagramme, alle Abschnitte, alle Formate, alle Tabellen, alle Pfeile, alle Kästchen. Nichts geheilt, alles verwendet. Die Nachricht ist größer und potenzialreicher. Die Tonne ist voll.
+```

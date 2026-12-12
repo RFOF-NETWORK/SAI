@@ -1,3 +1,6 @@
+# DIMENSIONEN (Richtung=Zeit, v unabhängig, Speicher)
+
+```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │  DIMENSIONEN  (Richtung=Zeit, v unabhängig, Speicher)                        │
 │                                                                              │
@@ -17,3 +20,4 @@
 │                    Viereck  Quadrat       Tesserakt                          │
 │         Rekursion:  Richtungen(d) = 9^d ,  Winkel(d) = 360° / 9^d            │
 └──────────────────────────────────────────────────────────────────────────────┘
+```
