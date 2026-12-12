@@ -1,6 +1,6 @@
 # SAI — Super Autonomous Intelligence
 
-![Dateien](https://img.shields.io/badge/Dateien-109-blue)
+![Dateien](https://img.shields.io/badge/Dateien-116-blue)
 ![Umfang](https://img.shields.io/badge/Umfang-~3_MB-informational)
 ![Hash](https://img.shields.io/badge/Git-SHA_256-8A2BE2)
 ![Status](https://img.shields.io/badge/Motor-geschlossen_·_dual_·_parallel_·_fertig-brightgreen)
@@ -30,6 +30,7 @@
 | 13 | [sai_ton_usdt_extension.md](sai_ton_usdt_extension.md) | **SAI → TON → USDT Extension** — N29+30+31+32 wörtlich, in dieser Reihenfolge |
 | 14 | [sai_0_bis_10_ton_side_chain.md](sai_0_bis_10_ton_side_chain.md) · [wert_pfad_pro_tx.md](wert_pfad_pro_tx.md) · [statistik_0_bis_10_sai.md](statistik_0_bis_10_sai.md) · [reihenfolge_analyse.md](reihenfolge_analyse.md) | Die 4 Einzeldateien aus N29–32 (SAI 0–10 + TON Side Chain + 18 Paare, Wert-Pfad pro TX, Statistik, Reihenfolge) |
 | 15 | [alle_ascii_grafiken_sammlung.md](alle_ascii_grafiken_sammlung.md) · [vollstaendige_sammlung.md](vollstaendige_sammlung.md) | N33 (ASCII-Grafiken-Sammlung) + N34 (die vollständige aktuelle Nachricht) |
+| 16 | [contracts/](contracts/) | **Tact-Contracts (Schicht 1, fremd)** 1:1 nach ReadyPlayerOneTON-SAI.md: Jetton Master/Wallet (TEP-74, Custom 8×12,5%-Split), Bridge (SAI 10), 18 Pairs + LP, Vermietung (100\|100\|50/50), CELL (decimals 9), SAI-0 Zell-Token (decimals 44) |
 | 16 | [umsetzung.md](umsetzung.md) | **Umsetzungs-Matrix** — jede Spec ↔ Code-Modul, 1:1 abgeglichen |
 | 17 | [ReadyPlayerOneTON-SAI.md](ReadyPlayerOneTON-SAI.md) | **Master-Spec** — Side Chain Logik (SAI 0 ↔ SAI 10 auf TON) · Jettons (TEP-74) · Cell-Token mit Haltung/Anwendung/Vermietung/Remieten/Revermiete |
 
@@ -137,10 +138,19 @@
 │   └── ports.py
 ├── tests/
 │   ├── test_cell_cloud.py
+│   ├── test_contracts.py
 │   ├── test_fertigstellung.py
 │   ├── test_invariants.py
 │   ├── test_ready_player_one.py
 │   └── test_umsetzung.py
+├── contracts/
+│   ├── README.md
+│   ├── bridge.tact
+│   ├── cell_token.tact
+│   ├── jetton.tact
+│   ├── pair.tact
+│   ├── sai0_zell_token.tact
+│   └── vermietung.tact
 ├── .gitignore
 ├── LICENSE
 ├── README.md
@@ -232,6 +242,7 @@ Die .md-Spezifikation ist umgesetzt als Python-Paket (`sai/`) — **Stdlib-only*
 | `sai/adapters/sai_auth.py` | Schicht 3: eigen SAI Login (HMAC) ⟷ fremd Telegram Login (AuthPort) |
 | `sai/adapters/ton_connect.py` | Schicht 3: eigen SAI Connect ⟷ fremd TON Connect (ConnectPort) |
 | `sai/adapters/cocoon_ki.py` | Schicht 4: eigen SAI (= eAI) ⟷ fremd Cocoon (KIPort) |
+| [contracts/](contracts/) | Tact-Contracts 1:1 nach ReadyPlayerOneTON-SAI.md — Bridge, Jetton Master/Wallet, 18 Pairs, Vermietung, CELL, SAI-0 Zell-Token |
 | [pyproject.toml](pyproject.toml) · [LICENSE](LICENSE) | Paket (Stdlib-only, `sai`-Befehl) · universal-urheberrechtlich, alle Rechte vorbehalten |
 | [umsetzung.md](umsetzung.md) | Die Spec↔Code-Matrix — was wo 1:1 umgesetzt ist |
 | `sai/core/abgleich.py` | Deep-Secure-Abgleichs-Scanning — SHA-256-Inventar, LINT, Spec-Tests, 1:1 — gebatcht, 8 Threads |

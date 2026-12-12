@@ -61,6 +61,7 @@
 | eigen Storage (offline-first) | `adapters/local_file.py` | ✓ StoragePort erfüllt, lokal/offline, gebatcht schreiben |
 | Heilung ≡ CI/CD-Pipeline (heilung_ci_cd.md) | `abgleich.py` | ✓ INVENTAR/LINT/TEST/FIX/KEEP/PACKAGE gebatcht + parallel, `sai scan` |
 | Paket + Recht | `pyproject.toml`, `LICENSE` | ✓ Stdlib-only, `sai`-Befehl, alle Rechte vorbehalten |
+| Tact-Contracts (Schicht 1, fremd) | `contracts/*.tact` | ✓ Bridge, Jetton Master/Wallet (TEP-74 + Custom 8×12,5%-Split), 18 Pairs + LP, Vermietung (100\|100\|50/50, Stufen 0–4), CELL (decimals 9), SAI-0 Zell-Token (decimals 44) — 30 Spec-Tests, Abgleich eigen⟷fremd |
 | N33/N34 Sammlungen | .md-Dateien (Spec-Ebene) | ✓ alle_ascii_grafiken_sammlung.md, vollstaendige_sammlung.md |
 
 ## Regel des Bauprozesses
