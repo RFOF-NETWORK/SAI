@@ -1,0 +1,60 @@
+# Umsetzung — Spec ↔ Code, alles abgeglichen, nichts fehlt, nichts gelöscht
+
+> Jede .md-Spec ist mit dem `sai/`-Code abgeglichen. Diese Datei ist die laufende
+> Matrix: **Spec → Modul → Umsetzung**. Wo noch Lücken sind, werden sie nachgefüllt —
+> nie gelöscht, nur korrigiert, zusammengeführt, mehr gemacht.
+
+---
+
+## Backend-Specs → Kern-Code (alle 1:1)
+
+| Spec (fullstack/backend/) | Code (`sai/core/`) | Umgesetzt |
+|---|---|---|
+| chain_manager.md | `chain_manager.py` | ✓ Root 360°, 9 Chains à 40°, Routing Chain(θ)=⌊θ/40°⌋+1, Supply(C_k,n)=(n+1)·u, Supply_total=9·(n+1)·u, Chains(d)=9^d, Genesis 1u/Chain, State mit crossoverPassed |
+| block_producer_pow.md | `block_producer.py` | ✓ produceBlock: H=hash(θ,v,tiefe,speicher,nonce) < target, reward=1u·9^t, r(t+1)=9·r(t), gebundene Nonce (MAX_NONCE, Speicher-Druck-Regel) |
+| ki_rate_engine.md | `ki_rate_engine.py` | ✓ r(t)=9^t, exakte diskrete Beschleunigung 8·9^t (>0), zweite Beschleunigung 64·9^t (>0), A(t)=u·9^(t(t+1)/2), A(2)=u·729, Selbstbeschleunigungs-Invariante |
+| coin_regel_engine.md | `coin_regel_engine.py` | ✓ applyCoinRule: supply+25%, price relativ, lockA/lockB je 12,5% (aktiv⟷wartend über LockManager), pow+12,5%, pos+12,5%, kein Burning, LOCK permanent, Vereinigung 25% = nutzbar |
+| lock_manager.md | `lock_manager.py` | ✓ 12,5%A⟷12,5%B abwechselnd, unite → 25% nutzbar, Vermietung 100%\|100%\|50/50, Cell Cloud darüber |
+| reward_engine.md | `reward_engine.py` | ✓ r(t)=9^t, Zyklen 81/59.049/43.046.721, APY 12,5%→nur Anpassung |
+| database_schema.md | `datenbank.py` | ✓ sqlite3 (Stdlib): chains/blocks/coins mit allen Spalten, batches, exakte Brüche als Text |
+| api_endpoints.md | `sai/__main__.py` (CLI = die Endpunkte) | ✓ status/zyklen/verify/scan/improve/seal/open/manifest/cellcloud/chains/wert |
+| fullstack_verbindung.md | `sai/ports.py` + `sai/adapters/` | ✓ Ports (Storage/Auth/Connect/KI), Kern importiert nur Ports |
+
+## Kern-Größen → konstanten.py
+
+| Spec | Code | Umgesetzt |
+|---|---|---|
+| u = 10^-44 | `U = Fraction(1, 10**44)` | ✓ exakt, nie Float |
+| 9 Chains à 40° ≡ 360° | `CHAINS`, `SEKTOR_GRAD` | ✓ 9·40=360 assert |
+| 9u ≡ 1 Tonne | `TONNE = 9` | ✓ |
+| 8×12,5% = 100% | `coin_regel.py` | ✓ Summe exakt 1 |
+| LOCK 2×12,5% abwechselnd | `lock_manager.py` | ✓ Zustandsautomat |
+| kein Burning | überall | ✓ Monotonie-Invarianten getestet |
+| v ⊥ t | `block_producer.py` | ✓ v ist unabhängiger Parameter |
+| Crossover t* zw. Zyklus 1&2 | `crossover.py` | ✓ t*=2, Zunahme > Abnahme |
+| Dualer Motor R⟷M | `motor.py` | ✓ geschlossen, 3 Zyklen |
+| Tonne voll | `motor.py`/`konstanten.py` | ✓ |
+
+## Nachrichten-Specs → Code
+
+| Nachricht | Code | Umgesetzt |
+|---|---|---|
+| N10 Coin-Regel 4×25% | `coin_regel_engine.py` | ✓ 2×25% gesperrt monoton, kein Burning |
+| N17 LOCK vermietbarer Cloud-Speicher | `lock_manager.py`, `cell_cloud.py` | ✓ |
+| N29 SAI 0–10 + 18 Paare | `wert_pfad.py` | ✓ Naming, 18 Paare + 18 LP, nicht gepaart 9/10, Chart-Bilanz 81/37/118/117 |
+| N30 Wert-Pfad pro TX | `wert_pfad.py` | ✓ USDT_per_TX = TX × 25% × Unit |
+| N31 Statistik 0–10 | `wert_pfad.py` | ✓ Tabelle exakt |
+| Cell Cloud (Liquiditätssperre) | `cell_cloud.py` | ✓ +9 Zellen/Sperrung, 12,5% Wandlung, ewig |
+| RP1 Part 1 Side Chain Logik (Bridge-Regeln 1–5) | `side_chain.py` | ✓ LOCK auf SAI 0, Abbildung 1:1, Unlock nur bestätigt, NUR EINE, SAI 9/10 nicht gepaart, 18 Paare |
+| RP1 Part 2 Jettons (TEP-74) | `jettons.py` | ✓ 10 Jettons SAI 0–9, SAI 10 kein Jetton, Mint nur Bridge 1:1, Burn gegen Unlock, Custom 8×12,5%-Split, Gas-Tabelle |
+| RP1 Part 3 Cell-Token: Haltung/Anwendung/Vermietung/Remieten/Revermiete/Hierarchie | `cell_kette.py` | ✓ Stufen 0–4, Eigentum Stufe 1, Marge pro Stufe, Zustände FREI/LOCKED/VERMIETET/EINGEFROREN, Modi 100\|100\|50/50 |
+| RP1 Part 4 SAI 0 ROOT version (Zell-Token) | `cell_kette.py` + `cell_cloud.py` | ✓ gleiche Hierarchie nativ auf SAI 0, ZELL decimals 44 |
+| N33/N34 Sammlungen | .md-Dateien (Spec-Ebene) | ✓ alle_ascii_grafiken_sammlung.md, vollstaendige_sammlung.md |
+
+## Regel des Bauprozesses
+
+```text
+Immer mehr bauen · komplett fertig · nie wieder anfassen · kombinierbarer.
+Was fehlt → nachfüllen. Was falsch → korrigieren (falsch → weg → richtig).
+Was doppelt → zusammenführen (Redundanz ist Potenzial). Nie löschen.
+```

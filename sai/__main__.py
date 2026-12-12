@@ -11,6 +11,7 @@
 
 import argparse
 import sys
+from fractions import Fraction
 
 from sai import __version__
 from sai.core import (
@@ -31,6 +32,20 @@ from sai.core import coin_regel as cr
 from sai.core import abgleich as ab
 from sai.core import vault as vt
 from sai.core.cell_cloud import CellCloudEngine, ZELLEN_PRO_SPERRUNG, WANDLUNG
+from sai.core.chain_manager import ChainManager
+from sai.core.block_producer import produziere_block
+from sai.core.ki_rate_engine import beschleunigung, supply_chain_a
+from sai.core.coin_regel_engine import Coin, apply_coin_rule
+from sai.core.wert_pfad import usdt_per_tx, statistik_0_bis_10, paare, chart_bilanz
+from sai.core.datenbank import SaiDatenbank
+from sai.core.side_chain import (
+    BLEIBT_AUF_SAI_0,
+    GEHT_UEBER_SAI_10,
+    NUR_EINE_SIDE_CHAIN,
+    Bridge,
+)
+from sai.core.jettons import CUSTOM_SPLIT, GAS_TABELLE, jettons_bauen, lp_jettons
+from sai.core.cell_kette import MAX_STUFE, CellKette
 
 
 def cmd_status(_args) -> int:
@@ -132,6 +147,90 @@ def cmd_cellcloud(args) -> int:
     return 0
 
 
+def cmd_chains(args) -> int:
+    cm = ChainManager()
+    print("Chain-Manager — Root 360° + 9 Chains à 40°")
+    for k in range(1, CHAINS + 1):
+        c = cm.chains[k]
+        print(f"  Chain {k}: Sektor {c.sektor_start}°–{c.sektor_ende}° · Genesis {c.genesis}u · Supply(C_{k},0) = (0+1)·u")
+    print(f"  Routing: Chain(θ) = ⌊θ/40°⌋+1 · θ=175° → Chain {cm.route(Fraction(175))}")
+    print(f"  Supply_total(4) = 9·(4+1)·u = {cm.supply_total(4)}u · Chains(2) = {cm.chains_rekursion(2)}")
+    block = produziere_block(1, 2, "1.0", 1, "zelle")
+    print(f"  PoW-Block: Chain {block['chain']} · r(2)={block['rate']} · reward=1u·9²=81u · nonce={block['nonce']}")
+    print(f"  KI-Rate: r(3)·Beschleunigung = 8·9³ = {beschleunigung(3)} · A(2) = u·729")
+    coin = Coin()
+    lock = LockManager()
+    apply_coin_rule(coin, Fraction(1000), lock)
+    print(f"  applyCoinRule(1000): supply+250 · lockA+125(aktiv {lock.aktiv} vorher) · pow+125 · pos+125 — kein Burning")
+    db = SaiDatenbank()
+    db.chains_anlegen([(k, (k - 1) * 40, k * 40) for k in range(1, 10)])
+    block["chain"] = 1
+    db.block_speichern(block)
+    print(f"  Datenbank: chains={db.zaehle('chains')} · blocks={db.zaehle('blocks')} (sqlite3, Stdlib)")
+    return 0
+
+
+def cmd_wert(_args) -> int:
+    print("Wert-Pfad SAI → USDT — pro Transaktion")
+    print(f"  USDT_per_TX = TX_SAI × 25% × USDT_per_Lock_Unit")
+    print(f"  Beispiel: 1.000 SAI × 25% × 0,50 = {usdt_per_tx(Fraction(1000), Fraction(1, 2))} USDT")
+    t = statistik_0_bis_10()
+    print("  Statistik 0–10 SAI (LOCK 25% | USDT@0,50 | @1,00 | @2,00):")
+    for zeile in t:
+        print(f"    {zeile['tx_sai']:>3} SAI → {zeile['lock']} | {zeile['usdt@0,50']} | {zeile['usdt@1,00']} | {zeile['usdt@2,00']}")
+    p = paare()
+    print(f"  Paare: {len(p['neue_paare'])} neu + {len(p['lp_token'])} LP · nicht gepaart: {', '.join(p['nicht_gepaart'])} · alt: {p['alte_paare']} Paare")
+    b = chart_bilanz()
+    print(f"  Chart-Bilanz: ALT {b['alt']['total']} · NEU {b['neu']['total']} · TOTAL {b['total']['total']} (ohne SAI-0-Single: {b['ohne_sai0_single']})")
+    return 0
+
+
+def cmd_bridge(_args) -> int:
+    b = Bridge()
+    print("Side-Chain-Logik — SAI 0 ⟷ SAI 10 (ReadyPlayerOneTON-SAI.md, Part 1)")
+    print(f"  Side Chains: {NUR_EINE_SIDE_CHAIN} (SAI 10) · Wahrheit bleibt SAI 0")
+    b.bridge_out(1, Fraction(100))
+    b.bridge_out(2, Fraction(50))
+    print(f"  bridge_out: SAI 1 LOCK 100u → Abbild SAI 1' · SAI 2 LOCK 50u → SAI 2'")
+    print(f"  locked_gesamt={b.locked_gesamt()}u · abbildung_gesamt={b.abbildung_gesamt()}u · treu={b.ist_abbildung_treu()}")
+    b.bridge_in(1, Fraction(100))
+    print(f"  bridge_in: Rückweg bestätigt → UNLOCK SAI 1 · locked(SAI 1)={b.locks(1)} · kein Burning")
+    print(f"  Paare: {len(b.paare_neu())} neu (nur SAI 0–8 × USDT/GRAM) · nicht gepaart: {b.nicht_gepaart()}")
+    print(f"  Bleibt auf SAI 0: {len(BLEIBT_AUF_SAI_0)} Dinge · Geht über SAI 10: {len(GEHT_UEBER_SAI_10)} Dinge")
+    return 0
+
+
+def cmd_jettons(_args) -> int:
+    jettons = jettons_bauen()
+    print("SAI Jettons auf TON (TEP-74) — ReadyPlayerOneTON-SAI.md, Part 2")
+    for j in jettons:
+        meta = j.metadata()
+        print(f"  {meta['name']:<6} symbol={meta['symbol']:<5} decimals={meta['decimals']} · Master 1× + N Wallets")
+    print(f"  SAI 10: KEIN Jetton — Menge von Bridge-Contracts (Bridge + 18 Pairs + Vault)")
+    print(f"  Mint: nur durch Bridge, 1:1 nach Lock auf SAI 0 · Burn: nur durch User, gegen Unlock")
+    lps = lp_jettons()
+    print(f"  LP-Jettons: {len(lps)} · Custom-Transfer-Split: {len(CUSTOM_SPLIT)} Nachrichten (25+25+12,5+12,5+25)")
+    print("  Gas (TEIL H1): " + "; ".join(f"{n} {a}–{b} GRAM" for n, a, b in GAS_TABELLE[:4]) + " …")
+    return 0
+
+
+def cmd_kette(_args) -> int:
+    k = CellKette("DU", storage_fee_pro_tag=Fraction(10))
+    print("Cell-Kette — Haltung · Anwendung · Vermietung · Remieten · Revermiete (Part 3/4)")
+    print(f"  Max. {MAX_STUFE} Stufen (0–4) · Eigentum bleibt Stufe 1 · Nutzungsrecht wandert nach unten")
+    k.vermieten("Mieter", Fraction(100), Fraction(30))
+    k.remieten("Sub", Fraction(150), Fraction(20))
+    k.revermiete("SubSub", Fraction(200), Fraction(10))
+    for z in k.wer_bekommt_was():
+        eig = "JA" if z["eigentum"] else "NEIN"
+        nutzung = " (Nutzung)" if z["nutzung"] else ""
+        print(f"  Stufe {z['stufe']} {z['rolle']:<15} Eigentum {eig} · netto {z['netto']} GRAM{nutzung}")
+    k.mietende()
+    print(f"  Nach Mietvertrag: Cell zurück zu {k.eigentuemer} · Zustand {k.zelle.zustand} · LOCK permanent · kein Burning")
+    print(f"  Vermietungs-Modi: {k.vermietungs_modus(1)} | {k.vermietungs_modus(2)} | {k.vermietungs_modus(3)}")
+    return 0
+
+
 def cmd_manifest(_args) -> int:
     anzahl = ab.schreibe_manifest(".")
     print(f"✓ 1:1-Manifest geschrieben: {anzahl} Datei(en) in gesendet/MANIFEST.sha256")
@@ -171,6 +270,12 @@ def main(argv=None) -> int:
     p_cell.add_argument("--sperrungen", type=int, default=3)
     p_cell.add_argument("--mieten", type=int, default=6)
     p_cell.set_defaults(func=cmd_cellcloud)
+
+    unter.add_parser("chains", help="Chain-Manager + PoW + KI-Rate + Coin-Regel + DB (1:1 Backend-Specs)").set_defaults(func=cmd_chains)
+    unter.add_parser("wert", help="Wert-Pfad SAI→USDT + Statistik 0–10 + Paare + Chart-Bilanz").set_defaults(func=cmd_wert)
+    unter.add_parser("bridge", help="Side-Chain-Logik SAI 0 ⟷ SAI 10 (Bridge-Regeln 1–5)").set_defaults(func=cmd_bridge)
+    unter.add_parser("jettons", help="SAI Jettons auf TON (TEP-74): 10 Jettons + 18 LP + Gas").set_defaults(func=cmd_jettons)
+    unter.add_parser("kette", help="Cell-Kette: Vermietung · Remieten · Revermiete (Stufen 0–4)").set_defaults(func=cmd_kette)
 
     args = parser.parse_args(argv)
     return args.func(args)
