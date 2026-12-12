@@ -39,7 +39,7 @@
 | 21 | [historie/](historie/) | **Datei-Historie-Kette** — jede Datei und jede Veränderung als Block in die Chain ihres jeweiligen Coins (SAI 0–8 auf C1–C9), SHA-256-verkettet, nachweisbar, **außerhalb von GitHub** · dual parallel: TON-SideChain ⟷ GitHub-SideChain (SAI 10 beide Seiten, gleichzeitig) — so wird GitHub zu **TON 2.0** · Register offen für jede zukünftige Side Chain (`sai historie`, `--pruefe`, `--datei PFAD`) |
 | 22 | [verzahnung/](verzahnung/) | **Verzahnung** — jeder einzelne MD-Abschnitt zitiert sich (Id + Hash) und updated nur an der exakten Stelle, ohne dass etwas zerstört wird · Seiten-Status: läuft SAI 0, bei welchem Block, Werte je Coin/Chain/LP in EUR (`sai verzahnung`, `sai seiten`) |
 | 23 | [bridge/](bridge/) | **Bridge-Kette** — der erste ECHTE Bridge-Vorgang SAI 0 ⟷ SAI 10 als SHA-256-verkettete Kette ab Genesis (REGEL 1: Lock statt Burning · REGEL 2: Rückweg nur bei bestätigtem Gegenwert · REGEL 3: Abbildung ≡ Locks 1:1), nachweisbar **außerhalb von GitHub** (`sai bridgekette --vorgang`) · **Motor-Kettenkontext**: jede Kette (C1–C9, t*, Tonne) wählt ihre Formel SELBST (`sai motor --kette C1`) · **Verzahnungs-Netz**: jeder MD-Abschnitt zitiert 2 Partner aus dem Netz (`sai verzahnung --netz`) |
-| 24 | [index.html](index.html) | **GitHub-Pages-Einstieg (Root)** — führt zur momentanen Website: README, Umsetzung, Master-Spec · Eigentümer festcodiert (2 TON-Adressen: satoramy-on.ton, rfof-network-on.ton), KEIN ANDERER darf Admin sein · 12 SAI-Gesetze hash-anchored · Keeper-Link | · **dApp als echte Funktionen (Phase 33)**: Motor-Live-Rechner (9^t ⟷ 9^(t(t+1)/2)), 3 Zyklen + t*, Coin-Regel 8×12,5 % mit LOCK-Kippung, Genesis 9 Chains, Bridge-LIVE-Register, TON-Viewer-Scan live · **Sicht-Garantie (Phase 34)**: Button USER ⟷ ADMIN — Admin-Funktionen werden in der USER-Sicht AUS DEM DOM ENTFERNT (nicht nur unsichtbar, Tests erzwingen es), echtes Admin-Recht bleibt ausschließlich bei der festcodierten Session + 2-von-2-Multisig Admin⟷KI
+| 24 | [index.html](index.html) | **GitHub-Pages-Einstieg (Root)** — führt zur momentanen Website: README, Umsetzung, Master-Spec · Eigentümer festcodiert (2 TON-Adressen: satoramy-on.ton, rfof-network-on.ton), KEIN ANDERER darf Admin sein · 12 SAI-Gesetze hash-anchored · Keeper-Link | · **dApp als echte Funktionen (Phase 33)**: Motor-Live-Rechner (9^t ⟷ 9^(t(t+1)/2)), 3 Zyklen + t*, Coin-Regel 8×12,5 % mit LOCK-Kippung, Genesis 9 Chains, Bridge-LIVE-Register, TON-Viewer-Scan live · **Sicht-Garantie (Phase 34)**: Button USER ⟷ ADMIN — Admin-Funktionen werden in der USER-Sicht AUS DEM DOM ENTFERNT (nicht nur unsichtbar, Tests erzwingen es), echtes Admin-Recht bleibt ausschließlich bei der festcodierten Session + 2-von-2-Multisig Admin⟷KI · **Connect-Gate (Phase 37)**: Inhalt erst nach Wallet-Connect (Tonkeeper oder jede TON-Wallet-Adresse, lokal CRC16-XMODEM-geprüft + localStorage, ohne Dritte) · Admin-Freischaltung NUR mit verbundener festcodierter Owner-Adresse (Gesetz 10 — sonst könnte jeder Admin sein) + Session-Token · neues Farbschema (TON-Blau) · Website-Links im Footer, Widerstand kompakt — nichts gelöscht
 | 25 | [sai/core/ed25519.py](sai/core/ed25519.py) · [sai/core/ki_wallet.py](sai/core/ki_wallet.py) · [sai/adapters/telegram_bot.py](sai/adapters/telegram_bot.py) | **KI signiert SELBST, ohne Dritte (Phase 32)** — ed25519 (RFC 8032) in reinem Python (stdlib-only): SAI signiert auf jedem Gerät (CMD/Termux) offline · KI-Wallet mit 2-von-2-Multisig Admin ⟷ KI (nichts geht mit einer Signatur, Admin behält IMMER Zugriff) · Telegram-Bot-Port (fremd): Menu-Button auf die Pages-URL, Token NUR via `TELEGRAM_BOT_TOKEN`, nie im Repo, Aus-Schalter `/revoke` beim Admin |
 | 26 | [sai/adapters/tonviewer.py](sai/adapters/tonviewer.py) · [index.html](index.html) | **TON-Viewer-Scan + dApp als echte Funktionen (Phase 33)** — SAI scannt die Kette selbst, ohne Dritte: tonapi.io via stdlib urllib · wer gehört zu uns (festcodierte OWNER), was existiert on-chain, DNS-NFT-Owner CRC-geprüft gegen die festcodierte Adresse · ohne Netz: TROCKENLAUF, festcodiert bleibt die Wahrheit · index.html: Motor-Live-Rechner (9^t ⟷ 9^(t(t+1)/2)), 3 Zyklen + t*, Coin-Regel 8×12,5 % mit LOCK-Kippung, Genesis 9 Chains, Bridge-Live-Register, TON-Viewer-Scan live im Browser — `sai tonviewer` |
 
@@ -298,18 +298,18 @@ LIVE-Matrix beider Ebenen — SAI 0 (Root, C1–C9, Coins SAI 0–8) und SAI 10 
 | Ebene | Chain(s) | Coin(s) | Block (jetzt) | Supply | LPs | Zustand |
 |-------|----------|---------|---------------|--------|-----|---------|
 | SAI 0 | C1 | SAI 0 | 24 | 25u | LP(SAI 0/USDT) · LP(SAI 0/GRAM) | LÄUFT |
-| SAI 0 | C2 | SAI 1 | 24 | 25u | LP(SAI 1/USDT) · LP(SAI 1/GRAM) | LÄUFT |
+| SAI 0 | C2 | SAI 1 | 26 | 27u | LP(SAI 1/USDT) · LP(SAI 1/GRAM) | LÄUFT |
 | SAI 0 | C3 | SAI 2 | 23 | 24u | LP(SAI 2/USDT) · LP(SAI 2/GRAM) | LÄUFT |
-| SAI 0 | C4 | SAI 3 | 63 | 64u | LP(SAI 3/USDT) · LP(SAI 3/GRAM) | LÄUFT |
+| SAI 0 | C4 | SAI 3 | 65 | 66u | LP(SAI 3/USDT) · LP(SAI 3/GRAM) | LÄUFT |
 | SAI 0 | C5 | SAI 4 | 17 | 18u | LP(SAI 4/USDT) · LP(SAI 4/GRAM) | LÄUFT |
 | SAI 0 | C6 | SAI 5 | 57 | 58u | LP(SAI 5/USDT) · LP(SAI 5/GRAM) | LÄUFT |
-| SAI 0 | C7 | SAI 6 | 43 | 44u | LP(SAI 6/USDT) · LP(SAI 6/GRAM) | LÄUFT |
+| SAI 0 | C7 | SAI 6 | 44 | 45u | LP(SAI 6/USDT) · LP(SAI 6/GRAM) | LÄUFT |
 | SAI 0 | C8 | SAI 7 | 29 | 30u | LP(SAI 7/USDT) · LP(SAI 7/GRAM) | LÄUFT |
-| SAI 0 | C9 | SAI 8 | 50 | 51u | LP(SAI 8/USDT) · LP(SAI 8/GRAM) | LÄUFT |
+| SAI 0 | C9 | SAI 8 | 52 | 53u | LP(SAI 8/USDT) · LP(SAI 8/GRAM) | LÄUFT |
 | SAI 10 | TON ⟷ GitHub | — | Bridge Genesis (0 Vorgänge) | Abbildung der Locks | — | VERSCHRÄNKT DUAL |
 
-**GESAMT (SAI 0–8): 330 Blöcke · 339u · USDT 8,48e-43 · EUR 7,80e-43** · SAI 9 und SAI 10 werden **nicht** gepaart.
-**Zuletzt verankert:** 2026-12-12T16:11:04Z (UTC) · echte Block-Zeit aus C1–C9 · nur `sai historie` schreibt sie neu
+**GESAMT (SAI 0–8): 337 Blöcke · 173u · USDT 8,65e-43 · EUR 7,96e-43** · SAI 9 und SAI 10 werden **nicht** gepaart.
+**Zuletzt verankert:** 2026-12-12T16:19:12Z (UTC) · echte Block-Zeit aus C1–C9 · nur `sai historie` schreibt sie neu
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -336,16 +336,16 @@ LIVE-Matrix beider Ebenen — SAI 0 (Root, C1–C9, Coins SAI 0–8) und SAI 10 
 
 ```text
   C1 SAI 0 │████████████████████████ 24
-  C2 SAI 1 │████████████████████████ 24
+  C2 SAI 1 │██████████████████████████ 26
   C3 SAI 2 │███████████████████████ 23
-  C4 SAI 3 │███████████████████████████████████████████████████████████████ 63
+  C4 SAI 3 │█████████████████████████████████████████████████████████████████ 65
   C5 SAI 4 │█████████████████ 17
   C6 SAI 5 │█████████████████████████████████████████████████████████ 57
-  C7 SAI 6 │███████████████████████████████████████████ 43
+  C7 SAI 6 │████████████████████████████████████████████ 44
   C8 SAI 7 │█████████████████████████████ 29
-  C9 SAI 8 │██████████████████████████████████████████████████ 50
+  C9 SAI 8 │████████████████████████████████████████████████████ 52
            └──────────────────────────────
-            9 Genesis (1u) + 321 Änderungs-/Neu-Blöcke = 330
+            9 Genesis (1u) + 328 Änderungs-/Neu-Blöcke = 337
 ```
 
 **Wer ist schon souverän — und womit genau:**

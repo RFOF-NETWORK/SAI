@@ -54,5 +54,62 @@ class SichtGarantieTest(unittest.TestCase):
             self.assertIn(funktion, self.html)
 
 
+class ConnectGateTest(unittest.TestCase):
+    """Phase 37 — Inhalt erst nach Wallet-Connect (lokal, CRC, ohne Dritte)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = INDEX.read_text(encoding="utf-8")
+        cls.skript = re.search(r"<script>(.*)</script>", cls.html, re.S).group(1)
+
+    def test_gate_vorhanden_app_gesperrt(self):
+        self.assertIn('id="gate"', self.html)
+        self.assertIn('id="app" hidden', self.html)
+        self.assertIn('id="gateAdresse"', self.html)
+        self.assertIn('id="gateVerbinden"', self.html)
+
+    def test_verbindung_lokal_ohne_dritte(self):
+        self.assertIn('SPEICHER_SCHLUESSEL = "sai_wallet"', self.skript)
+        self.assertIn("localStorage.setItem(SPEICHER_SCHLUESSEL", self.skript)
+        self.assertIn("CRC16-XMODEM", self.skript)
+        self.assertIn("funktion startLive", self.skript.replace("function startLive", "funktion startLive"))
+        self.assertIn("startLive();", self.skript)
+
+    def test_admin_nur_mit_owner_adresse(self):
+        self.assertIn("istOwnerAdresse", self.skript)
+        self.assertIn("KEIN ANDERER darf Admin sein", self.skript)
+        reihenfolge_admin = self.skript.index("istOwnerAdresse(verbundeneAdresse)")
+        reihenfolge_token = self.skript.index("/^[0-9a-f]{64}$/.test(t)")
+        self.assertLess(reihenfolge_admin, reihenfolge_token)
+
+    def test_admin_rollen_getrennt(self):
+        self.assertIn('rolle: "admin"', self.skript)
+        self.assertIn('rolle: "ki"', self.skript)
+        self.assertIn('rolle: "ki_jetton"', self.skript)
+        self.assertIn('o.rolle === "admin"', self.skript)
+
+    def test_ki_adressen_festcodiert(self):
+        self.assertIn("UQBg9Q1kUBfe5pRgguB5M2XzCSxwaZ0nIXRcovleeh-QSv27", self.html)
+        self.assertIn("0:b0bf4d2a1d74d079c07c03bab43422920071fb587cffeda40288f8cfad091cdb", self.html)
+
+    def test_spam_anker_in_dapp(self):
+        self.assertIn("0:077f69b0", self.skript)
+        self.assertIn("spamPruefe", self.skript)
+        self.assertIn("coneticnews-on-telegram7.ton", self.skript)
+
+    def test_websites_nur_im_footer_kein_abschnitt_mehr(self):
+        self.assertNotIn("Momentane Website(s)", self.html)
+        self.assertIn('<a href="README.md">README.md</a>', self.html)
+        self.assertIn('<a href="ReadyPlayerOneTON-SAI.md">ReadyPlayerOneTON-SAI.md</a>', self.html)
+
+    def test_widerstand_bleibt_erhalten(self):
+        self.assertIn("app.keeperwallet.com/r/TB8UBJJH", self.html)
+
+    def test_nichts_geloescht_heilung(self):
+        for anker in ("motorT", "coinBalken", "genesisKetten", "bridgeBloecke", "tvErgebnis",
+                      "gesetz_1_u", "gesetz_10_admin", "gesetz_12_motor", "TB8UBJJH"):
+            self.assertIn(anker, self.html)
+
+
 if __name__ == "__main__":
     unittest.main()

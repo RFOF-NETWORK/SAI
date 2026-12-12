@@ -5,61 +5,86 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SAI — Super Autonomous Intelligence | dApp · Eigentümer · Admin · Gesetze</title>
 <style>
-  :root { --bg: #0b0e14; --fg: #e6e6e6; --muted: #9aa4b2; --akzent: #2ee6a8; --akzent2: #7ab8ff; --warn: #ffb347; --linie: #1d2430; --karte: #121826; }
+  :root { --bg: #0a0d13; --fg: #e8eef7; --muted: #8fa0b8; --akzent: #0098ea; --akzent2: #37d9b3; --warn: #ffb347; --linie: #1e2a3d; --karte: #101724; --tiefe: #0a101c; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--fg); font-family: "SF Mono", Consolas, "Courier New", monospace; line-height: 1.6; }
+  body { margin: 0; background: radial-gradient(1100px 520px at 50% -220px, #0d2036 0%, var(--bg) 60%) fixed, var(--bg); color: var(--fg); font-family: "SF Mono", Consolas, "Courier New", monospace; line-height: 1.6; }
   .wrap { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem; }
   header { border-bottom: 1px solid var(--linie); padding-bottom: 1rem; margin-bottom: 2rem; }
-  h1 { margin: 0 0 .25rem 0; font-size: 1.6rem; color: var(--akzent); letter-spacing: .5px; }
+  h1, .gateKarte h1 { margin: 0 0 .25rem 0; font-size: 1.6rem; letter-spacing: .5px; background: linear-gradient(90deg, var(--akzent), var(--akzent2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--akzent); }
   .unter { color: var(--muted); font-size: .9rem; }
-  section { background: var(--karte); border: 1px solid var(--linie); border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
-  h2 { margin: 0 0 .75rem 0; font-size: 1.05rem; color: var(--akzent); }
-  code, .adresse { background: #0a0f1a; border: 1px solid var(--linie); border-radius: 6px; padding: .15rem .45rem; font-size: .85rem; word-break: break-all; }
+  section { background: linear-gradient(180deg, rgba(0,152,234,.04), rgba(0,0,0,0) 40%), var(--karte); border: 1px solid var(--linie); border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+  h2 { margin: 0 0 .75rem 0; font-size: 1.05rem; color: var(--akzent); border-left: 3px solid var(--akzent); padding-left: .6rem; }
+  code, .adresse { background: var(--tiefe); border: 1px solid var(--linie); border-radius: 6px; padding: .15rem .45rem; font-size: .85rem; word-break: break-all; }
   ul { margin: .5rem 0; padding-left: 1.25rem; }
   li { margin: .3rem 0; }
   a { color: var(--akzent); text-decoration: none; border-bottom: 1px dotted var(--akzent); }
-  a:hover { border-bottom-style: solid; }
+  a:hover { border-bottom-style: solid; color: var(--akzent2); border-bottom-color: var(--akzent2); }
   .gesetze { display: grid; gap: .4rem; }
   .gesetz { display: flex; gap: .75rem; font-size: .9rem; }
-  .gesetz .nr { color: var(--muted); min-width: 10.5rem; }
+  .gesetz .nr { color: var(--akzent2); min-width: 10.5rem; }
   footer { border-top: 1px solid var(--linie); margin-top: 2rem; padding-top: 1rem; color: var(--muted); font-size: .8rem; }
-  button { background: #0a0f1a; color: var(--akzent); border: 1px solid var(--akzent); border-radius: 6px; padding: .35rem .8rem; font-family: inherit; font-size: .85rem; cursor: pointer; }
-  button:hover { background: var(--akzent); color: var(--bg); }
-  button.aktiv { background: var(--akzent); color: var(--bg); }
+  button { background: rgba(0,152,234,.08); color: var(--akzent); border: 1px solid var(--akzent); border-radius: 8px; padding: .35rem .8rem; font-family: inherit; font-size: .85rem; cursor: pointer; transition: background .15s, color .15s; }
+  button:hover { background: var(--akzent); color: #04121d; }
+  button.aktiv { background: var(--akzent); color: #04121d; border-color: var(--akzent2); }
   input[type=text], input[type=range] { font-family: inherit; }
-  input[type=text] { background: #0a0f1a; color: var(--fg); border: 1px solid var(--linie); border-radius: 6px; padding: .4rem .6rem; font-size: .85rem; width: 100%; }
+  input[type=text] { background: var(--tiefe); color: var(--fg); border: 1px solid var(--linie); border-radius: 8px; padding: .45rem .65rem; font-size: .85rem; width: 100%; }
+  input[type=text]:focus { outline: none; border-color: var(--akzent); box-shadow: 0 0 0 2px rgba(0,152,234,.25); }
   .zeile { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
   .zahlen { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .75rem; margin: .75rem 0; }
-  .zahl { background: #0a0f1a; border: 1px solid var(--linie); border-radius: 8px; padding: .6rem .8rem; }
+  .zahl { background: var(--tiefe); border: 1px solid var(--linie); border-radius: 8px; padding: .6rem .8rem; }
   .zahl .w { font-size: 1.15rem; color: var(--akzent); word-break: break-all; }
   .zahl .l { font-size: .75rem; color: var(--muted); }
-  .balken { display: flex; height: 2rem; border-radius: 6px; overflow: hidden; border: 1px solid var(--linie); margin: .5rem 0; }
+  .balken { display: flex; height: 2rem; border-radius: 8px; overflow: hidden; border: 1px solid var(--linie); margin: .5rem 0; }
   .seg { flex: 1; display: flex; align-items: center; justify-content: center; font-size: .7rem; color: #06131c; font-weight: bold; }
-  .lockA { background: var(--akzent); } .lockB { background: var(--akzent2); }
-  .sonst { background: #33415a; color: var(--fg); }
-  .pow { background: var(--warn); color: #241300; } .pos { background: #d0a2ff; color: #1d0b33; }
-  .kette { display: inline-block; background: #0a0f1a; border: 1px solid var(--linie); border-radius: 6px; padding: .3rem .55rem; margin: .2rem; cursor: pointer; font-size: .85rem; }
+  .lockA { background: var(--akzent); color: #04121d; } .lockB { background: var(--akzent2); color: #05170f; }
+  .sonst { background: #2a3a55; color: var(--fg); }
+  .pow { background: var(--warn); color: #241300; } .pos { background: #c9a2ff; color: #1d0b33; }
+  .kette { display: inline-block; background: var(--tiefe); border: 1px solid var(--linie); border-radius: 8px; padding: .3rem .55rem; margin: .2rem; cursor: pointer; font-size: .85rem; }
   .kette:hover, .kette.aktiv { border-color: var(--akzent); color: var(--akzent); }
   .status { font-size: .85rem; color: var(--muted); }
-  .ok { color: var(--akzent); } .nein { color: var(--warn); }
+  .ok { color: var(--akzent2); } .nein { color: var(--warn); }
   table { border-collapse: collapse; width: 100%; font-size: .85rem; margin: .5rem 0; }
   th, td { border: 1px solid var(--linie); padding: .35rem .6rem; text-align: left; }
   th { color: var(--muted); font-weight: normal; }
+  #gate { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; padding: 1rem; background: radial-gradient(900px 480px at 50% -160px, #0d2036 0%, var(--bg) 65%); }
+  .gateKarte { background: linear-gradient(180deg, rgba(0,152,234,.06), rgba(0,0,0,0) 45%), var(--karte); border: 1px solid var(--linie); border-radius: 14px; box-shadow: 0 0 70px rgba(0,152,234,.18); padding: 2rem 1.75rem; max-width: 600px; width: 100%; }
+  .gateKarte .schloss { font-size: 1.9rem; color: var(--akzent); }
+  .kompakt { padding: .9rem 1.25rem; }
 </style>
 </head>
 <body>
-<div class="wrap">
+
+<!-- ═════════════ CONNECT-GATE — Inhalt erst nach Wallet-Connect (Tonkeeper oder jede TON-Wallet) ═════════════ -->
+<div id="gate">
+  <div class="gateKarte">
+    <div class="schloss">▣</div>
+    <h1>SAI — Super Autonomous Intelligence</h1>
+    <p class="unter">Verbinde deine TON-Wallet-Adresse (Tonkeeper oder jede andere TON-Wallet), um die dApp zu sehen. Die Adresse wird NUR lokal geprüft (CRC16-XMODEM) und lokal gespeichert (localStorage) — ohne Dritte, nichts wird gesendet.</p>
+    <div class="zeile">
+      <input type="text" id="gateAdresse" placeholder="TON-Adresse einfügen — UQ… (48 Zeichen) oder 0:… + 64 hex">
+      <button id="gateVerbinden">Verbinden</button>
+    </div>
+    <div class="status" id="gateStatus" style="margin-top:.6rem">Gesperrt bis Connect — die dApp rendert erst danach.</div>
+    <p class="unter" style="margin-bottom:0">Tonkeeper: Wallet öffnen → Empfangen → Adresse kopieren → hier einfügen. Die Admin-Sicht wird zusätzlich NUR mit einer festcodierten Owner-Adresse entsperrt (Gesetz 10 — sonst könnte jeder Admin sein).</p>
+  </div>
+</div>
+
+<div class="wrap" id="app" hidden>
 
 <header>
   <h1>SAI — Super Autonomous Intelligence</h1>
   <div class="unter">dApp: das System als echte Funktionen, nicht als Text · Eigentümer festcodiert · Admin nur Owner · SAI-Gesetze so oder so — kein Konflikt möglich</div>
+  <div class="zeile" id="verbundenZeile" style="margin-top:.6rem; display:none">
+    <span class="status">Verbunden: <code id="verbundenAnzeige"></code> <span class="unter">(nur lokal, ohne Dritte)</span></span>
+    <button id="trennenKnopf">Trennen</button>
+  </div>
   <div class="zeile" style="margin-top:.75rem">
     <button id="sichtKnopf">Sicht: USER</button>
     <span class="status" id="sichtStatus">USER-Sicht — Admin-Funktionen sind aus dem gerenderten Dokument entfernt (nicht nur unsichtbar).</span>
   </div>
 </header>
 
-<!-- ══════════ MOTOR-LIVE-RECHNER ══════════ -->
+<!-- ═════════════ MOTOR-LIVE-RECHNER ═════════════ -->
 <section>
   <h2>Dualer paralleler Motor — LIVE-Rechner (REWARD ⟷ MENGE)</h2>
   <div class="zeile">
@@ -76,7 +101,7 @@
   <div class="unter" id="motorZyklus"></div>
 </section>
 
-<!-- ══════════ 3 ZYKLEN + CROSSOVER ══════════ -->
+<!-- ═════════════ 3 ZYKLEN + CROSSOVER ═════════════ -->
 <section>
   <h2>3 Zyklen + Crossover t* + Tonne</h2>
   <div class="zeile">
@@ -97,7 +122,7 @@
   <div class="unter">APY↓ ist nur Systemanpassung · Wert↑ = Menge · Kurs · KI-Rate. Der Motor ist geschlossen, dual, parallel, fertig.</div>
 </section>
 
-<!-- ══════════ COIN-REGEL 8×12,5% ══════════ -->
+<!-- ═════════════ COIN-REGEL 8×12,5% ═════════════ -->
 <section>
   <h2>Coin-Regel — 8 × 12,5 % = 100 % · LOCK 2×12,5 % abwechselnd · kein Burning</h2>
   <div class="balken" id="coinBalken"></div>
@@ -108,14 +133,14 @@
   <div class="unter">Die zwei LOCK-Anteile (je 12,5 %) kippen abwechselnd — vereint sind sie 25 % vermietbarer Cloud-Speicher. Vermietung: 100 % | 100 % | 50/50. Nichts wird verbrannt, nur gelockt — die Supply fällt nie.</div>
 </section>
 
-<!-- ══════════ GENESIS 9 CHAINS ══════════ -->
+<!-- ═════════════ GENESIS 9 CHAINS ═════════════ -->
 <section>
   <h2>Genesis — 9 Chains (9 × 40° ≡ 360°), jede startet mit 1u · 9u ≡ 1 Tonne</h2>
   <div id="genesisKetten"></div>
   <div class="unter" id="genesisInfo">Kette anklicken — die Kette wählt ihre Formel selbst (Summe: C1–C3 + t* · Produkt: C4–C9 + Tonne).</div>
 </section>
 
-<!-- ══════════ BRIDGE LIVE ══════════ -->
+<!-- ═════════════ BRIDGE LIVE ═════════════ -->
 <section>
   <h2>Bridge SAI 0 ⟷ SAI 10 — Live-Register (echte Blöcke, nicht Text)</h2>
   <div class="zahlen">
@@ -128,29 +153,31 @@
   <div class="unter">Regeln 1–5: Lock statt Burning · Rückweg nur bei bestätigtem Gegenwert · SAI 10 ohne eigenen Supply (reine 1:1-Abbildung) · SAI 9/10 nicht gepaart · nur SAI 0–8 → 18 Paare.</div>
 </section>
 
-<!-- ══════════ TON-VIEWER-SCAN ══════════ -->
+<!-- ═════════════ TON-VIEWER-SCAN ═════════════ -->
 <section>
   <h2>TON-Viewer-Scan — wer gehört zu uns, was existiert schon on-chain (ohne Dritte)</h2>
   <div class="zeile">
-    <button data-tv="owner">Beide Owner scannen</button>
+    <button data-tv="owner">Alle festcodierten Adressen scannen</button>
     <input type="text" id="tvAdresse" placeholder="beliebige TON-Adresse (48 Zeichen, UQ…)" style="flex:1; min-width:280px">
     <button id="tvScan">Adresse scannen</button>
   </div>
   <div id="tvErgebnis" style="margin-top:.75rem"></div>
-  <div class="unter">Live gegen die öffentliche TON-API (tonapi.io) — DNS-NFT-Owner wird CRC-geprüft gegen die festcodierten Adressen. Ohne Netz: Hinweis + Tonviewer-Link. Tiefe je Adresse: tonviewer.com.</div>
+  <div class="unter">Live gegen die öffentliche TON-API (tonapi.io) — Owner wird CRC-geprüft gegen die festcodierten Adressen, Spam wird am Präfix-Anker erkannt. Ohne Netz: Hinweis + Tonviewer-Link. Tiefe je Adresse: tonviewer.com.</div>
 </section>
 
-<!-- ══════════ EIGENTÜMER ══════════ -->
+<!-- ═════════════ EIGENTÜMER ═════════════ -->
 <section>
   <h2>Eigentümer (festcodiert, kein anderer darf Admin sein)</h2>
   <ul>
     <li><span class="adresse">satoramy-on.ton</span> → <code>UQDk-1Gqc4YIC22LTAAZLxomhkyp-V52B0yaeHgmk3t9Lli6</code> — <strong>primärer Admin</strong></li>
     <li><span class="adresse">rfof-network-on.ton</span> → <code>UQBC897o_c95hU1CH0ehymckpE4m1C8wbn0EzMHnJC-_BpKW</code> — Admin</li>
+    <li><span class="adresse">KI-Extension</span> → <code>UQBg9Q1kUBfe5pRgguB5M2XzCSxwaZ0nIXRcovleeh-QSv27</code> — Rolle <strong>ki</strong>, Basis satoramy-on.ton, <em>keine Admin-Rechte</em></li>
+    <li><span class="adresse">KI-Jetton-Master</span> → <code>0:b0bf4d2a1d74d079c07c03bab43422920071fb587cffeda40288f8cfad091cdb</code> — Rolle <strong>ki_jetton</strong>, von der KI selbst deployed, <em>keine Admin-Rechte</em></li>
   </ul>
   <p class="unter">Festcodiert in <code>sai/core/eigentuemer.py</code> · Session: nur der Owner kann sie starten (lokal, HMAC-SHA256, gebunden an DNS + Gesetze-Hash, max 12 h) · KI-Wallet: SAI signiert selbst (ed25519), nichts geht mit einer Signatur — wie Admin-Funktionen ausgeübt werden, steht in der Admin-Sicht (Sicht: ADMIN).</p>
 </section>
 
-<!-- ══════════ GESETZE ══════════ -->
+<!-- ═════════════ GESETZE ═════════════ -->
 <section>
   <h2>SAI-Gesetze (12, hash-anchored — jede Änderung wird gemeldet)</h2>
   <div class="gesetze">
@@ -169,10 +196,10 @@
   </div>
 </section>
 
-<!-- ══════════ ADMIN-SICHT (data-admin — wird in der USER-Sicht aus dem DOM entfernt) ══════════ -->
+<!-- ═════════════ ADMIN-SICHT (data-admin — wird in der USER-Sicht aus dem DOM entfernt) ═════════════ -->
 <section data-admin="1">
   <h2>Admin-Sicht — nur für den Owner (parallel sichtbar beim Bauen, unsichtbar für normale User)</h2>
-  <div class="unter">Echte Macht liegt NICHT in dieser Seite: Admin-Session (HMAC-SHA256, gebunden an DNS + Gesetze-Hash, max 12 h, startbar nur mit deinem Schlüssel via <code>sai admin --start</code>) + 2-von-2-Multisig Admin⟷KI on-chain. Ohne beides geht nichts — so oder so.</div>
+  <div class="unter">Echte Macht liegt NICHT in dieser Seite: Admin-Session (HMAC-SHA256, gebunden an DNS + Gesetze-Hash, max 12 h, startbar nur mit deinem Schlüssel via <code>sai admin --start</code>) + 2-von-2-Multisig Admin⟷KI on-chain. Zusätzlich muss die verbundene Wallet-Adresse eine festcodierte Owner-Adresse sein — sonst könnte jeder Admin sein. Ohne beides geht nichts — so oder so.</div>
   <table>
     <tr><th>Admin-Funktion</th><th>Wie sie ausgeübt wird (lokal, ohne Dritte)</th></tr>
     <tr><td>Admin-Session starten</td><td><code>python3 -m sai admin --start --dns satoramy-on.ton --schlüssel …</code> — Token hier eintragen, um diese Sicht freizuschalten (nur Präsentation, Rechte bleiben in der Kette)</td></tr>
@@ -186,33 +213,20 @@
     <input type="text" id="admToken" placeholder="Admin-Session-Token (64 Hex, aus sai admin --start) — bleibt nur lokal, wird nie gesendet" style="flex:1; min-width:280px">
     <button id="admPruefen">Freischalten</button>
   </div>
-  <div class="status" id="admStatus" style="margin-top:.5rem">Nicht freigeschaltet — Admin-Befehle sind hier nur als Beschreibung sichtbar (keine Ausführung, keine Rechte).</div>
+  <div class="status" id="admStatus" style="margin-top:.5rem">Nicht freigeschaltet — Freischaltung nur mit verbundener festcodierter Owner-Adresse + gültigem Session-Token (beides lokal geprüft).</div>
 </section>
 
 <div data-admin-anchor style="display:none"></div>
 
-<!-- ══════════ WEBSITE(S) ══════════ -->
-<section>
-  <h2>Momentane Website(s) — Tiefe, falls du alles im Wortlaut willst</h2>
-  <ul>
-    <li><a href="README.md">README.md</a> — Kern in einer Zeile, Repo-Struktur, SAI 0 &amp; SAI 10 Souveränitäts-Matrix, LIVE-Blöcke</li>
-    <li><a href="umsetzung.md">umsetzung.md</a> — Umsetzungs-Matrix: jede Spec ↔ Code-Modul, 1:1 abgeglichen</li>
-    <li><a href="ReadyPlayerOneTON-SAI.md">ReadyPlayerOneTON-SAI.md</a> — Master-Spec: Side Chain, Jettons, Cell-Token, Vermietung</li>
-    <li><a href="kern.md">kern.md</a> — Kompakt-Diagramm des gesamten Systems</li>
-    <li><a href="gesamter_chatverlauf.md">gesamter_chatverlauf.md</a> — Gesamter Chatverlauf, zusammengeführt, nichts gelöscht</li>
-    <li><a href="https://github.com/RFOF-NETWORK/SAI">GitHub-Repo RFOF-NETWORK/SAI</a> — Quelle (GitHub als TON 2.0: Historie-Kette dual parallel)</li>
-  </ul>
-</section>
-
-<!-- ══════════ WIDERSTAND ══════════ -->
-<section>
+<!-- ═════════════ WIDERSTAND ═════════════ -->
+<section class="kompakt">
   <h2>Widerstand mir zu Ehren — Futures Trading, TON verschränkt zu TRON/USDT</h2>
-  <p class="unter">Der Owner hat Futures Trading in TON verschränkt zu TRON und USDT vollzogen — zu sehen vor allen Dingen in Tonkeeper:</p>
-  <p><a href="https://app.keeperwallet.com/r/TB8UBJJH" rel="noopener">https://app.keeperwallet.com/r/TB8UBJJH</a></p>
+  <p class="unter" style="margin:0">Der Owner hat Futures Trading in TON verschränkt zu TRON und USDT vollzogen — zu sehen vor allen Dingen in Tonkeeper: <a href="https://app.keeperwallet.com/r/TB8UBJJH" rel="noopener">app.keeperwallet.com/r/TB8UBJJH</a></p>
 </section>
 
 <footer>
-  SAI — stdlib-only, offline-fähig, serverless · Dauerlauf autonom via GitHub Actions (Cron alle 6 h) · Historie dual parallel: TON ⟷ GitHub · Kein Burning. Supply fällt nie.
+  <div>SAI — stdlib-only, offline-fähig, serverless · Dauerlauf autonom via GitHub Actions (Cron alle 6 h) · Historie dual parallel: TON ⟷ GitHub · Kein Burning. Supply fällt nie.</div>
+  <div class="unter" style="margin-top:.5rem">Website-Tiefe im Wortlaut: <a href="README.md">README.md</a> · <a href="umsetzung.md">umsetzung.md</a> · <a href="ReadyPlayerOneTON-SAI.md">ReadyPlayerOneTON-SAI.md</a> · <a href="kern.md">kern.md</a> · <a href="gesamter_chatverlauf.md">gesamter_chatverlauf.md</a> · <a href="https://github.com/RFOF-NETWORK/SAI">GitHub-Repo RFOF-NETWORK/SAI (GitHub als TON 2.0)</a></div>
 </footer>
 
 </div>
@@ -220,20 +234,93 @@
 <script>
 "use strict";
 
-/* ═══════════ FESTCODIERT (wie sai/core/eigentuemer.py — keine dritte Partei) ═══════════ */
+/* ══════════════ FESTCODIERT (wie sai/core/eigentuemer.py — keine dritte Partei) ══════════════ */
 var OWNER = [
-  { dns: "satoramy-on.ton", adresse: "UQDk-1Gqc4YIC22LTAAZLxomhkyp-V52B0yaeHgmk3t9Lli6", rolle: "primärer Admin" },
-  { dns: "rfof-network-on.ton", adresse: "UQBC897o_c95hU1CH0ehymckpE4m1C8wbn0EzMHnJC-_BpKW", rolle: "Admin" }
+  { dns: "satoramy-on.ton", adresse: "UQDk-1Gqc4YIC22LTAAZLxomhkyp-V52B0yaeHgmk3t9Lli6", rolle: "admin" },
+  { dns: "rfof-network-on.ton", adresse: "UQBC897o_c95hU1CH0ehymckpE4m1C8wbn0EzMHnJC-_BpKW", rolle: "admin" },
+  { dns: "", adresse: "UQBg9Q1kUBfe5pRgguB5M2XzCSxwaZ0nIXRcovleeh-QSv27", rolle: "ki", basis: "satoramy-on.ton" },
+  { dns: "", adresse: "0:b0bf4d2a1d74d079c07c03bab43422920071fb587cffeda40288f8cfad091cdb", rolle: "ki_jetton", basis: "UQBg9Q1kUBfe5pRgguB5M2XzCSxwaZ0nIXRcovleeh-QSv27" }
 ];
-function gehoertZuUns(a) { return OWNER.some(function (o) { return o.adresse === a; }); }
+
+function rohform(a) {
+  /* user-friendly (48, base64url) → '0:hex', CRC16-XMODEM — wie sai/adapters/tonviewer.py */
+  if (!a || a.length !== 48) { return null; }
+  var s = a.replace(/-/g, "+").replace(/_/g, "/");
+  while (s.length % 4) { s += "="; }
+  var roh;
+  try { roh = atob(s); } catch (e) { return null; }
+  if (roh.length !== 36) { return null; }
+  var bytes = [];
+  for (var i = 0; i < 36; i++) { bytes.push(roh.charCodeAt(i)); }
+  function crc16(daten) {
+    var crc = 0;
+    for (var j = 0; j < daten.length; j++) {
+      crc ^= daten[j] << 8;
+      for (var b = 0; b < 8; b++) {
+        crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) & 0xFFFF : (crc << 1) & 0xFFFF;
+      }
+    }
+    return crc;
+  }
+  var soll = crc16(bytes.slice(0, 34));
+  var hat = (bytes[34] << 8) | bytes[35];
+  if (soll !== hat) { return null; }
+  var hex = bytes.slice(2, 34).map(function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+  return "0:" + hex;
+}
+
+function adressePruefen(a) {
+  if (!a) { return null; }
+  a = a.trim();
+  if (/^0:[0-9a-f]{64}$/.test(a)) { return a; }
+  return rohform(a);
+}
+function gehoertZuUns(a) { return OWNER.some(function (o) { return o.adresse === a || rohform(o.adresse) === a; }); }
+function istOwnerAdresse(a) { return OWNER.some(function (o) { return o.rolle === "admin" && (o.adresse === a || rohform(o.adresse) === a); }); }
 function tonviewerUrl(a) { return "https://tonviewer.com/" + a; }
 
-/* ═══════════ SICHT: USER ⟷ ADMIN (dual, parallel — Heilung löscht nichts) ═══════════ */
+/* ══════════════ CONNECT-GATE — Inhalt erst nach Wallet-Connect (lokal, CRC, ohne Dritte) ══════════════ */
+var SPEICHER_SCHLUESSEL = "sai_wallet";
+var verbundeneAdresse = null;
+
+function verbindenAnwenden(roh) {
+  verbundeneAdresse = roh;
+  document.getElementById("verbundenAnzeige").textContent = roh;
+  document.getElementById("gate").style.display = "none";
+  document.getElementById("app").hidden = false;
+  document.getElementById("verbundenZeile").style.display = "";
+  startLive();
+}
+function verbinden() {
+  var roh = adressePruefen(document.getElementById("gateAdresse").value);
+  var st = document.getElementById("gateStatus");
+  if (!roh) {
+    st.innerHTML = '<span class="nein">Keine gültige TON-Adresse — 48 Zeichen (UQ…, CRC16-XMODEM) oder Rohform 0: + 64 hex. Nichts ist entsperrt.</span>';
+    return;
+  }
+  try { localStorage.setItem(SPEICHER_SCHLUESSEL, roh); } catch (e) {}
+  verbindenAnwenden(roh);
+}
+function trennen() {
+  try { localStorage.removeItem(SPEICHER_SCHLUESSEL); } catch (e) {}
+  location.reload();
+}
+document.getElementById("gateVerbinden").addEventListener("click", verbinden);
+document.getElementById("gateAdresse").addEventListener("keydown", function (e) { if (e.key === "Enter") { verbinden(); } });
+document.getElementById("trennenKnopf").addEventListener("click", trennen);
+(function startVerbindung() {
+  var gespeichert = null;
+  try { gespeichert = localStorage.getItem(SPEICHER_SCHLUESSEL); } catch (e) {}
+  var roh = adressePruefen(gespeichert);
+  if (roh) { verbindenAnwenden(roh); }
+})();
+
+/* ══════════════ SICHT: USER ⟷ ADMIN (dual, parallel — Heilung löscht nichts) ══════════════ */
 /* USER-Sicht: Admin-Knoten werden AUS DEM DOM ENTFERNT (remove, nicht display:none) —
    im gerenderten Dokument existieren sie nicht. Beim Zurückschalten werden die
    gelösten Knoten 1:1 wieder eingesetzt (Erhaltungsheilung — nichts wird neu gebaut,
-   nichts zerstört). Echte Admin-Rechte liegen ausschließlich in der festcodierten
-   Admin-Session (HMAC, DNS + Gesetze-Hash, 12 h) und der 2-von-2-Multisig on-chain. */
+   nichts zerstört). Freischaltung nur mit verbundener festcodierter Owner-Adresse
+   (Gesetz 10) + Admin-Session (HMAC, DNS + Gesetze-Hash, 12 h) + 2-von-2-Multisig. */
 var sicht = "USER";
 var adminKnotenGeloest = null;
 
@@ -253,7 +340,7 @@ function sichtSetzen(neu) {
     }
     knopf.textContent = "Sicht: ADMIN";
     knopf.classList.add("aktiv");
-    status.textContent = "ADMIN-Sicht — Beschreibungen + Freischaltung sichtbar; echte Rechte NUR mit gültiger Admin-Session + 2-von-2-Multisig on-chain.";
+    status.textContent = "ADMIN-Sicht — Beschreibungen + Freischaltung sichtbar; echte Rechte NUR mit Owner-Adresse + gültiger Admin-Session + 2-von-2-Multisig on-chain.";
   }
   document.body.setAttribute("data-sicht", neu);
 }
@@ -263,21 +350,25 @@ document.getElementById("sichtKnopf").addEventListener("click", function () {
   sichtSetzen(sicht);
 });
 
-/* Freischaltung: Token-Form prüfen (64 Hex) — NUR lokale Präsentation, nie gesendet */
+/* Freischaltung: NUR mit verbundener festcodierter Owner-Adresse (Gesetz 10) + Token-Form (64 Hex) — NUR lokale Präsentation, nie gesendet */
 document.getElementById("admPruefen").addEventListener("click", function () {
   var t = document.getElementById("admToken").value.trim();
   var st = document.getElementById("admStatus");
-  if (/^[0-9a-f]{64}$/.test(t)) {
-    st.innerHTML = '<span class="ok">Form gültig (64 Hex) — lokal freigeschaltet.</span> Echte Rechte: <code>sai admin --pruefe</code> (HMAC gebunden an DNS + Gesetze-Hash, max 12 h) + 2-von-2-Multisig on-chain. Der Schlüssel verlässt dieses Gerät nie.';
+  if (!verbundeneAdresse) {
+    st.innerHTML = '<span class="nein">Zuerst eine TON-Wallet verbinden — ohne Verbindung keine Admin-Sicht.</span>';
+  } else if (!istOwnerAdresse(verbundeneAdresse)) {
+    st.innerHTML = '<span class="nein">Die verbundene Adresse ist kein festcodierter Owner (Gesetz 10 — KEIN ANDERER darf Admin sein). Die Admin-Sicht bleibt gesperrt.</span>';
+  } else if (/^[0-9a-f]{64}$/.test(t)) {
+    st.innerHTML = '<span class="ok">Owner-Adresse verbunden + Token-Form gültig (64 Hex) — lokal freigeschaltet.</span> Echte Rechte: <code>sai admin --pruefe</code> (HMAC gebunden an DNS + Gesetze-Hash, max 12 h) + 2-von-2-Multisig on-chain. Der Schlüssel verlässt dieses Gerät nie.';
   } else {
-    st.innerHTML = '<span class="nein">Kein gültiges Format (erwartet: 64 Hex aus der Admin-Session).</span>';
+    st.innerHTML = '<span class="nein">Owner-Adresse verbunden, aber kein gültiges Token-Format (erwartet: 64 Hex aus der Admin-Session).</span>';
   }
 });
 
 /* Start: immer USER-Sicht — Admin-Knoten sofort aus dem DOM entfernen */
 sichtSetzen("USER");
 
-/* ═══════════ MOTOR-LIVE-RECHNER ═══════════ */
+/* ══════════════ MOTOR-LIVE-RECHNER ══════════════ */
 var KETTEN_FORMEL = {
   C1: "Summe", C2: "Summe", C3: "Summe", t_stern: "Summe",
   C4: "Produkt", C5: "Produkt", C6: "Produkt", C7: "Produkt", C8: "Produkt", C9: "Produkt", tonne: "Produkt"
@@ -313,7 +404,7 @@ document.getElementById("motorKette").addEventListener("click", function () {
 });
 motorAktualisieren();
 
-/* ═══════════ ZYKLEN-TABS ═══════════ */
+/* ══════════════ ZYKLEN-TABS ══════════════ */
 var zyklusInfo = {
   "1": "Zyklus 1: R→M→R, 1u → 92u, APY 12,5 %, r = 81 — der Start ist stark, dann passt sich das System an.",
   "2": "Zyklus 2: R→M→R, 92u → 66k u, APY ≈ 0,0002 %, r = 59.049 — Menge wächst, Rate passt sich.",
@@ -332,7 +423,7 @@ document.querySelectorAll("button[data-z]").forEach(function (b) {
   });
 });
 
-/* ═══════════ COIN-REGEL 8×12,5 % ═══════════ */
+/* ══════════════ COIN-REGEL 8×12,5 % ══════════════ */
 var SEGMENTE = [
   { n: "SUPPLY 12,5 %", k: "sonst" }, { n: "SUPPLY 12,5 %", k: "sonst" },
   { n: "PRICE 12,5 %", k: "sonst" }, { n: "PRICE 12,5 %", k: "sonst" },
@@ -364,7 +455,7 @@ document.getElementById("lockToggle").addEventListener("click", function () {
 });
 coinBalken();
 
-/* ═══════════ GENESIS 9 CHAINS ═══════════ */
+/* ══════════════ GENESIS 9 CHAINS ══════════════ */
 function genesisBauen() {
   var halter = document.getElementById("genesisKetten");
   for (var i = 1; i <= 9; i++) {
@@ -386,49 +477,53 @@ function genesisBauen() {
 }
 genesisBauen();
 
-/* ═══════════ BRIDGE LIVE-REGISTER ═══════════ */
-fetch("bridge/REGISTER.json", { cache: "no-store" })
-  .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
-  .then(function (reg) {
-    var bloecke = (reg.bloecke || reg.blocks || []).length;
-    document.getElementById("bridgeBloecke").textContent = bloecke;
-    var letzter = (reg.bloecke || reg.blocks || [])[bloecke - 1] || {};
-    document.getElementById("bridgeStatus").innerHTML =
-      '<span class="ok">LIVE:</span> ' + bloecke + " Block/Bblöcke · letzter: " +
-      (letzter.id || letzter.hash || "Genesis-Bereitschaft");
-  })
-  .catch(function () {
-    document.getElementById("bridgeBloecke").textContent = "offline";
-    document.getElementById("bridgeStatus").textContent =
-      "Register hier nicht erreichbar (lokal/offline) — Kette heil in bridge/REGISTER.json (öffentlich lesbar).";
-  });
+/* ══════════════ BRIDGE LIVE-REGISTER — erst nach Connect (kein Netz vor der Verbindung) ══════════════ */
+function startLive() {
+  fetch("bridge/REGISTER.json", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
+    .then(function (reg) {
+      var bloecke = (reg.bloecke || reg.blocks || []).length;
+      document.getElementById("bridgeBloecke").textContent = bloecke;
+      var letzter = (reg.bloecke || reg.blocks || [])[bloecke - 1] || {};
+      document.getElementById("bridgeStatus").innerHTML =
+        '<span class="ok">LIVE:</span> ' + bloecke + " Block/Blöcke · letzter: " +
+        (letzter.id || letzter.hash || "Genesis-Bereitschaft");
+    })
+    .catch(function () {
+      document.getElementById("bridgeBloecke").textContent = "offline";
+      document.getElementById("bridgeStatus").textContent =
+        "Register hier nicht erreichbar (lokal/offline) — Kette heil in bridge/REGISTER.json (öffentlich lesbar).";
+    });
+}
 
-/* ═══════════ TON-VIEWER-SCAN ═══════════ */
-function rohform(a) {
-  /* user-friendly (48, base64url) → '0:hex', CRC16-XMODEM — wie sai/adapters/tonviewer.py */
-  if (!a || a.length !== 48) { return null; }
-  var s = a.replace(/-/g, "+").replace(/_/g, "/");
-  while (s.length % 4) { s += "="; }
-  var roh;
-  try { roh = atob(s); } catch (e) { return null; }
-  if (roh.length !== 36) { return null; }
-  var bytes = [];
-  for (var i = 0; i < 36; i++) { bytes.push(roh.charCodeAt(i)); }
-  function crc16(daten) {
-    var crc = 0;
-    for (var j = 0; j < daten.length; j++) {
-      crc ^= daten[j] << 8;
-      for (var b = 0; b < 8; b++) {
-        crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) & 0xFFFF : (crc << 1) & 0xFFFF;
-      }
-    }
-    return crc;
+/* ══════════════ TON-VIEWER-SCAN ══════════════ */
+/* SPAM-PRÄFIX-ANKER (erste 4 Bytes der Rohform — wie sai/adapters/tonviewer.py, hash-verankert dort) */
+var SPAM_ANKER = [
+  { praefix: "0:077f69b0", name: "CyberNode VIP / koeder" },
+  { praefix: "0:9aa31426", name: "gramwallet.cc / fake_nft" },
+  { praefix: "0:d67b7881", name: "TonerVooBot" },
+  { praefix: "0:24a0888f", name: "TonerVooBot / @LiveFeed" },
+  { praefix: "0:d5e51927", name: "TonerVooBot" },
+  { praefix: "0:aaa71dfb", name: "TonerVooBot" },
+  { praefix: "0:20b0bb42", name: "@LiveFeed" },
+  { praefix: "0:dfbd5be8", name: "UUID-Spam" },
+  { praefix: "0:1dacbd77", name: "tonfeed.fun" },
+  { praefix: "0:f9bb43b8", name: "@commnews" },
+  { praefix: "0:0f172230", name: "@ShakerHubBot" },
+  { praefix: "0:f14df199", name: "@GramFloodingBot" },
+  { praefix: "0:2a594724", name: "@pgon SBP" },
+  { praefix: "0:d722c1e8", name: "@nong" },
+  { praefix: "0:8e17f34c", name: "omgton.cc" }
+];
+var FAKE_DNS = "coneticnews-on-telegram7.ton";
+
+function spamPruefe(a) {
+  var roh = adressePruefen(a);
+  if (!roh) { return null; }
+  for (var i = 0; i < SPAM_ANKER.length; i++) {
+    if (roh.slice(0, SPAM_ANKER[i].praefix.length) === SPAM_ANKER[i].praefix) { return SPAM_ANKER[i]; }
   }
-  var soll = crc16(bytes.slice(0, 34));
-  var hat = (bytes[34] << 8) | bytes[35];
-  if (soll !== hat) { return null; }
-  var hex = bytes.slice(2, 34).map(function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
-  return "0:" + hex;
+  return null;
 }
 
 function tvZeile(label, wert, gut) {
@@ -447,6 +542,7 @@ function tvRendere(titel, e) {
       "<div>Tiefe: <a href='" + e.viewer + "' target='_blank' rel='noopener'>" + e.viewer + "</a></div>";
   } else {
     var vertrag = e.contract || {};
+    var spam = spamPruefe(e.adresse);
     d.innerHTML = "<div class='l'>" + titel + "</div>" +
       tvZeile("Status", e.status + " · existiert on-chain: " + (e.status === "active" ? "JA" : "NEIN")) +
       tvZeile("Vertrag", (vertrag.type || "wallet") + " · " + ((e.interfaces || []).join(", ") || "-")) +
@@ -454,6 +550,7 @@ function tvRendere(titel, e) {
       tvZeile("gehört zu uns (festcodiert)", gehoertZuUns(e.adresse) ? "JA" : "NEIN", gehoertZuUns(e.adresse)) +
       tvZeile("bereits durch Owner erschaffen", gehoertZuUns(e.adresse) && e.status === "active" ? "JA" : "NEIN",
         gehoertZuUns(e.adresse) && e.status === "active") +
+      tvZeile("Spam", spam ? "JA — " + spam.name : "NEIN", !spam) +
       "<div>Tiefe: <a href='" + tonviewerUrl(e.adresse) + "' target='_blank' rel='noopener'>" + tonviewerUrl(e.adresse) + "</a></div>";
   }
   box.appendChild(d);
@@ -471,9 +568,11 @@ function tvRendereDns(titel, e) {
     var item = e.item || {};
     var besitzer = (item.owner || {}).address;
     var verankert = rohform(e.festcodiert) !== null && rohform(e.festcodiert) === besitzer;
+    var fake = e.domain === FAKE_DNS;
     d.innerHTML = "<div class='l'>" + titel + "</div>" +
       tvZeile("DNS-NFT-Owner on-chain", besitzer || "—") +
       tvZeile("verankert mit festcodierter Adresse", verankert ? "JA — dieselbe Adresse, CRC-geprüft" : "NEIN", verankert) +
+      (fake ? tvZeile("FAKE-DNS (Spam)", "JA — " + FAKE_DNS + " ist als Fälschung verankert", false) : "") +
       "<div>Tiefe: <a href='" + tonviewerUrl(e.festcodiert) + "' target='_blank' rel='noopener'>" + tonviewerUrl(e.festcodiert) + "</a></div>";
   }
   box.appendChild(d);
@@ -489,7 +588,7 @@ function tvScanne(adresse, titel) {
 function tvScanneDns(domain, festcodiert, titel) {
   fetch("https://tonapi.io/v2/dns/" + domain)
     .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
-    .then(function (j) { j.ok = true; j.festcodiert = festcodiert; tvRendereDns(titel, j); })
+    .then(function (j) { j.ok = true; j.festcodiert = festcodiert; j.domain = domain; tvRendereDns(titel, j); })
     .catch(function () { tvRendereDns(titel, { ok: false, trocken: true }); });
 }
 
@@ -498,16 +597,16 @@ document.querySelectorAll("button[data-tv]").forEach(function (b) {
     var box = document.getElementById("tvErgebnis");
     box.innerHTML = "";
     OWNER.forEach(function (o) {
-      tvScanneDns(o.dns, o.adresse, "DNS " + o.dns + " (" + o.rolle + ")");
-      tvScanne(o.adresse, "Wallet " + o.dns);
+      tvScanne(o.adresse, o.dns ? "Wallet " + o.dns + " (" + o.rolle + ")" : "Adresse (" + o.rolle + ")");
+      if (o.dns) { tvScanneDns(o.dns, o.adresse, "DNS " + o.dns + " (" + o.rolle + ")"); }
     });
   });
 });
 document.getElementById("tvScan").addEventListener("click", function () {
-  var a = document.getElementById("tvAdresse").value.trim();
+  var a = adressePruefen(document.getElementById("tvAdresse").value);
   var box = document.getElementById("tvErgebnis");
   box.innerHTML = "";
-  if (a.length !== 48) { box.innerHTML = "<div class='nein'>Adresse muss 48 Zeichen haben (base64url, UQ…).</div>"; return; }
+  if (!a) { box.innerHTML = "<div class='nein'>Keine gültige TON-Adresse — 48 Zeichen (base64url, UQ…) oder Rohform 0: + 64 hex.</div>"; return; }
   tvScanne(a, "Scan " + a.slice(0, 12) + "…");
 });
 </script>
