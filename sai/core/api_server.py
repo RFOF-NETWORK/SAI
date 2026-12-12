@@ -1,0 +1,172 @@
+"""HTTP-API — 1:1 nach fullstack/backend/api_endpoints.md, Stdlib (http.server).
+
+  Bind NUR auf 127.0.0.1 (Loopback) — nie öffentlich erreichbar.
+  Endpoints: /api/status · /api/chains · /api/chains/:id · /api/coins/:id ·
+             /api/coins/:id/lock · /api/rewards · /api/rewards/pow · /api/rewards/pos ·
+             /api/crossover · /api/ki · /api/ki/rate · /api/ki/acceleration ·
+             /api/charts · /api/charts/single|pairs|lp · /api/genesis · /api/tonne ·
+             /api/user · POST /api/user/mode
+  Unbekannte Pfade → 404. Bounded Body (max. 4096 Bytes).
+"""
+
+import json
+from fractions import Fraction
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+from sai.core.chain_manager import ChainManager
+from sai.core.charts import ChartRegistry
+from sai.core.crossover import finde_t_stern
+from sai.core.ki_rate_engine import beschleunigung, zweite_beschleunigung
+from sai.core.konstanten import TONNE, U, BASIS_APY
+from sai.core.lock_manager import LockManager
+from sai.core.reward_engine import apy, reward_rate
+
+BIND_HOST = "127.0.0.1"
+USER_MODI = ("BEOBACHTER", "VERMIETER")
+
+
+def _fractions_obj(obj: object) -> object:
+    if isinstance(obj, Fraction):
+        return str(obj)
+    raise TypeError(f"nicht JSON-serialisierbar: {type(obj)!r}")
+
+
+def status_daten() -> dict[str, object]:
+    return {
+        "ki": "LÄUFT",
+        "rate_t9": str(reward_rate(9)),
+        "supply_pro_chain_t3": "48.427.562u",
+        "supply_total_t3": f"{9 * 48427562}u",
+        "chains": 9,
+        "sektor_grad": 40,
+    }
+
+
+def chains_daten() -> list[dict[str, object]]:
+    cm = ChainManager()
+    return [
+        {
+            "id": k,
+            "sektor": f"{c.sektor_start}°–{c.sektor_ende}°",
+            "genesis": str(c.genesis),
+            "supply_n0": str(cm.supply_chain(k, 0)),
+            "bloecke": len(c.blocks),
+        }
+        for k, c in cm.chains.items()
+    ]
+
+
+def coin_daten() -> dict[str, object]:
+    lock = LockManager()
+    return {
+        "split": "25% Supply · 25% Price · 2×12,5% LOCK · 12,5% PoW · 12,5% PoS",
+        "lock_aktiv": lock.aktiv,
+        "lock_abwechselnd": lock.ist_abwechselnd(4),
+        "vermietung_modi": ("100%", "100%", "50/50"),
+    }
+
+
+def rewards_daten() -> dict[str, object]:
+    return {
+        "pow": [str(reward_rate(t)) for t in range(1, 8)],
+        "pos_apy_zyklus1": str(apy(1)),
+        "basis_apy": str(BASIS_APY),
+        "crossover_t_stern": finde_t_stern(),
+    }
+
+
+def ki_daten() -> dict[str, object]:
+    return {
+        "rate": "9^t",
+        "beschleunigung_t9": str(beschleunigung(9)),
+        "zweite_beschleunigung_t9": str(zweite_beschleunigung(9)),
+    }
+
+
+class SaiApiHandler(BaseHTTPRequestHandler):
+    """Nur Loopback. GET-Endpoints + POST /api/user/mode."""
+
+    server_version = "SAI/1"
+
+    def log_message(self, fmt: str, *args: object) -> None:
+        pass
+
+    def _senden(self, code: int, daten: object) -> None:
+        body = json.dumps(daten, ensure_ascii=False, default=_fractions_obj).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self) -> None:
+        pfad = self.path.split("?")[0].rstrip("/") or "/"
+        teile = [t for t in pfad.split("/") if t]
+        registry = ChartRegistry()
+        if teile == ["api", "status"]:
+            self._senden(200, status_daten())
+        elif teile == ["api", "chains"]:
+            self._senden(200, chains_daten())
+        elif (
+            len(teile) == 3 and teile[:2] == ["api", "chains"] and teile[2].isdigit() and 1 <= int(teile[2]) <= 9
+        ):
+            self._senden(200, chains_daten()[int(teile[2]) - 1])
+        elif len(teile) == 3 and teile[:2] == ["api", "coins"] and teile[2].isdigit():
+            self._senden(200, coin_daten() | {"id": int(teile[2])})
+        elif len(teile) == 4 and teile[:2] == ["api", "coins"] and teile[3] == "lock":
+            self._senden(200, coin_daten())
+        elif teile == ["api", "rewards"]:
+            self._senden(200, rewards_daten())
+        elif teile == ["api", "rewards", "pow"]:
+            self._senden(200, {"formel": "1u·9^t", "werte": [str(reward_rate(t)) for t in range(1, 8)]})
+        elif teile == ["api", "rewards", "pos"]:
+            self._senden(200, {"formel": "APY @ u = 12,5%", "apy_zyklus1": str(apy(1))})
+        elif teile == ["api", "crossover"]:
+            self._senden(200, {"t_stern": finde_t_stern(), "regel": "Zunahme > Abnahme"})
+        elif teile == ["api", "ki"]:
+            self._senden(200, ki_daten())
+        elif teile == ["api", "ki", "rate"]:
+            self._senden(200, {"formel": "r(t) = 9^t", "t9": str(reward_rate(9))})
+        elif teile == ["api", "ki", "acceleration"]:
+            self._senden(200, {"erste": str(beschleunigung(9)), "zweite": str(zweite_beschleunigung(9))})
+        elif teile == ["api", "charts"]:
+            self._senden(200, registry.bilanz())
+        elif teile == ["api", "charts", "single"]:
+            self._senden(200, [c.als_dict() for c in registry.filter(typ="single")])
+        elif teile == ["api", "charts", "pairs"]:
+            self._senden(200, [c.als_dict() for c in registry.filter(typ="paar")])
+        elif teile == ["api", "charts", "lp"]:
+            self._senden(200, [c.als_dict() for c in registry.filter(typ="lp")])
+        elif teile == ["api", "genesis"]:
+            self._senden(200, [{"chain": k, "genesis": "1u"} for k in range(1, 10)])
+        elif teile == ["api", "tonne"]:
+            self._senden(200, {"tonne": str(TONNE), "regel": "9u = 1 Tonne = 1 Genesis-Ganzes", "u": str(U)})
+        elif teile == ["api", "user"]:
+            self._senden(200, {"modus": getattr(self.server, "user_modus", USER_MODI[0]), "modi": USER_MODI})
+        else:
+            self._senden(404, {"fehler": f"unbekannter Pfad: {pfad}"})
+
+    def do_POST(self) -> None:
+        pfad = self.path.split("?")[0].rstrip("/")
+        if pfad == "/api/user/mode":
+            laenge = min(int(self.headers.get("Content-Length", "0") or 0), 4096)
+            try:
+                anfrage = json.loads(self.rfile.read(laenge) or b"{}")
+            except json.JSONDecodeError:
+                self._senden(400, {"fehler": "ungültiges JSON"})
+                return
+            modus = str(anfrage.get("modus", "")).upper()
+            if modus not in USER_MODI:
+                self._senden(400, {"fehler": f"Modus muss einer von {USER_MODI} sein"})
+                return
+            self.server.user_modus = modus
+            self._senden(200, {"modus": modus, "ok": True})
+        else:
+            self._senden(404, {"fehler": f"unbekannter Pfad: {pfad}"})
+
+
+def api_server_erzeugen(host: str = BIND_HOST, port: int = 0) -> ThreadingHTTPServer:
+    """Loopback-Server auf freiem Port (port=0). NIE an 0.0.0.0 binden."""
+    server = ThreadingHTTPServer((host, port), SaiApiHandler)
+    server.user_modus = USER_MODI[0]
+    return server

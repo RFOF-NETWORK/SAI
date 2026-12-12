@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sai"
+version = "1.0.0"
+description = "SAI — Super Autonomous Intelligence: Kern (Stdlib-only), dual eigen⟷fremd, keine Abhängigkeiten"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+authors = [{ name = "RFOF-NETWORK" }]
+keywords = ["sai", "eai", "ton", "cell-cloud", "dual"]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+    "Private :: Do Not Upload",
+]
+dependencies = []
+
+[project.scripts]
+sai = "sai.__main__:main"
+
+[tool.setuptools]
+packages = ["sai", "sai.core", "sai.adapters"]
