@@ -434,5 +434,50 @@
    "github": "SAI 10"
   },
   "hash": "4880f4998c2aa3d41948c57bc52c7a87bbae96a97174a89b68314519aa84e9fd"
+ },
+ {
+  "nummer": 29,
+  "zeit": "2026-12-12T17:42:55Z",
+  "datei": "ki/motor-bloecke.json",
+  "coin": "SAI 7",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "c85bc960e377834d7bc51b106f9522434fb71e64a5261b03660e45759860725e",
+  "vorher_hash": "4880f4998c2aa3d41948c57bc52c7a87bbae96a97174a89b68314519aa84e9fd",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "021eb0ac8c6f0759a555e89125f401da3e17a0e2bb222ed3f10d683845617033"
+ },
+ {
+  "nummer": 30,
+  "zeit": "2026-12-12T17:42:55Z",
+  "datei": "sai/core/ki_block.py",
+  "coin": "SAI 7",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "933f949a19c0862f6ce998308092ec669ae6010c57d4c8c70341d01df6c3244c",
+  "vorher_hash": "021eb0ac8c6f0759a555e89125f401da3e17a0e2bb222ed3f10d683845617033",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "d1baad117641ace7c0fbf8eccbbc3d186ca937bbb4411ec45179c3dbd934f3cb"
+ },
+ {
+  "nummer": 31,
+  "zeit": "2026-12-12T17:42:55Z",
+  "datei": "tonconnect-manifest.json",
+  "coin": "SAI 7",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "83604b6f904183cde92013e85b945ca963137a3e8cd60156c6816ded79c373ef",
+  "vorher_hash": "d1baad117641ace7c0fbf8eccbbc3d186ca937bbb4411ec45179c3dbd934f3cb",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "80dc5914139995b7375410f9f56deafa23cd9674e6a19b893c88467bcdc1f514"
  }
 ]

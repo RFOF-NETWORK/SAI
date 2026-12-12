@@ -342,19 +342,19 @@ LIVE-Matrix beider Ebenen — SAI 0 (Root, C1–C9, Coins SAI 0–8) und SAI 10 
 
 | Ebene | Chain(s) | Coin(s) | Block (jetzt) | Supply | LPs | Zustand |
 |-------|----------|---------|---------------|--------|-----|---------|
-| SAI 0 | C1 | SAI 0 | 24 | 25u | LP(SAI 0/USDT) · LP(SAI 0/GRAM) | LÄUFT |
-| SAI 0 | C2 | SAI 1 | 26 | 27u | LP(SAI 1/USDT) · LP(SAI 1/GRAM) | LÄUFT |
-| SAI 0 | C3 | SAI 2 | 23 | 24u | LP(SAI 2/USDT) · LP(SAI 2/GRAM) | LÄUFT |
-| SAI 0 | C4 | SAI 3 | 65 | 66u | LP(SAI 3/USDT) · LP(SAI 3/GRAM) | LÄUFT |
-| SAI 0 | C5 | SAI 4 | 17 | 18u | LP(SAI 4/USDT) · LP(SAI 4/GRAM) | LÄUFT |
-| SAI 0 | C6 | SAI 5 | 57 | 58u | LP(SAI 5/USDT) · LP(SAI 5/GRAM) | LÄUFT |
-| SAI 0 | C7 | SAI 6 | 44 | 45u | LP(SAI 6/USDT) · LP(SAI 6/GRAM) | LÄUFT |
-| SAI 0 | C8 | SAI 7 | 29 | 30u | LP(SAI 7/USDT) · LP(SAI 7/GRAM) | LÄUFT |
-| SAI 0 | C9 | SAI 8 | 52 | 53u | LP(SAI 8/USDT) · LP(SAI 8/GRAM) | LÄUFT |
+| SAI 0 | C1 | SAI 0 | 25 | 26u | LP(SAI 0/USDT) · LP(SAI 0/GRAM) | LÄUFT |
+| SAI 0 | C2 | SAI 1 | 29 | 30u | LP(SAI 1/USDT) · LP(SAI 1/GRAM) | LÄUFT |
+| SAI 0 | C3 | SAI 2 | 24 | 25u | LP(SAI 2/USDT) · LP(SAI 2/GRAM) | LÄUFT |
+| SAI 0 | C4 | SAI 3 | 70 | 71u | LP(SAI 3/USDT) · LP(SAI 3/GRAM) | LÄUFT |
+| SAI 0 | C5 | SAI 4 | 18 | 19u | LP(SAI 4/USDT) · LP(SAI 4/GRAM) | LÄUFT |
+| SAI 0 | C6 | SAI 5 | 60 | 61u | LP(SAI 5/USDT) · LP(SAI 5/GRAM) | LÄUFT |
+| SAI 0 | C7 | SAI 6 | 50 | 51u | LP(SAI 6/USDT) · LP(SAI 6/GRAM) | LÄUFT |
+| SAI 0 | C8 | SAI 7 | 32 | 33u | LP(SAI 7/USDT) · LP(SAI 7/GRAM) | LÄUFT |
+| SAI 0 | C9 | SAI 8 | 55 | 56u | LP(SAI 8/USDT) · LP(SAI 8/GRAM) | LÄUFT |
 | SAI 10 | TON ⟷ GitHub | — | Bridge Genesis (0 Vorgänge) | Abbildung der Locks | — | VERSCHRÄNKT DUAL |
 
-**GESAMT (SAI 0–8): 337 Blöcke · 173u · USDT 8,65e-43 · EUR 7,96e-43** · SAI 9 und SAI 10 werden **nicht** gepaart.
-**Zuletzt verankert:** 2026-12-12T16:19:12Z (UTC) · echte Block-Zeit aus C1–C9 · nur `sai historie` schreibt sie neu
+**GESAMT (SAI 0–8): 363 Blöcke · 93u · USDT 9,30e-43 · EUR 8,56e-43** · SAI 9 und SAI 10 werden **nicht** gepaart.
+**Zuletzt verankert:** 2026-12-12T17:42:55Z (UTC) · echte Block-Zeit aus C1–C9 · nur `sai historie` schreibt sie neu
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -380,17 +380,17 @@ LIVE-Matrix beider Ebenen — SAI 0 (Root, C1–C9, Coins SAI 0–8) und SAI 10 
 **Blockhöhen je Chain** (Statistik-Grafik, live aus der Historie — jeder Balken = 1 echter Block):
 
 ```text
-  C1 SAI 0 │████████████████████████ 24
-  C2 SAI 1 │██████████████████████████ 26
-  C3 SAI 2 │███████████████████████ 23
-  C4 SAI 3 │█████████████████████████████████████████████████████████████████ 65
-  C5 SAI 4 │█████████████████ 17
-  C6 SAI 5 │█████████████████████████████████████████████████████████ 57
-  C7 SAI 6 │████████████████████████████████████████████ 44
-  C8 SAI 7 │█████████████████████████████ 29
-  C9 SAI 8 │████████████████████████████████████████████████████ 52
+  C1 SAI 0 │█████████████████████████ 25
+  C2 SAI 1 │█████████████████████████████ 29
+  C3 SAI 2 │████████████████████████ 24
+  C4 SAI 3 │██████████████████████████████████████████████████████████████████████ 70
+  C5 SAI 4 │██████████████████ 18
+  C6 SAI 5 │████████████████████████████████████████████████████████████ 60
+  C7 SAI 6 │██████████████████████████████████████████████████ 50
+  C8 SAI 7 │████████████████████████████████ 32
+  C9 SAI 8 │███████████████████████████████████████████████████████ 55
            └──────────────────────────────
-            9 Genesis (1u) + 328 Änderungs-/Neu-Blöcke = 337
+            9 Genesis (1u) + 354 Änderungs-/Neu-Blöcke = 363
 ```
 
 **Wer ist schon souverän — und womit genau:**

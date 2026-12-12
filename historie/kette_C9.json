@@ -794,5 +794,50 @@
    "github": "SAI 10"
   },
   "hash": "aae8afaf9c14d3780ff6a8958e6d5232c8ce398c1a7af531776b093a65798a35"
+ },
+ {
+  "nummer": 53,
+  "zeit": "2026-12-12T17:42:55Z",
+  "datei": "sai/core/eigentuemer.py",
+  "coin": "SAI 8",
+  "art": "aenderung",
+  "vorher": "ce2fb0a6120ef5ce1fead0ad11bc7b84feae3df983884c67241a0714fbc9e30e",
+  "neu": "6eb8a5ae14518e8e5b13f5827e0b335593a5ab70f646eefd4734c404ece78744",
+  "vorher_hash": "aae8afaf9c14d3780ff6a8958e6d5232c8ce398c1a7af531776b093a65798a35",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "944d93aecea7b815c798ca1f57debe8c93cb039ebe98da72011071aae94214b7"
+ },
+ {
+  "nummer": 54,
+  "zeit": "2026-12-12T17:42:55Z",
+  "datei": "umsetzung.md",
+  "coin": "SAI 8",
+  "art": "aenderung",
+  "vorher": "a6ec84ea37e14f2128cdf824f1d6d845129532be78ffdb48b851d31619a47374",
+  "neu": "29672c74087ebcce804a49cbc38fc7f098eccdd86054324fa3af0c62d06ab4eb",
+  "vorher_hash": "944d93aecea7b815c798ca1f57debe8c93cb039ebe98da72011071aae94214b7",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "7a42c0a8e40712cb53fb300c73d975d56ecf64212ff93f676850d486cf141689"
+ },
+ {
+  "nummer": 55,
+  "zeit": "2026-12-12T17:42:57Z",
+  "datei": "bautagebuch.md",
+  "coin": "SAI 8",
+  "art": "aenderung",
+  "vorher": "cd8ab35049c3a96d8c2b46001ef4e3f96bb6cb1d6c49bb5f9da6b9d1c3aee993",
+  "neu": "37cdc4fbe0d2446732b95f69fec8ac582fcabfc25a59bed0dada6e6d557aa5d7",
+  "vorher_hash": "7a42c0a8e40712cb53fb300c73d975d56ecf64212ff93f676850d486cf141689",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "d4af1e1deee2519e134cf7632083eae45423b39f0ca8d4a071272db2c4562710"
  }
 ]

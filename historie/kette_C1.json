@@ -359,5 +359,20 @@
    "github": "SAI 10"
   },
   "hash": "99d38f7417d41cf7f2d0b4d361f06f56c58eb88a31c6c433308c3a049b139b7f"
+ },
+ {
+  "nummer": 24,
+  "zeit": "2026-12-12T17:42:55Z",
+  "datei": "tests/test_ki_block.py",
+  "coin": "SAI 0",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "33e65d69b7290b7f50df9c6e37525897dc933853f89ce9ab8ddff7b5fdfcdbe2",
+  "vorher_hash": "99d38f7417d41cf7f2d0b4d361f06f56c58eb88a31c6c433308c3a049b139b7f",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "0f4ad590f2aa86fef2a5e8376c4bfddb2253d80df6b1878cec044415997d6398"
  }
 ]

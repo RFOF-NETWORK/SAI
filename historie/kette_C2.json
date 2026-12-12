@@ -389,5 +389,50 @@
    "github": "SAI 10"
   },
   "hash": "2cdf0bcfd487d59e65ff8f15607fe7a2b548ca140d10e0eb9aeeefc3f1b6291d"
+ },
+ {
+  "nummer": 26,
+  "zeit": "2026-12-12T17:42:55Z",
+  "datei": "tests/test_eigentuemer.py",
+  "coin": "SAI 1",
+  "art": "aenderung",
+  "vorher": "15eebc073ac39bd5dae19fc7067eb46f32b9990416cae3fd9138284e951811e9",
+  "neu": "b3693d9cf4b689bf85c774aec3f458358152b3287e7138f74a953beac403e489",
+  "vorher_hash": "2cdf0bcfd487d59e65ff8f15607fe7a2b548ca140d10e0eb9aeeefc3f1b6291d",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "243b4e8da9133b774c42ed570738aeff244f319b9cf2069ad736e146a6109315"
+ },
+ {
+  "nummer": 27,
+  "zeit": "2026-12-12T17:42:55Z",
+  "datei": "tests/test_wallet_ui.js",
+  "coin": "SAI 1",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "078c87d071515903e41fb97500cd4eb05283bfe65021c75bdf98fb107f6eeff9",
+  "vorher_hash": "243b4e8da9133b774c42ed570738aeff244f319b9cf2069ad736e146a6109315",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "94ab570e4600a059bb7210c6a48c1db04e814acdf85f9339974d1c7a62b5cbdd"
+ },
+ {
+  "nummer": 28,
+  "zeit": "2026-12-12T17:42:55Z",
+  "datei": "vendor/tonconnect-ui.min.js",
+  "coin": "SAI 1",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "bbd171213cd16b0c681485232cce6d46d2dcd1fa42810244b9c6f8ef8027b5f0",
+  "vorher_hash": "94ab570e4600a059bb7210c6a48c1db04e814acdf85f9339974d1c7a62b5cbdd",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "75a03c5429397eaa41c4fbe2d4c195341bf48f19ed528bc5d3185eb0a7ce5116"
  }
 ]

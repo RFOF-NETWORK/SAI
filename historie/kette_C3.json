@@ -344,5 +344,20 @@
    "github": "SAI 10"
   },
   "hash": "032dbe8bd95a724239fc3dccb10c164011e0fa1d703e90a433cd6dea37ec5e0f"
+ },
+ {
+  "nummer": 23,
+  "zeit": "2026-12-12T17:42:55Z",
+  "datei": ".github/workflows/dauerlauf.yml",
+  "coin": "SAI 2",
+  "art": "aenderung",
+  "vorher": "f1e50dbbf0c6bbdb15ee628193d16fbdcd8f4214fc88735cf81b0452106da253",
+  "neu": "3ee7fc298c25942d0f6b407ab2a24f93aa7b54e64459fd70b6dc39c062cb5ffb",
+  "vorher_hash": "032dbe8bd95a724239fc3dccb10c164011e0fa1d703e90a433cd6dea37ec5e0f",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "a2f8b7e409163503a4304fd7f0513188687f99a631a0e6960045d491c558b86b"
  }
 ]
