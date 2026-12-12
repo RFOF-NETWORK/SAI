@@ -299,5 +299,20 @@
    "github": "SAI 10"
   },
   "hash": "5338dfc387236acb32044c2f8ee92ea507adc8d73192ade6704b5eb160ed561f"
+ },
+ {
+  "nummer": 20,
+  "zeit": "2026-12-12T13:33:53Z",
+  "datei": "sai/__main__.py",
+  "coin": "SAI 3",
+  "art": "aenderung",
+  "vorher": "29127c84c90c459a3f2570f133e8f13adcd364476951a70982f11b59e71502fa",
+  "neu": "6b046c57a4bcee040383dce5a3b045372e0a4c518eac2feff5d4fa45d67ebc6d",
+  "vorher_hash": "5338dfc387236acb32044c2f8ee92ea507adc8d73192ade6704b5eb160ed561f",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "e4719a85e44bf7706cb969351bc733d6abfbe9aff80c2ff0b1687bc614778c5f"
  }
 ]

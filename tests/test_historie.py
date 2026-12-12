@@ -5,6 +5,8 @@ Coins, nachweisbar/historisch, außerhalb von GitHub, dual parallel
 (TON-SideChain ⟷ GitHub-SideChain, gleichzeitig).
 """
 
+import hashlib
+import json
 import os
 import tempfile
 import unittest
@@ -21,6 +23,7 @@ from sai.core.historie import (
     SIDE_CHAINS,
     Historie,
     chain_von,
+    ordner_hash,
 )
 
 
@@ -132,6 +135,71 @@ class KetteTest(unittest.TestCase):
             d.write("heimlich\n")
         fehler = self.h.pruefe()
         self.assertTrue(any("Gegenwart" in f for f in fehler))
+
+
+class OrdnerHashTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.wurzel = self.tmp.name
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _schreibe(self, name, inhalt):
+        pfad = os.path.join(self.wurzel, name)
+        os.makedirs(os.path.dirname(pfad), exist_ok=True)
+        with open(pfad, "w", encoding="utf-8") as d:
+            d.write(inhalt)
+
+    def test_jeder_ordner_hat_hash_deterministisch(self):
+        self._schreibe("a/b/x.txt", "1\n")
+        self._schreibe("a/y.txt", "2\n")
+        erster = ordner_hash(self.wurzel)
+        zweiter = ordner_hash(self.wurzel)
+        self.assertEqual(erster, zweiter)
+        self.assertEqual(len(erster), 64)
+        self.assertNotEqual(erster, ordner_hash(os.path.join(self.wurzel, "a")))
+
+    def test_ordner_hash_aendert_sich_mit_inhalt(self):
+        pfad = os.path.join(self.wurzel, "a")
+        os.makedirs(pfad)
+        vorbere = ordner_hash(pfad)
+        with open(os.path.join(pfad, "x.txt"), "w", encoding="utf-8") as d:
+            d.write("1\n")
+        danach = ordner_hash(pfad)
+        self.assertNotEqual(vorbere, danach)
+        leer = hashlib.sha256(b"").hexdigest()
+        self.assertEqual(vorbere, leer)
+
+    def test_index_fuehrt_alle_ordner_mit_hash(self):
+        self._schreibe("ordner_a/x.txt", "1\n")
+        self._schreibe("ordner_a/tief/y.txt", "2\n")
+        h = Historie(self.wurzel)
+        h.historisiere()
+        index = json.load(open(h.index_pfad(), encoding="utf-8"))
+        ordner = index["ordner"]
+        self.assertIn(".", ordner)
+        self.assertIn("ordner_a", ordner)
+        self.assertIn("ordner_a/tief", ordner)
+        self.assertEqual(ordner["ordner_a/tief"], ordner_hash(os.path.join(self.wurzel, "ordner_a/tief")))
+        self.assertEqual(ordner["."], ordner_hash(self.wurzel))
+        self.assertEqual(h.pruefe(), [])
+
+    def test_veraenderter_ordner_wird_gemeldet(self):
+        self._schreibe("o/x.txt", "1\n")
+        h = Historie(self.wurzel)
+        h.historisiere()
+        with open(os.path.join(self.wurzel, "o/x.txt"), "w", encoding="utf-8") as d:
+            d.write("2\n")
+        fehler = h.pruefe()
+        self.assertTrue(any("o" in f and "Hash falsch" in f for f in fehler))
+
+    def test_historie_selbst_ausgeschlossen(self):
+        self._schreibe("x.txt", "1\n")
+        h = Historie(self.wurzel)
+        h.historisiere()
+        ordner = json.load(open(h.index_pfad(), encoding="utf-8"))["ordner"]
+        self.assertNotIn("historie", ordner)
 
 
 class DualParallelTest(unittest.TestCase):

@@ -170,6 +170,15 @@ def cmd_qc(args) -> int:
 
 
 def cmd_dauer(args) -> int:
+    if args.pruefe:
+        dl = dauer.Dauerlauf(wurzel=args.wurzel, befehle=[])
+        fehler = dl.pruefe_register()
+        if fehler:
+            for f in fehler:
+                print(f"VERLETZUNG: {f}")
+            return 1
+        print(f"Interaktions-Kette heil: jede Interaktion hat Hash und Id, verkettet ab Genesis ({dauer.GENESIS_HASH[:8]}…).")
+        return 0
     dl = dauer.Dauerlauf(wurzel=args.wurzel, zyklen=args.zyklen, endlos=args.endlos, timeout=args.timeout)
     bericht = dl.lauf()
     modus = "ENDLOS (gebunden auf 64 Zyklen, dann erneut starten)" if args.endlos else f"{bericht['zyklen']} Zyklus/Zyklen"
@@ -455,6 +464,7 @@ def main(argv=None) -> int:
     p_dauer.add_argument("--endlos", action="store_true", help="immer weiter (gebunden: max 64 Zyklen je Lauf, dann erneut starten)")
     p_dauer.add_argument("--timeout", type=int, default=120, help="Timeout je Befehl in Sekunden (max 300)")
     p_dauer.add_argument("--wurzel", default=".")
+    p_dauer.add_argument("--pruefe", action="store_true", help="Interaktions-Kette prüfen: jede Interaktion hat Hash + Id, verkettet ab Genesis")
     p_dauer.set_defaults(func=cmd_dauer)
     p_sch = unter.add_parser("schichten", help="Schichten-Modell eigen ⟷ fremd (parallel, dual): Übersicht + Prüfung + Nacharbeit")
     p_sch.add_argument("--registriere", nargs=3, metavar=("SCHICHT", "eigen|fremd", "NAME"), help="Eintrag nachtragen (idempotent, gebunden)")

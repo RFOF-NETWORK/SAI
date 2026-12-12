@@ -12,11 +12,13 @@ import tempfile
 import unittest
 
 from sai.core.dauerlauf import (
+    GENESIS_HASH,
     MAX_HEILPULSE,
     MAX_TIMEOUT,
     MAX_ZYKLEN,
     Dauerlauf,
     REGISTER_KOPF,
+    interaktions_hash,
     standard_befehle,
 )
 
@@ -173,6 +175,73 @@ class ZyklusTest(unittest.TestCase):
             self.assertEqual(len(bericht["verbessert"]["clis"]), 0)
 
 
+class InteraktionTest(unittest.TestCase):
+    def test_jede_interaktion_hat_hash_und_id(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            register = os.path.join(tmp, "lauf_register.md")
+            dl = Dauerlauf(wurzel=tmp, befehle=[("eins", _py("print('eins')"))], register=register)
+            dl.laufe_befehl(1, "eins", _py("print('eins')"))
+            zeilen = [z for z in open(register, encoding="utf-8").read().splitlines() if z.startswith("|")]
+            daten = [z for z in zeilen if not z.startswith("| Zeit") and not z.startswith("|---")]
+            teile = daten[0].strip("|").split("|")
+            self.assertEqual(len(teile), 7)
+            inter_id, inter_hash = teile[-2].strip(), teile[-1].strip()
+            self.assertTrue(inter_id.startswith("i-") and len(inter_id) == 14)
+            self.assertEqual(len(inter_hash), 64)
+            name = teile[2].strip().split(" (`", 1)[0]
+            kern = teile[2].strip().split("(`", 1)[-1].rsplit("`)", 1)[0]
+            soll = interaktions_hash(GENESIS_HASH, teile[0].strip(), int(teile[1]), name, kern, teile[3].strip(), int(teile[4]))
+            self.assertEqual(inter_hash, soll)
+            self.assertEqual(dl.pruefe_register(), [])
+
+    def test_interaktions_kette_verkettet_ab_genesis(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            register = os.path.join(tmp, "lauf_register.md")
+            dl = Dauerlauf(wurzel=tmp, befehle=[("eins", _py("print('eins')")), ("zwei", _py("print('zwei')"))], register=register)
+            dl.laufe_befehl(1, "eins", _py("print('eins')"))
+            dl.laufe_befehl(1, "zwei", _py("print('zwei')"))
+            hashes = [
+                z.strip().strip("|").split("|")[-1].strip()
+                for z in open(register, encoding="utf-8")
+                if z.startswith("|") and not z.startswith("| Zeit") and not z.startswith("|---")
+            ]
+            self.assertEqual(len(hashes), 2)
+            self.assertNotEqual(hashes[0], hashes[1])
+            self.assertEqual(dl.pruefe_register(), [])
+
+    def test_kette_laeuft_ueber_prozesse_weiter(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            register = os.path.join(tmp, "lauf_register.md")
+            eins = Dauerlauf(wurzel=tmp, befehle=[], register=register)
+            eins.laufe_befehl(1, "eins", _py("print('eins')"))
+            zweites = Dauerlauf(wurzel=tmp, befehle=[], register=register)
+            zweites.laufe_befehl(1, "zwei", _py("print('zwei')"))
+            self.assertEqual(zweites.pruefe_register(), [])
+
+    def test_veraenderte_zeile_wird_gemeldet(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            register = os.path.join(tmp, "lauf_register.md")
+            dl = Dauerlauf(wurzel=tmp, befehle=[], register=register)
+            dl.laufe_befehl(1, "eins", _py("print('eins')"))
+            text = open(register, encoding="utf-8").read().replace("| OK |", "| FEHLER |", 1)
+            open(register, "w", encoding="utf-8").write(text)
+            fehler = dl.pruefe_register()
+            self.assertEqual(len(fehler), 1)
+            self.assertIn("Hash falsch", fehler[0])
+
+    def test_alte_zeilen_bleiben_erhalten_und_werden_uebergangen(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            register = os.path.join(tmp, "lauf_register.md")
+            legacy = "| 2025-01-01T00:00:00Z | 1 | alt | OK | 5 |\n"
+            with open(register, "w", encoding="utf-8") as f:
+                f.write(REGISTER_KOPF + legacy)
+            dl = Dauerlauf(wurzel=tmp, befehle=[], register=register)
+            dl.laufe_befehl(1, "neu", _py("print('neu')"))
+            text = open(register, encoding="utf-8").read()
+            self.assertIn(legacy, text)
+            self.assertEqual(dl.pruefe_register(), [])
+
+
 class BindungTest(unittest.TestCase):
     def test_max_zyklen_gebunden(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -221,7 +290,7 @@ class BindungTest(unittest.TestCase):
                 "manifest",
             ],
         )
-        self.assertEqual(REGISTER_KOPF.count("|"), 12)
+        self.assertEqual(REGISTER_KOPF.count("|"), 16)
 
 
 if __name__ == "__main__":

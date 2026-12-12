@@ -35,6 +35,7 @@ Zyklus ist ein frischer Lauf. So gibt es immer wieder Updates, statt
 sich im Heilen zu drehen.
 """
 
+import hashlib
 import os
 import subprocess
 import sys
@@ -70,10 +71,20 @@ REGISTER_KOPF = """# LAUF-REGISTER — jeder Befehl, der etwas zum Laufen gebrac
 
 Siehe sai/core/dauerlauf.py: durchscannen → laufen lassen → abbrechen →
 verbessern/erweitern → wieder laufen lassen, und so weiter und so fort.
+Jede Interaktion hat Hash und Id — verkettet ab Genesis (jede Interaktion
+hat hash, also auch id; alte 5-Spalten-Zeilen bleiben als Erhaltungsheilung).
 
-| Zeit (UTC) | Zyklus | Befehl | Status | Dauer (ms) |
-|---|---|---|---|---|
+| Zeit (UTC) | Zyklus | Befehl | Status | Dauer (ms) | Id | Hash |
+|---|---|---|---|---|---|---|
 """
+
+GENESIS_HASH = "0" * 64
+"""Die Interaktions-Kette beginnt wie jede History an der Genesis (0*64)."""
+
+
+def interaktions_hash(vorher_hash: str, zeit: str, zyklus: int, name: str, befehl: str, status: str, dauer_ms: int) -> str:
+    roh = f"{vorher_hash}|{zeit}|{zyklus}|{name}|{befehl}|{status}|{dauer_ms}".encode("utf-8")
+    return hashlib.sha256(roh).hexdigest()
 
 
 def _sai_argv(*teile: str) -> List[str]:
@@ -123,6 +134,18 @@ class Dauerlauf:
         self._timeout = timeout
         self._befehle = standard_befehle() if befehle is None else list(befehle)
         self._register = register if register is not None else os.path.join(wurzel, REGISTER_NAME)
+        self._vorher_hash = self._letzter_register_hash()
+
+    def _letzter_register_hash(self) -> str:
+        if not os.path.exists(self._register):
+            return GENESIS_HASH
+        letzter = GENESIS_HASH
+        with open(self._register, "r", encoding="utf-8") as f:
+            for zeile in f:
+                teile = zeile.strip().strip("|").split("|")
+                if len(teile) == 7 and teile[1].strip().isdigit() and len(teile[-1].strip()) == 64:
+                    letzter = teile[-1].strip()
+        return letzter
 
     @property
     def register_pfad(self) -> str:
@@ -134,8 +157,31 @@ class Dauerlauf:
                 f.write(REGISTER_KOPF)
         zeit = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         befehl = " ".join(argv[3:]) if argv[:3] == [sys.executable, "-m", "sai"] else " ".join(argv)
+        inter_hash = interaktions_hash(self._vorher_hash, zeit, zyklus, name, befehl, status, dauer_ms)
+        inter_id = "i-" + inter_hash[:12]
         with open(self._register, "a", encoding="utf-8") as f:
-            f.write(f"| {zeit} | {zyklus} | {name} (`{befehl}`) | {status} | {dauer_ms} |\n")
+            f.write(f"| {zeit} | {zyklus} | {name} (`{befehl}`) | {status} | {dauer_ms} | {inter_id} | {inter_hash} |\n")
+        self._vorher_hash = inter_hash
+
+    def pruefe_register(self) -> List[str]:
+        """Interaktions-Kette nachweisen: jede Id/Hash-Zeile verkettet ab Genesis."""
+        fehler: List[str] = []
+        vorher: str | None = None
+        nr = 0
+        with open(self._register, "r", encoding="utf-8") as f:
+            for zeile in f:
+                teile = zeile.strip().strip("|").split("|")
+                if len(teile) != 7 or not teile[1].strip().isdigit():
+                    continue
+                nr += 1
+                zeit, zyklus, befehl, status, dauer, inter_id, inter_hash = (t.strip() for t in teile)
+                name = befehl.split(" (`", 1)[0]
+                kern = befehl.split("(`", 1)[-1].rsplit("`)", 1)[0]
+                soll = interaktions_hash(vorher or GENESIS_HASH, zeit, int(zyklus), name, kern, status, int(dauer))
+                if inter_hash != soll:
+                    fehler.append(f"Interaktion {nr} ({inter_id}): Hash falsch")
+                vorher = inter_hash
+        return fehler
 
     def laufe_befehl(self, zyklus: int, name: str, argv: List[str]) -> Dict[str, object]:
         """Einen Befehl laufen lassen und ihn registrieren — immer."""

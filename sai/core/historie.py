@@ -27,6 +27,7 @@ import os
 MAX_DATEIEN = 4096
 MAX_SIDE_CHAINS = 64
 MAX_BLOECKE_PRO_KETTE = 4096
+MAX_ORDNER = 4096
 VERZEICHNIS = "historie"
 AUSGESCHLOSSEN = (".git", "__pycache__", VERZEICHNIS, ".venv", "node_modules")
 
@@ -100,6 +101,32 @@ def _dateien(wurzel: str) -> list[str]:
     return gefunden
 
 
+def ordner_hash(pfad: str) -> str:
+    """Jeder Ordner hat einen Hash — Merkle über alle Einträge (Datei: sha256, Ordner: rekursiv)."""
+    eintraege: list[str] = []
+    for name in sorted(os.listdir(pfad)):
+        if name in AUSGESCHLOSSEN or name.endswith((".pyc", ".pyo")):
+            continue
+        voll = os.path.join(pfad, name)
+        if os.path.isdir(voll):
+            eintraege.append(f"{name}/:{ordner_hash(voll)}")
+        else:
+            eintraege.append(f"{name}:{_sha256_datei(voll)}")
+    return hashlib.sha256("\n".join(eintraege).encode("utf-8")).hexdigest()
+
+
+def _ordner(wurzel: str) -> list[str]:
+    gefunden: list[str] = ["."]
+    for basis, ordner, _namen in os.walk(wurzel):
+        ordner[:] = [o for o in ordner if o not in AUSGESCHLOSSEN]
+        for name in sorted(ordner):
+            rel = os.path.relpath(os.path.join(basis, name), wurzel).replace(os.sep, "/")
+            gefunden.append(rel)
+            if len(gefunden) >= MAX_ORDNER:
+                return gefunden
+    return gefunden
+
+
 class Historie:
     """Die SAI-eigene Datei-Historie als 9 Blockketten — außerhalb von GitHub, dual parallel."""
 
@@ -144,6 +171,7 @@ class Historie:
                 json.dump(bloecke, d, ensure_ascii=False, indent=1)
         index = {
             "side_chains": list(self.side_chains),
+            "ordner": {rel: ordner_hash(os.path.join(self.wurzel, rel)) for rel in _ordner(self.wurzel)},
             "ketten": {
                 f"C{k}": {"coin": COIN_DER_CHAIN[k], "bloecke": len(self._geladen[k]),
                           "spitze": self._geladen[k][-1]["hash"]}
@@ -232,4 +260,14 @@ class Historie:
             pfad = os.path.join(self.wurzel, datei)
             if os.path.exists(pfad) and _sha256_datei(pfad) != pruefsumme:
                 fehler.append(f"{datei}: Gegenwart ≠ letzter Block (nachweisbar abweichend)")
+        index_pfad = self.index_pfad()
+        if os.path.exists(index_pfad):
+            with open(index_pfad, encoding="utf-8") as d:
+                index = json.load(d)
+            for rel, soll in sorted(index.get("ordner", {}).items()):
+                voll = os.path.join(self.wurzel, rel)
+                if not os.path.isdir(voll):
+                    fehler.append(f"Ordner {rel}: fehlt (Historie unvollständig)")
+                elif ordner_hash(voll) != soll:
+                    fehler.append(f"Ordner {rel}: Hash falsch")
         return fehler
