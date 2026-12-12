@@ -56,7 +56,8 @@
 | dimensionen.md Tesserakt 4D | `tesserakt.py` | ✓ 16 Ecken, 32 Kanten, 6 Ebenen, Kollaps-Regel Fixpunkt 4D |
 | Schicht 3 Login/Connect | `adapters/sai_auth.py`, `adapters/ton_connect.py` | ✓ eigen SAI ⟷ fremd Telegram/TON, Ports erfüllt |
 | Schicht 4 KI | `adapters/cocoon_ki.py` | ✓ eigen SAI (eAI, Heilung) ⟷ fremd Cocoon, Ports erfüllt |
-| Dual-Formel Motor (Σ vs. Produkt) | `motor.py`, `menge_engine.py` | ✓ beide erhalten: formel="summe" (Standard) \| "produkt", M(t)=9^(t(t+1)/2) exakt |
+| Dual-Formel Motor (Σ vs. Produkt) | `motor.py`, `menge_engine.py` | ✓ BEIDE gelten je Kontext: summe = Zyklen-Daten 1u→92u→66.431u→48.427.562u (dualer_motor.md), produkt = A(t)=u·9^(t(t+1)/2) (ki_rate_engine.md, zusammenfuehrung.md) · **Selbst-Ausführfähigkeit ohne User**: `waehle_formel(kontext)` wählt deterministisch (gebundene Kontext-Tabelle), `sai motor --kontext …` |
+| Autonomer Dauerlauf ohne User und ohne Agent | `.github/workflows/dauerlauf.yml` | ✓ GitHub Actions Cron alle 6 h + workflow_dispatch: Invarianten + `sai dauer --zyklen 1` (19 Befehle) + Interaktions-/Historie-/Verzahnungs-Prüfung + Scan, Nachweis (lauf_register + historie/) als Artefakt 90 Tage — kein Server |
 | privat ⟷ öffentlich (Dual-Schicht) | `vault.py` | ✓ HMAC-SHA256-Keystream-Masking, Erhaltungsheilung: Form bleibt, Inhalt heilt |
 | eigen Storage (offline-first) | `adapters/local_file.py` | ✓ StoragePort erfüllt, lokal/offline, gebatcht schreiben |
 | Heilung ≡ CI/CD-Pipeline (heilung_ci_cd.md) | `abgleich.py` | ✓ INVENTAR/LINT/TEST/FIX/KEEP/PACKAGE gebatcht + parallel, `sai scan` |

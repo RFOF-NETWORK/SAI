@@ -29,6 +29,34 @@ FORMELN = ("summe", "produkt")
             zusammenfuehrung.md: „Supply(t) = u·9^(t(t+1)/2)“, MENGE-Kasten im Kern)
 Der Motor fährt beide gleichzeitig (Erhaltungsheilung: Form bleibt, beide heil)."""
 
+KONTEXT_FORMELN = {
+    "zyklen": "summe",
+    "zyklus": "summe",
+    "kompakt": "summe",
+    "kern": "summe",
+    "genesis": "summe",
+    "menge": "produkt",
+    "supply": "produkt",
+    "superexponentiell": "produkt",
+    "ki_rate": "produkt",
+}
+"""Kontext → Formel: das System entscheidet SELBST, ohne den User —
+deterministisch, aus den .md-Quellen abgeleitet, gebunden an diese Tabelle."""
+
+MAX_KONTEXT = 64
+
+
+def waehle_formel(kontext: str) -> str:
+    """Selbst-Ausführfähigkeit ohne User: der KONTEXT wählt die Formel.
+    Kontext kommt aus der Spec (Zyklen-Diagramm ↔ Menge-Superexponentielle),
+    die Zuordnung ist deterministisch und gebunden (MAX_KONTEXT)."""
+    if len(kontext) > MAX_KONTEXT:
+        raise ValueError(f"kontext laenger als {MAX_KONTEXT} Zeichen")
+    formel = KONTEXT_FORMELN.get(kontext.strip().lower())
+    if formel is None:
+        raise KeyError(f"unbekannter Kontext {kontext!r} — waehle aus {sorted(KONTEXT_FORMELN)}")
+    return formel
+
 
 class DualerMotor:
     """R ⟷ M — geschlossen, dual, parallel. Supply wächst nur (kein Burning)."""

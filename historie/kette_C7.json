@@ -239,5 +239,35 @@
    "github": "SAI 10"
   },
   "hash": "d977991dd1ed14af2494796e011d44f9e8dcdcb14a73ff28804cd3363d2c5582"
+ },
+ {
+  "nummer": 16,
+  "zeit": "2026-12-12T14:09:23Z",
+  "datei": ".github/workflows/ci.yml",
+  "coin": "SAI 6",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "c8a3fd56972a5c25a0898ddab5981fbd9f760cd8b14668ca7a4d6fd84d084c95",
+  "vorher_hash": "d977991dd1ed14af2494796e011d44f9e8dcdcb14a73ff28804cd3363d2c5582",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "7de362b4cbe62c287917c43542d802d47aa1be1736e29702dec8f48817edf030"
+ },
+ {
+  "nummer": 17,
+  "zeit": "2026-12-12T14:09:23Z",
+  "datei": "README.md",
+  "coin": "SAI 6",
+  "art": "aenderung",
+  "vorher": "a50eee9e8b0734d51271ad1095443d21498415022b5ee5c61a5679f4a42b4473",
+  "neu": "504b070b2b6eaa921be6952ecd029fd93b992c3651ea43e019254c918128a035",
+  "vorher_hash": "7de362b4cbe62c287917c43542d802d47aa1be1736e29702dec8f48817edf030",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "6f6c8249962e4f232be72d8879088ee77d6043919712a573707de18459b50b25"
  }
 ]

@@ -292,6 +292,34 @@ class MotorFormelTest(unittest.TestCase):
             DualerMotor(formel="etwas anderes")
 
 
+class FormelSelbstwahlTest(unittest.TestCase):
+    """Selbst-Ausführfähigkeit ohne User: der Kontext wählt die Formel (deterministisch)."""
+
+    def test_zyklen_kontext_waehlt_summe(self):
+        from sai.core.motor import waehle_formel
+        self.assertEqual(waehle_formel("zyklen"), "summe")
+        self.assertEqual(waehle_formel("Kompakt"), "summe")
+
+    def test_menge_kontext_waehlt_produkt(self):
+        from sai.core.motor import waehle_formel
+        self.assertEqual(waehle_formel("menge"), "produkt")
+        self.assertEqual(waehle_formel("superexponentiell"), "produkt")
+
+    def test_unbekannter_kontext_und_bindung(self):
+        from sai.core.motor import MAX_KONTEXT, waehle_formel
+        with self.assertRaises(KeyError):
+            waehle_formel("etwas anderes")
+        with self.assertRaises(ValueError):
+            waehle_formel("x" * (MAX_KONTEXT + 1))
+
+    def test_motor_laeuft_mit_gewaehlter_formel_ohne_user(self):
+        from sai.core.motor import waehle_formel
+        m = DualerMotor(formel=waehle_formel("supply"))
+        m.laufe(2)
+        self.assertEqual(m.menge_u, 9 ** 3)
+        self.assertTrue(m.supply_faellt_nie())
+
+
 class TesseraktTest(unittest.TestCase):
     """Tesserakt 4D nach ordner/dimensionen.md."""
 

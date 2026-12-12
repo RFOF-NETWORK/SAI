@@ -479,5 +479,35 @@
    "github": "SAI 10"
   },
   "hash": "15938b8c1f2316a2ee24ecc0a6ab51fc573a7de516b746548101b389db354456"
+ },
+ {
+  "nummer": 32,
+  "zeit": "2026-12-12T14:09:23Z",
+  "datei": "umsetzung.md",
+  "coin": "SAI 8",
+  "art": "aenderung",
+  "vorher": "7df31180d5f7c1d7fdc4e43a45cf698d3fb0aab2421ac31a7743fef0afa099dd",
+  "neu": "4b8d88617f1c7de5c5bc5fd37f1bb5093d89986c606c3c5a2df221f4bb605fbc",
+  "vorher_hash": "15938b8c1f2316a2ee24ecc0a6ab51fc573a7de516b746548101b389db354456",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "8de82e387fe5044870a9538f4e745a33ebebff578325ba3c381e0cd198a28da2"
+ },
+ {
+  "nummer": 33,
+  "zeit": "2026-12-12T14:09:26Z",
+  "datei": "bautagebuch.md",
+  "coin": "SAI 8",
+  "art": "aenderung",
+  "vorher": "c32573e62e51662f21f6df66b5ef262a4d9b6be52f4832ef644f420ac812af66",
+  "neu": "2474f5ab10c425aa8b1f1444c927e7c4588a0cf552aea145d8673faeee6fbb6d",
+  "vorher_hash": "8de82e387fe5044870a9538f4e745a33ebebff578325ba3c381e0cd198a28da2",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "9dcc6582fa4502bd4ff1103d6266dd9ce08f63b8537223de1492e0986834c043"
  }
 ]

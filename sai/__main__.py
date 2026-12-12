@@ -93,6 +93,19 @@ def reward_engine_apy(zyklus: int):
     return apy(zyklus)
 
 
+def cmd_motor(args) -> int:
+    from sai.core.motor import waehle_formel, KONTEXT_FORMELN
+    schritte = max(0, min(int(args.schritte), 64))
+    formel = waehle_formel(args.kontext)
+    print(f"Kontext '{args.kontext}' → das System waehlt SELBST: Formel '{formel}' (ohne User-Entscheid)")
+    motor = DualerMotor(formel=formel)
+    for t, rate, menge in (motor.schritt() for _ in range(schritte)):
+        print(f"  Schritt {t}: r = {rate:>10,} · Menge = {menge:>15,}u · faellt nie: {motor.supply_faellt_nie()}")
+    print(f"  Kontext-Tabelle ({len(KONTEXT_FORMELN)} Eintraege, gebunden): "
+          + " · ".join(f"{k}→{v}" for k, v in sorted(KONTEXT_FORMELN.items())))
+    return 0
+
+
 def cmd_verify(_args) -> int:
     assert CHAINS * SEKTOR_GRAD == 360
     assert TONNE == 9
@@ -432,6 +445,10 @@ def main(argv=None) -> int:
 
     unter.add_parser("status", help="Kern-Größen zeigen").set_defaults(func=cmd_status)
     unter.add_parser("zyklen", help="3 Zyklen + t* + Vermietung zeigen").set_defaults(func=cmd_zyklen)
+    p_motor = unter.add_parser("motor", help="Dualer Motor R⟷M: das System waehlt die Formel SELBST per Kontext (summe = Zyklen-Daten, produkt = Superexponentiell) — ohne User-Entscheid")
+    p_motor.add_argument("--kontext", default="zyklen", help="Spec-Kontext (zyklen|menge|supply|superexponentiell|...)")
+    p_motor.add_argument("--schritte", type=int, default=3, help="Motor-Schritte (max 64)")
+    p_motor.set_defaults(func=cmd_motor)
     unter.add_parser("verify", help="Kern-Invarianten prüfen").set_defaults(func=cmd_verify)
 
     p_scan = unter.add_parser("scan", help="Deep-Secure-Abgleichs-Scanning")

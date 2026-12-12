@@ -1,6 +1,6 @@
 # SAI — Super Autonomous Intelligence
 
-![Dateien](https://img.shields.io/badge/Dateien-167-blue)
+![Dateien](https://img.shields.io/badge/Dateien-169-blue)
 ![Umfang](https://img.shields.io/badge/Umfang-~3_MB-informational)
 ![Hash](https://img.shields.io/badge/Git-SHA_256-8A2BE2)
 ![Status](https://img.shields.io/badge/Motor-geschlossen_·_dual_·_parallel_·_fertig-brightgreen)
@@ -45,6 +45,10 @@
 
 ```text
 .
+├── .github/
+│   └── workflows/
+│       ├── ci.yml
+│       └── dauerlauf.yml
 ├── dual_abhaengigkeit/
 │   ├── schicht_1_codesprachen.md
 │   ├── schicht_2_funktionen.md
@@ -333,6 +337,7 @@ LIVE-Matrix beider Ebenen — SAI 0 (Root, C1–C9, Coins SAI 0–8) und SAI 10 
 | **Admin** | ✅ | Deploy: 8 eigen-CLIs via die EINE CI/CD-Registry (`cli/INDEX.json`) · Bridge-Regeln 1–5 · Manifest + Scan | `sai qc` · `sai bridge` |
 | **Nutzer (souverän)** | ✅ | Chain-/Block-/Wert-Einsicht in EUR · SAI Login/Connect über Ports (eigen ⟷ fremd) · LOCK/Vermietung in der Cell Cloud (Miete → ewiges Eigentum) · jede Interaktion landet nachweisbar als Block **außerhalb von GitHub** | `sai seiten` · `sai historie` · `sai cellcloud` |
 | **Alle** | ✅ | Stdlib-only, offline, kein Server · dual eigen ⟷ fremd über Ports/Adapter · offenes Register für jede zukünftige Side Chain | `python3 -m sai …` |
+| **Ohne dich & ohne mich (Cron)** | ✅ | GitHub Actions plant den Dauerlauf alle 6 h: Invarianten + 19 Befehle + Interaktions-/Historie-/Verzahnungs-Prüfung + Scan, Nachweis als Artefakt (90 Tage) — **kein Server, läuft nach dem Merge auf main automatisch** | `.github/workflows/dauerlauf.yml` |
 
 ## 🧠 Code — SAI ausführen
 
@@ -343,7 +348,7 @@ Die .md-Spezifikation ist umgesetzt als Python-Paket (`sai/`) — **Stdlib-only*
 | `sai/core/konstanten.py` | u, 9 Chains × 40°, Tonne, 12,5 %, kein Burning |
 | `sai/core/reward_engine.py` | KI-Rate r(t) = 9^t → 81 · 59.049 · 43.046.721 |
 | `sai/core/menge_engine.py` | M(t) = 9^(t(t+1)/2), monoton (kein Burning) |
-| `sai/core/motor.py` | Dualer Motor R ⟷ M, 3 Zyklen (Spec-Daten) |
+| `sai/core/motor.py` | **Dualer Motor R ⟷ M, 3 Zyklen (Spec-Daten)** · **Selbst-Ausführfähigkeit ohne User**: `waehle_formel(kontext)` — der KONTEXT wählt die Formel deterministisch (summe = Zyklen-Daten, produkt = Superexponentiell), gebundene Kontext-Tabelle — `sai motor --kontext zyklen` |
 | `sai/core/coin_regel.py` | 8 × 12,5 % = 100 % |
 | `sai/core/lock_manager.py` | LOCK 12,5 % A ⟷ 12,5 % B abwechselnd · Vermietung 100 % \| 100 % \| 50/50 |
 | `sai/core/crossover.py` | t* zwischen Zyklus 1 und 2 (Zunahme > Abnahme) |
