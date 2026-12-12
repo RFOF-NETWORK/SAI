@@ -2,18 +2,18 @@
  "README.md": {
   "s-0be8967fe646": {
    "ebene": 2,
-   "hash": "0bbf35db86f3621b32f2cc5fc1afe90135a11a075168119cfb35fe82934dd46a",
-   "status": "aktiv",
+   "hash": "804e7882bb4fed22ee17fa0ed1225863e5c3a1155ca2a270d4618e24a6182eeb",
+   "status": "aktualisiert",
    "titel": "## 🧠 Code — SAI ausführen",
-   "updates": 6,
-   "zeile": 359
+   "updates": 7,
+   "zeile": 361
   },
   "s-171fad6278fc": {
    "ebene": 2,
-   "hash": "e3dca3d675ebcd45476f29a51265b18d69ac5ae94dc7326e092e88dd76b10076",
+   "hash": "6577b2717cd4e4aab2fc5db61d84ed281a308db756b03d8e7eb92eba18436031",
    "status": "aktualisiert",
    "titel": "## 👑 SAI 0 & SAI 10 — Souveränitäts-Matrix (wer was wo, schon jetzt)",
-   "updates": 18,
+   "updates": 19,
    "zeile": 294
   },
   "s-2db4eb34d560": {
@@ -1351,7 +1351,7 @@
   "s-7946aa54bbf2": {
    "ebene": 1,
    "hash": "73abe064ae98be41c627905e8138df3dd16cab03bd5befa47b49c13a65b40642",
-   "status": "aktualisiert",
+   "status": "aktiv",
    "titel": "# LAUF-REGISTER — jeder Befehl, der etwas zum Laufen gebracht hat",
    "updates": 16,
    "zeile": 1
@@ -1586,10 +1586,10 @@
   },
   "s-b71337bfd919": {
    "ebene": 2,
-   "hash": "74bf384c13a3c046e4e8420c64dd1028e0f4a08a4f4d0b444f20ba886cf8a511",
-   "status": "aktiv",
+   "hash": "763b255b23a29493b0ce213fb0416d28f7f23b9b2586dacb34a2068b5ef9e193",
+   "status": "aktualisiert",
    "titel": "## Nachrichten-Specs → Code",
-   "updates": 7,
+   "updates": 8,
    "zeile": 38
   },
   "s-d19cd1915ed1": {

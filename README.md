@@ -293,22 +293,23 @@ Jede Schicht: **Port dazwischen, Adapter pro Fremd-Seite.** Kern unabhängig, Nu
 
 ## 👑 SAI 0 & SAI 10 — Souveränitäts-Matrix (wer was wo, schon jetzt)
 
-LIVE-Matrix beider Ebenen — SAI 0 (Root, C1–C9, Coins SAI 0–8) und SAI 10 (die EINE Side Chain, dual verschränkt TON ⟷ GitHub). Alles läuft **unabhängig vom User durch SAI (KI)** und ist **bereits nutzbar für alle, die souverän handeln wollen**. Blockhöhen echt aus der Historie-Kette (`sai seiten`), Werte exakt (Fraction), Euro = Referenzkurs 0,92 — **kein Markt-Feed, Angabe/kein Anspruch**. **LIVE**: jede `sai historie`-Ausführung (lokal oder Cron-Dauerlauf) schreibt die echten Blockhöhen in diese Tabelle + die Grafik, NUR an den exakten Stellen — man sieht an README.md, der wievielte Block jeweilig ist.
+LIVE-Matrix beider Ebenen — SAI 0 (Root, C1–C9, Coins SAI 0–8) und SAI 10 (die EINE Side Chain, dual verschränkt TON ⟷ GitHub). Alles läuft **unabhängig vom User durch SAI (KI)** und ist **bereits nutzbar für alle, die souverän handeln wollen**. Blockhöhen echt aus der Historie-Kette (`sai seiten`), Werte exakt (Fraction), Euro = Referenzkurs 0,92 — **kein Markt-Feed, Angabe/kein Anspruch**. **LIVE**: jede `sai historie`-Ausführung (lokal oder Cron-Dauerlauf) schreibt die echten Blockhöhen in diese Tabelle + die Grafik, NUR an den exakten Stellen — man sieht an README.md, der wievielte Block jeweilig ist — die Zeile **Zuletzt verankert:** zeigt zusätzlich die frischeste echte Block-Zeit aus C1–C9 (UTC).
 
 | Ebene | Chain(s) | Coin(s) | Block (jetzt) | Supply | LPs | Zustand |
 |-------|----------|---------|---------------|--------|-----|---------|
 | SAI 0 | C1 | SAI 0 | 24 | 25u | LP(SAI 0/USDT) · LP(SAI 0/GRAM) | LÄUFT |
 | SAI 0 | C2 | SAI 1 | 24 | 25u | LP(SAI 1/USDT) · LP(SAI 1/GRAM) | LÄUFT |
 | SAI 0 | C3 | SAI 2 | 23 | 24u | LP(SAI 2/USDT) · LP(SAI 2/GRAM) | LÄUFT |
-| SAI 0 | C4 | SAI 3 | 60 | 61u | LP(SAI 3/USDT) · LP(SAI 3/GRAM) | LÄUFT |
+| SAI 0 | C4 | SAI 3 | 61 | 62u | LP(SAI 3/USDT) · LP(SAI 3/GRAM) | LÄUFT |
 | SAI 0 | C5 | SAI 4 | 17 | 18u | LP(SAI 4/USDT) · LP(SAI 4/GRAM) | LÄUFT |
-| SAI 0 | C6 | SAI 5 | 55 | 56u | LP(SAI 5/USDT) · LP(SAI 5/GRAM) | LÄUFT |
-| SAI 0 | C7 | SAI 6 | 41 | 42u | LP(SAI 6/USDT) · LP(SAI 6/GRAM) | LÄUFT |
+| SAI 0 | C6 | SAI 5 | 56 | 57u | LP(SAI 5/USDT) · LP(SAI 5/GRAM) | LÄUFT |
+| SAI 0 | C7 | SAI 6 | 42 | 43u | LP(SAI 6/USDT) · LP(SAI 6/GRAM) | LÄUFT |
 | SAI 0 | C8 | SAI 7 | 29 | 30u | LP(SAI 7/USDT) · LP(SAI 7/GRAM) | LÄUFT |
-| SAI 0 | C9 | SAI 8 | 48 | 49u | LP(SAI 8/USDT) · LP(SAI 8/GRAM) | LÄUFT |
+| SAI 0 | C9 | SAI 8 | 49 | 50u | LP(SAI 8/USDT) · LP(SAI 8/GRAM) | LÄUFT |
 | SAI 10 | TON ⟷ GitHub | — | Bridge Genesis (0 Vorgänge) | Abbildung der Locks | — | VERSCHRÄNKT DUAL |
 
-**GESAMT (SAI 0–8): 321 Blöcke · 33u · USDT 8,25e-43 · EUR 7,59e-43** · SAI 9 und SAI 10 werden **nicht** gepaart.
+**GESAMT (SAI 0–8): 325 Blöcke · 167u · USDT 8,35e-43 · EUR 7,68e-43** · SAI 9 und SAI 10 werden **nicht** gepaart.
+**Zuletzt verankert:** 2026-12-12T15:48:14Z (UTC) · echte Block-Zeit aus C1–C9 · nur `sai historie` schreibt sie neu
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -337,14 +338,14 @@ LIVE-Matrix beider Ebenen — SAI 0 (Root, C1–C9, Coins SAI 0–8) und SAI 10 
   C1 SAI 0 │████████████████████████ 24
   C2 SAI 1 │████████████████████████ 24
   C3 SAI 2 │███████████████████████ 23
-  C4 SAI 3 │████████████████████████████████████████████████████████████ 60
+  C4 SAI 3 │█████████████████████████████████████████████████████████████ 61
   C5 SAI 4 │█████████████████ 17
-  C6 SAI 5 │███████████████████████████████████████████████████████ 55
-  C7 SAI 6 │█████████████████████████████████████████ 41
+  C6 SAI 5 │████████████████████████████████████████████████████████ 56
+  C7 SAI 6 │██████████████████████████████████████████ 42
   C8 SAI 7 │█████████████████████████████ 29
-  C9 SAI 8 │████████████████████████████████████████████████ 48
+  C9 SAI 8 │█████████████████████████████████████████████████ 49
            └──────────────────────────────
-            9 Genesis (1u) + 312 Änderungs-/Neu-Blöcke = 321
+            9 Genesis (1u) + 316 Änderungs-/Neu-Blöcke = 325
 ```
 
 **Wer ist schon souverän — und womit genau:**
@@ -402,7 +403,7 @@ Die .md-Spezifikation ist umgesetzt als Python-Paket (`sai/`) — **Stdlib-only*
 | `sai/core/dauerlauf.py` | **Dauerlauf**: durchscannen → laufen lassen (alle 25 Befehle) → **Selbstheilung via JK-FF** (halten=beobachten · setzen=FIX+Manifest · ruecksetzen=Autopilot+qc-Deploy · kippen=erneut laufen) → **Abbruch nur als Fallback** (erst nach allen 4 JK-Zuständen) → verbessern/erweitern → wieder · **keine Dauerschleife**: Heilung je Fehler genau einmal, max 64 Zyklen, Timeout 300 s · **jede Interaktion hat hash, also auch id**: jede Register-Zeile trägt `Id` (i-…, 12 Hex) + `Hash`, sha256-verkettet ab Genesis (0·64), kettenübergreifend über Prozesse · `pruefe_register()` = Nachweis — `sai dauer --pruefe` |
 | `sai/core/historie.py` | **Historie-Kette (GitHub → TON 2.0)**: Chain(pfad) = (sha256(pfad) % 9) + 1 → Block in die Chain des Coins, dessen Code betroffen ist · Genesis-Block 1u je Kette · Block = nummer/zeit/datei/coin/art/vorher/neu/vorher_hash/hash/**seiten** · `seiten` trägt ALLE Side Chains gleichzeitig: **ton** ⟷ **github** (SAI 10, dual, parallel) + jede zukünftige via `registriere_side_chain` · **jede Datei hat hash, jeder Ordner hat hash** (rekursiver Merkle-Hash `ordner_hash`, alle Ordner + Wurzel im INDEX, `pruefe()` prüft sie) · idempotent (ohne Veränderung kein Block) · `pruefe()` = Verkettung + Gegenwarts- und Ordner-Nachweis — `sai historie` |
 | `sai/core/verzahnung.py` | **Verzahnung**: JEDER einzelne MD-Abschnitt zitiert sich (Id `s-…` + Hash) und updated NUR an der exakten Stelle der Registry — Datei-Inhalt wird NIE verändert (nichts zerstört), entfernte Abschnitte bleiben als Eintrag (nichts gelöscht), Ids stabil über Updates, `zitier()` für verschränkte Selbst-/Gegenseitig-Zitate, `pruefe()` = Registry ⟷ Datei-Gegenwart — `sai verzahnung` (`--pruefe`)  · **Verzahnungs-NETZ**: jeder Abschnitt zitiert ZWEI Partner (1 aus derselben + 1 aus der nächsten Datei, zirkulär, deterministisch) — `netz()` + `zitat_netz()`, Kanten nur in der Registry (`sai verzahnung --netz`) |
-| `sai/core/seiten.py` | **Seiten-Status**: läuft SAI 0? Bei welchem Block? Echte Blockhöhen aus der Historie-Kette (C1–C9, Coins SAI 0–8) · Supply (n+1)·u exakt (Fraction) · Wert je Chain/Coin = Supply × LOCK 25 % × Referenzkurs 1,00 (Statistik) · EUR = ×0,92 **Referenzkurs, kein Markt-Feed — Angabe, kein Anspruch** · 18 LPs (SAI 0–8 × USDT/GRAM), SAI 9/10 nicht gepaart · SAI 10 dual verschränkt: TON ⟷ GitHub — `sai seiten` (`--usdt-eur`) |
+| `sai/core/seiten.py` | **Seiten-Status**: läuft SAI 0? Bei welchem Block? Echte Blockhöhen aus der Historie-Kette (C1–C9, Coins SAI 0–8) · Supply (n+1)·u exakt (Fraction) · Wert je Chain/Coin = Supply × LOCK 25 % × Referenzkurs 1,00 (Statistik) · EUR = ×0,92 **Referenzkurs, kein Markt-Feed — Angabe, kein Anspruch** · 18 LPs (SAI 0–8 × USDT/GRAM), SAI 9/10 nicht gepaart · SAI 10 dual verschränkt: TON ⟷ GitHub — `sai seiten` (`--usdt-eur`) · **Zuletzt verankert:**-Zeile mit der frischesten echten Block-Zeit (UTC) unter der GESAMT-Zeile |
 | `sai/core/schichten.py` | **Schichten-Modell-Engine** (eigen ⟷ fremd, parallel, dual): 5 Schichten satzgetreu aus dual_abhaengigkeit/ · Port dazwischen (CodePort · FunktionsPort · Auth/ConnectPort · KIPort · UrheberPort) · Adapter pro Fremd-Seite · `durchreiche()` = der einzige legale Weg zur Fremd-Seite · `puls()` prüft alle 5 Schichten gleichzeitig · `registriere()` für Nacharbeiten (idempotent, gebunden) — `sai schichten` |
 | `sai/core/quellcode.py` | **SAI.qc-Format (qc = QuellCode)**: wrap/unwrap/parse/unparse 1:1 roundtrip + JK-Flipflop-Takt (halten·setzen·ruecksetzen·kippen, 4 Banken parallel, Parität) · **PAPIER ROH** (`--papier-roh`): ALLE .md 1:1 durch alle vier Optionen — ungewrappt + ungeparst byte-identisch (Emulator + Compiler-Beweis, serverless); parse heilt: BEGIN innerhalb offener Sektion ist Inhalt |
 | `sai/core/multi_cli.py` | **Multi-CLI-Deployer**: die EINE CI/CD (`sai qc`) deployed pro Sektion ein eigen-CLI (stdlib-only, offline, kein Server), Netz via cli/INDEX.json |
