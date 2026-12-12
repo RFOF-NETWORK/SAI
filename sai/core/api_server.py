@@ -1,8 +1,10 @@
 """HTTP-API — 1:1 nach fullstack/backend/api_endpoints.md, Stdlib (http.server).
 
   Bind NUR auf 127.0.0.1 (Loopback) — nie öffentlich erreichbar.
-  Endpoints: /api/status · /api/chains · /api/chains/:id · /api/coins/:id ·
-             /api/coins/:id/lock · /api/rewards · /api/rewards/pow · /api/rewards/pos ·
+  Endpoints: /api/status · /api/chains · /api/chains/:id · /api/chains/:id/blocks ·
+             /api/chains/:id/coins · /api/coins/:id · /api/coins/:id/lock ·
+             POST /api/coins/:id/lock/unite · POST /api/coins/:id/rent ·
+             /api/rewards · /api/rewards/pow · /api/rewards/pos ·
              /api/crossover · /api/ki · /api/ki/rate · /api/ki/acceleration ·
              /api/charts · /api/charts/single|pairs|lp · /api/genesis · /api/tonne ·
              /api/user · POST /api/user/mode
@@ -15,6 +17,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from sai.core.chain_manager import ChainManager
 from sai.core.charts import ChartRegistry
+from sai.core.coin_regel_engine import Coin, apply_coin_rule
 from sai.core.crossover import finde_t_stern
 from sai.core.ki_rate_engine import beschleunigung, zweite_beschleunigung
 from sai.core.konstanten import TONNE, U, BASIS_APY
@@ -54,6 +57,33 @@ def chains_daten() -> list[dict[str, object]]:
         }
         for k, c in cm.chains.items()
     ]
+
+
+def chain_blocks(k: int) -> dict[str, object]:
+    c = ChainManager().chains[k]
+    return {
+        "chain": k,
+        "sektor": f"{c.sektor_start}°–{c.sektor_ende}°",
+        "bloecke": c.blocks,
+    }
+
+
+def chain_coins(k: int) -> dict[str, object]:
+    return {"chain": k, "coins": coin_daten()}
+
+
+def lock_unite(k: int) -> dict[str, object]:
+    coin = Coin()
+    lock = LockManager()
+    apply_coin_rule(coin, Fraction(1), lock)
+    lock.naechster_block()
+    apply_coin_rule(coin, Fraction(1), lock)
+    return {"chain": k, "unite": "12,5%A + 12,5%B -> 25% vereint", "nutzbar": str(coin.vereint_lock())}
+
+
+def coin_rent(k: int, zyklus: int) -> dict[str, object]:
+    modus = LockManager().vermietung_modus(zyklus)
+    return {"chain": k, "zyklus": zyklus, "modus": modus, "gestartet": True}
 
 
 def coin_daten() -> dict[str, object]:
@@ -111,6 +141,10 @@ class SaiApiHandler(BaseHTTPRequestHandler):
             len(teile) == 3 and teile[:2] == ["api", "chains"] and teile[2].isdigit() and 1 <= int(teile[2]) <= 9
         ):
             self._senden(200, chains_daten()[int(teile[2]) - 1])
+        elif len(teile) == 4 and teile[:2] == ["api", "chains"] and teile[2].isdigit() and teile[3] == "blocks":
+            self._senden(200, chain_blocks(int(teile[2])))
+        elif len(teile) == 4 and teile[:2] == ["api", "chains"] and teile[2].isdigit() and teile[3] == "coins":
+            self._senden(200, chain_coins(int(teile[2])))
         elif len(teile) == 3 and teile[:2] == ["api", "coins"] and teile[2].isdigit():
             self._senden(200, coin_daten() | {"id": int(teile[2])})
         elif len(teile) == 4 and teile[:2] == ["api", "coins"] and teile[3] == "lock":
@@ -148,7 +182,8 @@ class SaiApiHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         pfad = self.path.split("?")[0].rstrip("/")
-        if pfad == "/api/user/mode":
+        teile = [t for t in pfad.split("/") if t]
+        if teile == ["api", "user", "mode"]:
             laenge = min(int(self.headers.get("Content-Length", "0") or 0), 4096)
             try:
                 anfrage = json.loads(self.rfile.read(laenge) or b"{}")
@@ -161,6 +196,20 @@ class SaiApiHandler(BaseHTTPRequestHandler):
                 return
             self.server.user_modus = modus
             self._senden(200, {"modus": modus, "ok": True})
+        elif len(teile) == 5 and teile[:2] == ["api", "coins"] and teile[2].isdigit() and teile[3] == "lock" and teile[4] == "unite":
+            self._senden(200, lock_unite(int(teile[2])))
+        elif len(teile) == 4 and teile[:2] == ["api", "coins"] and teile[2].isdigit() and teile[3] == "rent":
+            laenge = min(int(self.headers.get("Content-Length", "0") or 0), 4096)
+            try:
+                anfrage = json.loads(self.rfile.read(laenge) or b"{}")
+            except json.JSONDecodeError:
+                self._senden(400, {"fehler": "ungültiges JSON"})
+                return
+            try:
+                zyklus = int(anfrage.get("zyklus", 1))
+                self._senden(200, coin_rent(int(teile[2]), zyklus))
+            except (TypeError, ValueError):
+                self._senden(400, {"fehler": "zyklus muss 1, 2 oder 3 sein"})
         else:
             self._senden(404, {"fehler": f"unbekannter Pfad: {pfad}"})
 

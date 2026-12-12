@@ -50,6 +50,14 @@ from sai.core.ui import ANSICHTEN, alle_ansichten, ansicht
 from sai.core.charts import ChartRegistry
 from sai.core.tesserakt import kollaps_fixpunkt, zeichnen
 from sai.core.api_server import BIND_HOST, api_server_erzeugen
+from sai.core import autopilot as autop
+from sai.core import quellcode as qcode
+from sai.core import multi_cli as mcli
+from sai.core import dauerlauf as dauer
+from sai.core import schichten as sch
+from sai.core import historie as hist
+from sai.core import verzahnung as vzn
+from sai.core import seiten as stn
 
 
 def cmd_status(_args) -> int:
@@ -118,6 +126,141 @@ def cmd_improve(args) -> int:
         print("  -", p)
     if not args.anwenden:
         print("Zum Anwenden: python -m sai improve --anwenden (FIX: falsch → weg → richtig)")
+    return 0
+
+
+def cmd_auto(args) -> int:
+    ap = autop.Autopilot(wurzel=args.wurzel, zyklen=args.zyklen, batch=args.batch)
+    if args.trocken:
+        paare = ap.scan()
+        print(f"KI-Autopilot Trockenlauf: {len(paare)} Kombination(en) geplant (nichts gebaut):")
+        for a, b in paare:
+            print("  -", autop.modul_name(a, b))
+        print("Bau-Regeln: " + " · ".join(autop.BAU_REGELN))
+        return 0
+    bericht = ap.lauf()
+    print(f"KI-Autopilot: {len(bericht['gebaut'])} Kombi-Modul(e) gebaut (parallel, abhängig, gebatcht).")
+    for name in bericht["gebaut"]:
+        print("  +", name)
+    print("Tagebuch: bautagebuch.md · Registry: sai/core/kombi/INDEX.json (nie wieder anfassen)")
+    return 0
+
+
+def cmd_qc(args) -> int:
+    if args.puls:
+        netz = qcode.JKNetz(zellen=args.zellen)
+        erg = None
+        for protokoll in netz.takt(args.puls):
+            erg = protokoll
+        for name in ("halten", "setzen", "ruecksetzen", "kippen"):
+            z = erg[name]
+            print(f"{name:12} j={z['j']} k={z['k']} q={''.join(map(str, z['q']))} paritaet={z['paritaet']}")
+        print(f"gesamt_paritaet={erg['gesamt_paritaet']} (4 Zustaende parallel, paritaetisch)")
+        return 0
+    if args.trocken:
+        with open(args.qc, "r", encoding="utf-8") as f:
+            sektionen = qcode.parse(f.read())
+        print(f"qc Trockenlauf: {len(sektionen)} Sektion(en) in {args.qc}, nichts deployed")
+        return 0
+    gebaut, index = mcli.deploye(args.qc, args.ziel)
+    mcli.tagebuch(args.ziel, gebaut, args.qc)
+    print(f"Multi-CLI-Deploy: {len(gebaut)} eigen-CLI(s) neu deployed, {len(index)} vernetzt (kein Server).")
+    for name in gebaut:
+        print("  +", f"{args.ziel}/{name}.py")
+    print("Vier Optionen pro CLI: wrap · unwrap · parse · unparse — JK-Takt: --puls N")
+    return 0
+
+
+def cmd_dauer(args) -> int:
+    if args.pruefe:
+        dl = dauer.Dauerlauf(wurzel=args.wurzel, befehle=[])
+        fehler = dl.pruefe_register()
+        if fehler:
+            for f in fehler:
+                print(f"VERLETZUNG: {f}")
+            return 1
+        print(f"Interaktions-Kette heil: jede Interaktion hat Hash und Id, verkettet ab Genesis ({dauer.GENESIS_HASH[:8]}…).")
+        return 0
+    dl = dauer.Dauerlauf(wurzel=args.wurzel, zyklen=args.zyklen, endlos=args.endlos, timeout=args.timeout)
+    bericht = dl.lauf()
+    modus = "ENDLOS (gebunden auf 64 Zyklen, dann erneut starten)" if args.endlos else f"{bericht['zyklen']} Zyklus/Zyklen"
+    print(f"Dauerlauf ({modus}): {bericht['befehle']} Befehle registriert, {bericht['fehler']} Fehler.")
+    verbessert = bericht["verbessert"]
+    print(f"Verbessert/erweitert: {len(verbessert['fixes'])} Fixes · {len(verbessert['kombi'])} Kombi-Module · {len(verbessert['clis'])} CLIs")
+    print(f"Lauf-Register: {dl.register_pfad} — durchscannen → laufen → abbrechen → verbessern → wieder")
+    return 0
+
+
+def cmd_schichten(args) -> int:
+    werk = sch.SchichtenWerk()
+    if args.registriere:
+        nummer, seite, name = args.registriere
+        if not werk.registriere(int(nummer), seite, name):
+            print(f"Registrierung abgelehnt (Schicht {nummer}, {seite}, '{name}' — doppelt oder gebunden)")
+            return 1
+        print(f"Nachgetragen: Schicht {nummer} · {seite} · {name}")
+    print(werk.uebersicht())
+    verletzungen = werk.pruefe()
+    if verletzungen:
+        for v in verletzungen:
+            print(f"VERLETZUNG: {v}")
+        return 1
+    puls = werk.puls()
+    print(f"Puls parallel über alle {len(puls['schichten'])} Schichten: heil={puls['heil']}")
+    return 0
+
+
+def cmd_historie(args) -> int:
+    h = hist.Historie(wurzel=args.wurzel)
+    if args.datei:
+        bloecke = h.historie_datei(args.datei)
+        if not bloecke or (len(bloecke) == 1 and bloecke[0]["art"] == hist.ART_GENESIS):
+            print(f"Keine Blöcke für {args.datei} — erst 'sai historie' laufen lassen.")
+            return 1
+        for b in bloecke:
+            if b["art"] == hist.ART_GENESIS:
+                continue
+            print(f"#{b['nummer']} {b['zeit']} {b['art']:<9} {b['coin']} Chain C{hist.chain_von(args.datei)} · vorher={b['vorher'][:12]}… neu={b['neu'][:12]}…")
+        fehler = h.pruefe()
+        print("Kette heil." if not fehler else f"VERLETZUNG: {fehler}")
+        return 0 if not fehler else 1
+    if args.pruefe:
+        fehler = h.pruefe()
+        if fehler:
+            for f in fehler:
+                print(f"VERLETZUNG: {f}")
+            return 1
+        print("Historie-Ketten heil: Verkettung + Gegenwarts-Nachweis OK (außerhalb von GitHub, dual parallel TON ⟷ GitHub).")
+        return 0
+    bericht = h.historisiere()
+    print(f"Historie: {bericht['neu']} neu · {bericht['veraendert']} verändert · {bericht['entfernt']} entfernt · {bericht['unveraendert']} unverändert")
+    print(f"Blöcke angehängt: {bericht['bloecke']} — dual parallel in: {', '.join(bericht['side_chains'])}")
+    fehler = h.pruefe()
+    print("Ketten heil." if not fehler else f"VERLETZUNG: {fehler}")
+    return 0 if not fehler else 1
+
+
+def cmd_verzahnung(args) -> int:
+    v = vzn.Verzahnung(wurzel=args.wurzel)
+    if args.pruefe:
+        abweichungen = v.pruefe()
+        if abweichungen:
+            for a in abweichungen:
+                print(f"ABWEICHUNG: {a}")
+            return 1
+        print("Verzahnung heil: jeder Abschnitt zitiert sich (Id + Hash), Gegenwart = Registry.")
+        return 0
+    bericht = v.verzahne()
+    print(f"Verzahnung: {bericht['dateien']} MD-Dateien · {bericht['neu']} neu · {bericht['aktualisiert']} aktualisiert (nur an der exakten Stelle) · {bericht['unveraendert']} unverändert · {bericht['entfernt']} entfernt (verbleibt als Eintrag)")
+    abweichungen = v.pruefe()
+    print("Verzahnung heil — nichts zerstört, Inhalt nie verändert." if not abweichungen else f"ABWEICHUNG: {abweichungen}")
+    return 0
+
+
+def cmd_seiten(args) -> int:
+    usdt_eur = Fraction(str(args.usdt_eur).replace(",", "."))
+    b = stn.bericht(wurzel=args.wurzel, usdt_eur=usdt_eur)
+    print(stn.drucke(b))
     return 0
 
 
@@ -329,6 +472,42 @@ def main(argv=None) -> int:
     p_api = unter.add_parser("api", help="HTTP-API nach api_endpoints.md — NUR 127.0.0.1 (Loopback)")
     p_api.add_argument("--port", type=int, default=0)
     p_api.set_defaults(func=cmd_api)
+    p_auto = unter.add_parser("auto", help="KI-Autopilot: autonom weiterbauen in Abwesenheit (Bau-Regeln, gebatcht)")
+    p_auto.add_argument("--zyklen", type=int, default=1)
+    p_auto.add_argument("--batch", type=int, default=4)
+    p_auto.add_argument("--wurzel", default=".")
+    p_auto.add_argument("--trocken", action="store_true", help="nur planen, nichts bauen")
+    p_auto.set_defaults(func=cmd_auto)
+    p_qc = unter.add_parser("qc", help="SAI.qc (qc = QuellCode): Multi-CLI-Deploy via die EINE CI/CD, kein Server")
+    p_qc.add_argument("--qc", default="SAI.qc")
+    p_qc.add_argument("--ziel", default="cli")
+    p_qc.add_argument("--puls", type=int, default=0, help="JK-Takt: 1..64 Pulse, 4 Zustaende parallel paritaetisch")
+    p_qc.add_argument("--zellen", type=int, default=8)
+    p_qc.add_argument("--trocken", action="store_true", help="nur Sektionen zaehlen, nichts deployen")
+    p_qc.set_defaults(func=cmd_qc)
+    p_dauer = unter.add_parser("dauer", help="Dauerlauf: durchscannen → laufen lassen → abbrechen → verbessern/erweitern → wieder (Lauf-Register)")
+    p_dauer.add_argument("--zyklen", type=int, default=1)
+    p_dauer.add_argument("--endlos", action="store_true", help="immer weiter (gebunden: max 64 Zyklen je Lauf, dann erneut starten)")
+    p_dauer.add_argument("--timeout", type=int, default=120, help="Timeout je Befehl in Sekunden (max 300)")
+    p_dauer.add_argument("--wurzel", default=".")
+    p_dauer.add_argument("--pruefe", action="store_true", help="Interaktions-Kette prüfen: jede Interaktion hat Hash + Id, verkettet ab Genesis")
+    p_dauer.set_defaults(func=cmd_dauer)
+    p_sch = unter.add_parser("schichten", help="Schichten-Modell eigen ⟷ fremd (parallel, dual): Übersicht + Prüfung + Nacharbeit")
+    p_sch.add_argument("--registriere", nargs=3, metavar=("SCHICHT", "eigen|fremd", "NAME"), help="Eintrag nachtragen (idempotent, gebunden)")
+    p_sch.set_defaults(func=cmd_schichten, registriere=None)
+    p_seiten = unter.add_parser("seiten", help="Seiten-Status: läuft SAI 0? Blockhöhen, Werte je Coin/Chain/LP, SAI 10 dual TON ⟷ GitHub, Euro (Referenz)")
+    p_seiten.add_argument("--usdt-eur", default="0,92", help="Referenzkurs USDT/EUR (Angabe, kein Markt-Feed)")
+    p_seiten.add_argument("--wurzel", default=".")
+    p_seiten.set_defaults(func=cmd_seiten)
+    p_hist = unter.add_parser("historie", help="Datei-Historie-Kette: jede Datei/Veränderung als Block in die Chain ihres Coins — außerhalb von GitHub, dual parallel TON ⟷ GitHub")
+    p_hist.add_argument("--pruefe", action="store_true", help="Verkettung + Gegenwarts-Nachweis prüfen")
+    p_hist.add_argument("--datei", metavar="PFAD", help="Historie einer einzelnen Datei zeigen (Nachweis)")
+    p_hist.add_argument("--wurzel", default=".")
+    p_hist.set_defaults(func=cmd_historie)
+    p_vzn = unter.add_parser("verzahnung", help="Verschränkte Verzahnung: jeder MD-Abschnitt zitiert sich (Id + Hash), Updates nur an der exakten Stelle — nichts zerstört")
+    p_vzn.add_argument("--pruefe", action="store_true", help="Registry ↔ Datei-Gegenwart abgleichen")
+    p_vzn.add_argument("--wurzel", default=".")
+    p_vzn.set_defaults(func=cmd_verzahnung)
 
     args = parser.parse_args(argv)
     return args.func(args)

@@ -1,0 +1,348 @@
+[
+ {
+  "nummer": 0,
+  "zeit": "genesis",
+  "datei": "-",
+  "coin": "SAI 0",
+  "art": "genesis",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "0000000000000000000000000000000000000000000000000000000000000000",
+  "vorher_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "wert": "1u",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "55a5c134172f6f92d0035bfa198a9bf0084ad3ee84cb4667e284ef8d5e3d1543"
+ },
+ {
+  "nummer": 1,
+  "zeit": "2026-12-12T13:24:58Z",
+  "datei": "cell_cloud.md",
+  "coin": "SAI 0",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "3296eb62dd5537b7b2ca12ec074c344a0b7685b73df44aeab11dd9be296efc31",
+  "vorher_hash": "55a5c134172f6f92d0035bfa198a9bf0084ad3ee84cb4667e284ef8d5e3d1543",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "f0552f1dcb7350f3977e7d1b7d49edd6fa0a799ea6ca897b0b2a144d31640f86"
+ },
+ {
+  "nummer": 2,
+  "zeit": "2026-12-12T13:24:58Z",
+  "datei": "contracts/vermietung.tact",
+  "coin": "SAI 0",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "3414a92e94adfe4c753e9347fddaba0e633605b4a0638495dca76cb2376663c2",
+  "vorher_hash": "f0552f1dcb7350f3977e7d1b7d49edd6fa0a799ea6ca897b0b2a144d31640f86",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "69381447085b8c19ff6b3c128b8226ae1887f31a8e6aec24a0b4da6e0554fd60"
+ },
+ {
+  "nummer": 3,
+  "zeit": "2026-12-12T13:24:58Z",
+  "datei": "fullstack/backend/api_endpoints.md",
+  "coin": "SAI 0",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "6554597a56bf07fb5e656e86c51a4e3aaa17e12a7e0dd6a7dfcab26b743c67d7",
+  "vorher_hash": "69381447085b8c19ff6b3c128b8226ae1887f31a8e6aec24a0b4da6e0554fd60",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "863782a3e566bb29a05b9b5e7cc49d7231826eba35afed4db767580255d37be1"
+ },
+ {
+  "nummer": 4,
+  "zeit": "2026-12-12T13:24:58Z",
+  "datei": "fullstack/backend/database_schema.md",
+  "coin": "SAI 0",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "1795ef576e3cdeeda91beae84524850041698e0591f212001fc22bbda592dffc",
+  "vorher_hash": "863782a3e566bb29a05b9b5e7cc49d7231826eba35afed4db767580255d37be1",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "3e4be20f04308e4f31d74e79b5a47e677faf3e00a52aa41ca7470219ee0f3063"
+ },
+ {
+  "nummer": 5,
+  "zeit": "2026-12-12T13:24:58Z",
+  "datei": "fullstack/frontend/ui_coins.md",
+  "coin": "SAI 0",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "c2300735071f1efe96d6ee92123f9e15a273724719bb5b6e781ba8d03e26cdee",
+  "vorher_hash": "3e4be20f04308e4f31d74e79b5a47e677faf3e00a52aa41ca7470219ee0f3063",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "f627e1cd17cf3476971403ec144651e6d30e78780a85a3f4a90a3c77156618c3"
+ },
+ {
+  "nummer": 6,
+  "zeit": "2026-12-12T13:24:58Z",
+  "datei": "fullstack_repo.md",
+  "coin": "SAI 0",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "6c8087f0a0f2eb31db76ce18ec31dc5c114beae5d82a6baf83daa7e10c923f79",
+  "vorher_hash": "f627e1cd17cf3476971403ec144651e6d30e78780a85a3f4a90a3c77156618c3",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "3ffbe1ab2858182337df6a59223646ed22ac9de7a8c94fd27c3b9b08e7673e83"
+ },
+ {
+  "nummer": 7,
+  "zeit": "2026-12-12T13:24:58Z",
+  "datei": "gesendet/gesendet_00_meine_nachricht.md",
+  "coin": "SAI 0",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "dd7b5d952a99caa46a82438d22ba95e62d32e0072b87261919b3706939ed7d3c",
+  "vorher_hash": "3ffbe1ab2858182337df6a59223646ed22ac9de7a8c94fd27c3b9b08e7673e83",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "b4c7f10f896e3a6c763a80e640195c68fee05a75708ad8f10bd8978806d10dab"
+ },
+ {
+  "nummer": 8,
+  "zeit": "2026-12-12T13:24:58Z",
+  "datei": "gesendet/gesendet_07_meine_nachrichten_chat.md",
+  "coin": "SAI 0",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "70d99e90ded133b5f4592e99b97fc93ee0e7aebfd4934971543a14e7cddeb5f5",
+  "vorher_hash": "b4c7f10f896e3a6c763a80e640195c68fee05a75708ad8f10bd8978806d10dab",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "64a24359c50054945e7f6e12e1b8635b3844880136d0f365aa3dbde0437b32f7"
+ },
+ {
+  "nummer": 9,
+  "zeit": "2026-12-12T13:24:58Z",
+  "datei": "ordner/dimensionen.md",
+  "coin": "SAI 0",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "8d21a50c928688dedee25083df28a3ada087d21e297d1b0778b1207b0f4cc53e",
+  "vorher_hash": "64a24359c50054945e7f6e12e1b8635b3844880136d0f365aa3dbde0437b32f7",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "959e106742410dd51c90c59f4101386c92d37571c007b5951394b3f59fc373c9"
+ },
+ {
+  "nummer": 10,
+  "zeit": "2026-12-12T13:24:58Z",
+  "datei": "ordner/zirkel_mandala.md",
+  "coin": "SAI 0",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "3cd83c089521ab425381f27fee57d30d601da9f9d484f75b49dd1742bb1ecb7e",
+  "vorher_hash": "959e106742410dd51c90c59f4101386c92d37571c007b5951394b3f59fc373c9",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "73af2d7fd94e5a32507107d4cb15e9caf252921b19fb438e0fc2d415f5919a03"
+ },
+ {
+  "nummer": 11,
+  "zeit": "2026-12-12T13:24:58Z",
+  "datei": "pyproject.toml",
+  "coin": "SAI 0",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "f99fa4fd05420725033db2287c2c3a4b3fea6089193a142a07053578cc2116f0",
+  "vorher_hash": "73af2d7fd94e5a32507107d4cb15e9caf252921b19fb438e0fc2d415f5919a03",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "46f089a80819f66362d9edffd4aac6eb7176d633adb218b5bc797441657aedd0"
+ },
+ {
+  "nummer": 12,
+  "zeit": "2026-12-12T13:24:58Z",
+  "datei": "sai/core/__init__.py",
+  "coin": "SAI 0",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "764cb6c7d9d79a138ca86ea4dd34b1181a2b037121379b51417016b3c08deb34",
+  "vorher_hash": "46f089a80819f66362d9edffd4aac6eb7176d633adb218b5bc797441657aedd0",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "e2633979cb4ff236e9ffdeba471350371351254936629183aba3350f1d774980"
+ },
+ {
+  "nummer": 13,
+  "zeit": "2026-12-12T13:24:58Z",
+  "datei": "sai/core/charts.py",
+  "coin": "SAI 0",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "3f3d8957b15fd28a6338af4145e6eaba2c03851cb0017d06ea472185db7f3f42",
+  "vorher_hash": "e2633979cb4ff236e9ffdeba471350371351254936629183aba3350f1d774980",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "f0534e110e9e01a11ae10886f4a37b93a1209e43e71071368bf572a32edb41ce"
+ },
+ {
+  "nummer": 14,
+  "zeit": "2026-12-12T13:24:58Z",
+  "datei": "sai/core/historie.py",
+  "coin": "SAI 0",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "5cf01233d7716b926b293d5d62f61f2b63b2dd468be23736a7980dbe44a9a4b7",
+  "vorher_hash": "f0534e110e9e01a11ae10886f4a37b93a1209e43e71071368bf572a32edb41ce",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "d465bc818391e0b4fc8eed2b8918021b6774d5ba93932b57827ab3531d0b0f98"
+ },
+ {
+  "nummer": 15,
+  "zeit": "2026-12-12T13:24:58Z",
+  "datei": "sai/core/kombi/kombi_ki_rate_engine__menge_engine.py",
+  "coin": "SAI 0",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "73bae8d479ec59aacd9f6ac44f63222ec58dc6f1de0688ace3ca2ffcf6337ad6",
+  "vorher_hash": "d465bc818391e0b4fc8eed2b8918021b6774d5ba93932b57827ab3531d0b0f98",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "1d90214f46918a31a6c65da33b5e360ceead95afd932ef8e3dd0a34436a761f5"
+ },
+ {
+  "nummer": 16,
+  "zeit": "2026-12-12T13:24:58Z",
+  "datei": "sai/core/konstanten.py",
+  "coin": "SAI 0",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "6e88eb299af5d6bf6a1d88e20b9ee545a595efca0ab82e1b6059a6c8a360f7c8",
+  "vorher_hash": "1d90214f46918a31a6c65da33b5e360ceead95afd932ef8e3dd0a34436a761f5",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "e60698d7bbdf5f4367b2cbddf45f24cbbcbf31c3dbdc8c7a5b1b6f4c5fb89ab7"
+ },
+ {
+  "nummer": 17,
+  "zeit": "2026-12-12T13:24:58Z",
+  "datei": "sai/core/quellcode.py",
+  "coin": "SAI 0",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "e3d625c534c58be60345a7b43cb353048c146e3cd1357b233a3c6b611bea7e32",
+  "vorher_hash": "e60698d7bbdf5f4367b2cbddf45f24cbbcbf31c3dbdc8c7a5b1b6f4c5fb89ab7",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "928716d24b9ad2dbc6f408cea970b878c77e2adf9d0bb4fa5a63fb0a39ee2fcb"
+ },
+ {
+  "nummer": 18,
+  "zeit": "2026-12-12T13:24:58Z",
+  "datei": "sai/core/schichten.py",
+  "coin": "SAI 0",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "6d52dfc1eb931c3a92adfc4978d40015cfa8acad85fc76202dd7995e11536485",
+  "vorher_hash": "928716d24b9ad2dbc6f408cea970b878c77e2adf9d0bb4fa5a63fb0a39ee2fcb",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "4b8ec30f0ffc6db831d81e0116105cb90251d1d8fe351c8face9ddfb6685a83c"
+ },
+ {
+  "nummer": 19,
+  "zeit": "2026-12-12T13:24:58Z",
+  "datei": "sai/core/vault.py",
+  "coin": "SAI 0",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "3cfb089cc80d9d0b09fae8901b511f4bc5097d9631fe696a8fba26795f2c0c9e",
+  "vorher_hash": "4b8ec30f0ffc6db831d81e0116105cb90251d1d8fe351c8face9ddfb6685a83c",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "a306b582914a57e412f6e6c077129df92587421d629bf45021f325e56c6d4f98"
+ },
+ {
+  "nummer": 20,
+  "zeit": "2026-12-12T13:24:58Z",
+  "datei": "tests/test_schichten.py",
+  "coin": "SAI 0",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "5ccbd7d43740e3ba1a26c8251b3115812d5f6ecfacc26f8e2038571e29c99e2e",
+  "vorher_hash": "a306b582914a57e412f6e6c077129df92587421d629bf45021f325e56c6d4f98",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "37bebd613fe31a3c713bd062b0fd3de387a47ad7b3d917a89bafbb48d113e6cf"
+ },
+ {
+  "nummer": 21,
+  "zeit": "2026-12-12T13:24:58Z",
+  "datei": "tests/test_umsetzung.py",
+  "coin": "SAI 0",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "f41035d5b4a261aefed041258810bfefc4b8ee03c4ccb84b58208e9864a5f294",
+  "vorher_hash": "37bebd613fe31a3c713bd062b0fd3de387a47ad7b3d917a89bafbb48d113e6cf",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "bde995bdbadaabbccc85c1208e545150f88d329d6e776e2d51b73be42f7ad362"
+ },
+ {
+  "nummer": 22,
+  "zeit": "2026-12-12T13:33:53Z",
+  "datei": "sai/core/historie.py",
+  "coin": "SAI 0",
+  "art": "aenderung",
+  "vorher": "5cf01233d7716b926b293d5d62f61f2b63b2dd468be23736a7980dbe44a9a4b7",
+  "neu": "2b567f15f1f2a78e6bedea15551e557b0d889a5879adfcdc8bef8d45662edf94",
+  "vorher_hash": "bde995bdbadaabbccc85c1208e545150f88d329d6e776e2d51b73be42f7ad362",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "f25032256c3313792603756f961e7a2070c123abd68f5d3f3886467a8901137e"
+ }
+]
