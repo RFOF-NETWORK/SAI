@@ -100,14 +100,19 @@
 ├── sai/
 │   ├── adapters/
 │   │   ├── __init__.py
-│   │   └── local_file.py
+│   │   ├── cocoon_ki.py
+│   │   ├── local_file.py
+│   │   ├── sai_auth.py
+│   │   └── ton_connect.py
 │   ├── core/
 │   │   ├── __init__.py
 │   │   ├── abgleich.py
+│   │   ├── api_server.py
 │   │   ├── block_producer.py
 │   │   ├── cell_cloud.py
 │   │   ├── cell_kette.py
 │   │   ├── chain_manager.py
+│   │   ├── charts.py
 │   │   ├── coin_regel.py
 │   │   ├── coin_regel_engine.py
 │   │   ├── crossover.py
@@ -118,8 +123,11 @@
 │   │   ├── lock_manager.py
 │   │   ├── menge_engine.py
 │   │   ├── motor.py
+│   │   ├── persistenz.py
 │   │   ├── reward_engine.py
 │   │   ├── side_chain.py
+│   │   ├── tesserakt.py
+│   │   ├── ui.py
 │   │   ├── vault.py
 │   │   └── wert_pfad.py
 │   ├── tests/
@@ -129,10 +137,12 @@
 │   └── ports.py
 ├── tests/
 │   ├── test_cell_cloud.py
+│   ├── test_fertigstellung.py
 │   ├── test_invariants.py
 │   ├── test_ready_player_one.py
 │   └── test_umsetzung.py
 ├── .gitignore
+├── LICENSE
 ├── README.md
 ├── ReadyPlayerOneTON-SAI.md
 ├── alle_ascii_grafiken_sammlung.md
@@ -143,6 +153,7 @@
 ├── gesamtes_system_user_ki.md
 ├── heilung_ci_cd.md
 ├── kern.md
+├── pyproject.toml
 ├── reihenfolge_analyse.md
 ├── sai_0_bis_10_ton_side_chain.md
 ├── sai_ton_usdt_extension.md

@@ -56,7 +56,10 @@
 | dimensionen.md Tesserakt 4D | `tesserakt.py` | ✓ 16 Ecken, 32 Kanten, 6 Ebenen, Kollaps-Regel Fixpunkt 4D |
 | Schicht 3 Login/Connect | `adapters/sai_auth.py`, `adapters/ton_connect.py` | ✓ eigen SAI ⟷ fremd Telegram/TON, Ports erfüllt |
 | Schicht 4 KI | `adapters/cocoon_ki.py` | ✓ eigen SAI (eAI, Heilung) ⟷ fremd Cocoon, Ports erfüllt |
-| Dual-Formel Motor (Σ vs. Produkt) | `motor.py` | ✓ beide erhalten: formel="summe" (Standard) \| "produkt" — Entscheidung beim USER |
+| Dual-Formel Motor (Σ vs. Produkt) | `motor.py`, `menge_engine.py` | ✓ beide erhalten: formel="summe" (Standard) \| "produkt", M(t)=9^(t(t+1)/2) exakt |
+| privat ⟷ öffentlich (Dual-Schicht) | `vault.py` | ✓ HMAC-SHA256-Keystream-Masking, Erhaltungsheilung: Form bleibt, Inhalt heilt |
+| eigen Storage (offline-first) | `adapters/local_file.py` | ✓ StoragePort erfüllt, lokal/offline, gebatcht schreiben |
+| Heilung ≡ CI/CD-Pipeline (heilung_ci_cd.md) | `abgleich.py` | ✓ INVENTAR/LINT/TEST/FIX/KEEP/PACKAGE gebatcht + parallel, `sai scan` |
 | Paket + Recht | `pyproject.toml`, `LICENSE` | ✓ Stdlib-only, `sai`-Befehl, alle Rechte vorbehalten |
 | N33/N34 Sammlungen | .md-Dateien (Spec-Ebene) | ✓ alle_ascii_grafiken_sammlung.md, vollstaendige_sammlung.md |
 
