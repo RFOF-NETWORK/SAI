@@ -22,10 +22,12 @@ CYCLE_DATA = {
 
 
 FORMELN = ("summe", "produkt")
-"""Zwei Spec-Formeln, beide erhalten (Erhaltungsheilung):
-  summe   — Supply = 9 + Σ 9^t (ordner/dualer_motor.md, Zyklen-Daten)
-  produkt — Supply = u·9^(t(t+1)/2) (ordner/ki_rate_engine.md, superexponentiell)
-Die Entscheidung, welche gilt, bleibt beim USER — der Motor fährt beide."""
+"""Beide Spec-Formeln GELTEN (USER-Entscheid 2026-12-12: beides) — je Kontext:
+  summe   — Zyklen-Daten 1u→92u→66.431u→48.427.562u (ordner/dualer_motor.md,
+            Kompakt-Diagramm ZYKLUS 1–3, Kern-Diagramm)
+  produkt — Superexponentielle Menge A(t) = u·9^(t(t+1)/2) (ordner/ki_rate_engine.md,
+            zusammenfuehrung.md: „Supply(t) = u·9^(t(t+1)/2)“, MENGE-Kasten im Kern)
+Der Motor fährt beide gleichzeitig (Erhaltungsheilung: Form bleibt, beide heil)."""
 
 
 class DualerMotor:
