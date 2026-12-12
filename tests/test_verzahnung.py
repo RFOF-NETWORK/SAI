@@ -85,6 +85,23 @@ class VerzahnungTest(unittest.TestCase):
         v.verzahne()
         self.assertEqual(list(v.registry["doc.md"])[0], sid)
 
+    def test_einfuegen_verschiebt_keine_ids(self):
+        pfad = self._schreibe("doc.md", "# A\nx\n\n# B\ny\n\n# C\nz\n")
+        v = Verzahnung(self.basis)
+        v.verzahne()
+        sid_b_alt = [sid for sid, e in v.registry["doc.md"].items() if e["titel"] == "# B"][0]
+        sid_c_alt = [sid for sid, e in v.registry["doc.md"].items() if e["titel"] == "# C"][0]
+        with open(pfad, "w", encoding="utf-8") as d:
+            d.write("# A\nx\n\n# A2\nneu\n\n# B\ny\n\n# C\nz\n")
+        bericht = v.verzahne()
+        self.assertEqual(bericht["entfernt"], 0)
+        self.assertEqual(bericht["aktualisiert"], 0)
+        self.assertEqual(bericht["neu"], 1)
+        statusse = {e["titel"]: e["status"] for e in v.registry["doc.md"].values()}
+        self.assertEqual(set(statusse.values()), {STATUS_AKTIV})
+        self.assertEqual([sid for sid, e in v.registry["doc.md"].items() if e["titel"] == "# B"][0], sid_b_alt)
+        self.assertEqual([sid for sid, e in v.registry["doc.md"].items() if e["titel"] == "# C"][0], sid_c_alt)
+
     def test_entfernt_bleibt_erhalten_nichts_geloescht(self):
         pfad = self._schreibe("doc.md", "# Eins\nA\n\n# Zwei\nB\n")
         v = Verzahnung(self.basis)

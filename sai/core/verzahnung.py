@@ -6,7 +6,9 @@ updated, updatet er auch die MD-Dateien, durch verschränkte Verzahnung nur an
 den jeweiligen Stellen, also intelligent zueinander."
 
   · Abschnitt = von einer Überschrift (# .. ######) bis zur nächsten Überschrift
-  · Id = "s-" + sha256(datei#titel#nr)[:12]  — stabil über Inhalt-Updates hinweg
+  · Id = "s-" + sha256(datei#titel#nr)[:12] — nr = Vorkommen des Titels in der Datei
+    (stabil über Inhalt-Updates UND Einfügungen hinweg: ein neuer Abschnitt
+    verschiebt die Ids keiner anderen Sektion, nichts rutscht, nichts zerstört)
   · Hash = sha256 über den exakten Abschnittstext — jede Änderung sichtbar
   · UPDATE NUR AN DER EXAKTEN STELLE: Inhalt wird NIE verändert (nichts zerstört);
     nur der Registry-Eintrag des betroffenen Abschnitts wird aktualisiert
@@ -99,7 +101,10 @@ class Verzahnung:
                 text = d.read()
             eintraege = self.registry.setdefault(datei, {})
             gesehen = set()
-            for nr, abschnitt in enumerate(abschnitte(text), start=1):
+            vorkommen: dict[str, int] = {}
+            for abschnitt in abschnitte(text):
+                vorkommen[abschnitt["titel"]] = vorkommen.get(abschnitt["titel"], 0) + 1
+                nr = vorkommen[abschnitt["titel"]]
                 sid = "s-" + hashlib.sha256(f"{datei}#{abschnitt['titel']}#{nr}".encode("utf-8")).hexdigest()[:12]
                 gesehen.add(sid)
                 eintrag = eintraege.get(sid)

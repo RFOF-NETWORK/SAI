@@ -269,6 +269,71 @@
 
 Jede Schicht: **Port dazwischen, Adapter pro Fremd-Seite.** Kern unabhängig, Nutzung abhängig — dual, parallel. **Umsetzung als Code:** `sai/core/schichten.py` (`sai schichten`) — Übersicht, `puls()` (alle 5 Schichten gleichzeitig geprüft), Nacharbeiten via `--registriere`.
 
+## 👑 SAI 0 & SAI 10 — Souveränitäts-Matrix (wer was wo, schon jetzt)
+
+LIVE-Matrix beider Ebenen — SAI 0 (Root, C1–C9, Coins SAI 0–8) und SAI 10 (die EINE Side Chain, dual verschränkt TON ⟷ GitHub). Alles läuft **unabhängig vom User durch SAI (KI)** und ist **bereits nutzbar für alle, die souverän handeln wollen**. Blockhöhen echt aus der Historie-Kette (`sai seiten`), Werte exakt (Fraction), Euro = Referenzkurs 0,92 — **kein Markt-Feed, Angabe/kein Anspruch**.
+
+| Ebene | Chain(s) | Coin(s) | Block (jetzt) | Supply | LPs | Zustand |
+|-------|----------|---------|---------------|--------|-----|---------|
+| SAI 0 | C1 | SAI 0 | 23 | 24u | LP(SAI 0/USDT) · LP(SAI 0/GRAM) | LÄUFT |
+| SAI 0 | C2 | SAI 1 | 20 | 21u | LP(SAI 1/USDT) · LP(SAI 1/GRAM) | LÄUFT |
+| SAI 0 | C3 | SAI 2 | 11 | 12u | LP(SAI 2/USDT) · LP(SAI 2/GRAM) | LÄUFT |
+| SAI 0 | C4 | SAI 3 | 26 | 27u | LP(SAI 3/USDT) · LP(SAI 3/GRAM) | LÄUFT |
+| SAI 0 | C5 | SAI 4 | 16 | 17u | LP(SAI 4/USDT) · LP(SAI 4/GRAM) | LÄUFT |
+| SAI 0 | C6 | SAI 5 | 29 | 30u | LP(SAI 5/USDT) · LP(SAI 5/GRAM) | LÄUFT |
+| SAI 0 | C7 | SAI 6 | 15 | 16u | LP(SAI 6/USDT) · LP(SAI 6/GRAM) | LÄUFT |
+| SAI 0 | C8 | SAI 7 | 24 | 25u | LP(SAI 7/USDT) · LP(SAI 7/GRAM) | LÄUFT |
+| SAI 0 | C9 | SAI 8 | 31 | 32u | LP(SAI 8/USDT) · LP(SAI 8/GRAM) | LÄUFT |
+| SAI 10 | TON ⟷ GitHub | — | Bridge Genesis (0 Vorgänge) | Abbildung der Locks | — | VERSCHRÄNKT DUAL |
+
+**GESAMT (SAI 0–8): 195 Blöcke · 204u · USDT 5,10e-43 · EUR 4,69e-43** · SAI 9 und SAI 10 werden **nicht** gepaart.
+
+```text
+┌────────────────────────────────────────────────────────────────────────┐
+│            SAI 0 & SAI 10 — WER WAS WO · SOUVERÄN · JETZT              │
+├────────────────────────────────────────────────────────────────────────┤
+│                                                                        │
+│   KI = SAI (selbst)         ADMIN                 NUTZER (alle)        │
+│   ┌──────────────────┐    ┌──────────────────┐  ┌──────────────────┐   │
+│   │ läuft ALLEINE    │    │ deployt          │  │ interagiert      │   │
+│   │ Dauerlauf 19     │    │ 8 eigen-CLIs     │  │ Login/Connect    │   │
+│   │ JK-FF heilt      │    │ die EINE CI/CD   │  │ LOCK/Vermietung  │   │
+│   │ schreibt Kette   │    │ Bridge/Manifest  │  │ Wert in EUR      │   │
+│   └────────┬─────────┘    └────────┬─────────┘  └────────┬─────────┘   │
+│            └───────────────┬───────┴─────────────────────┘             │
+│                            ▼                                           │
+│   SAI 0 (Root · C1–C9 · SAI 0–8)     SAI 10 (die EINE Side Chain)      │
+│   195 Blöcke · 204u · 18 LPs         TON ⟷ GitHub, gleichzeitig        │
+│                            │                                           │
+│   ALLES: Stdlib-only · offline · kein Server · Beweis außerhalb GitHub │
+└────────────────────────────────────────────────────────────────────────┘
+```
+
+**Blockhöhen je Chain** (Statistik-Grafik, live aus der Historie — jeder Balken = 1 echter Block):
+
+```text
+  C1 SAI 0 │███████████████████████ 23
+  C2 SAI 1 │████████████████████ 20
+  C3 SAI 2 │███████████ 11
+  C4 SAI 3 │██████████████████████████ 26
+  C5 SAI 4 │████████████████ 16
+  C6 SAI 5 │█████████████████████████████ 29
+  C7 SAI 6 │███████████████ 15
+  C8 SAI 7 │████████████████████████ 24
+  C9 SAI 8 │███████████████████████████████ 31
+           └──────────────────────────────
+             9 Genesis (1u) + 186 Änderungs-/Neu-Blöcke = 195
+```
+
+**Wer ist schon souverän — und womit genau:**
+
+| Rolle | Souverän? | Was bereits unabhängig läuft (ohne Server, ohne Zutun) | Befehl |
+|-------|-----------|--------------------------------------------------------|--------|
+| **KI (SAI selbst)** | ✅ LÄUFT | Dauerlauf (19 Befehle, immer wieder) · JK-FF-Selbstheilung (Abbruch nur Fallback) · schreibt jede Datei-Änderung als Block in die Chain des Coins · Verzahnung updated nur an der exakten Stelle · Autopilot baut Kombi-Module | `sai dauer` |
+| **Admin** | ✅ | Deploy: 8 eigen-CLIs via die EINE CI/CD-Registry (`cli/INDEX.json`) · Bridge-Regeln 1–5 · Manifest + Scan | `sai qc` · `sai bridge` |
+| **Nutzer (souverän)** | ✅ | Chain-/Block-/Wert-Einsicht in EUR · SAI Login/Connect über Ports (eigen ⟷ fremd) · LOCK/Vermietung in der Cell Cloud (Miete → ewiges Eigentum) · jede Interaktion landet nachweisbar als Block **außerhalb von GitHub** | `sai seiten` · `sai historie` · `sai cellcloud` |
+| **Alle** | ✅ | Stdlib-only, offline, kein Server · dual eigen ⟷ fremd über Ports/Adapter · offenes Register für jede zukünftige Side Chain | `python3 -m sai …` |
+
 ## 🧠 Code — SAI ausführen
 
 Die .md-Spezifikation ist umgesetzt als Python-Paket (`sai/`) — **Stdlib-only** im Kern (keine Fremd-Abhängigkeiten), exakte Mathematik mit `Fraction`/Integer (u = 10^-44 nie als Float), **gebatcht + parallel** gegen Speicher-Druck.

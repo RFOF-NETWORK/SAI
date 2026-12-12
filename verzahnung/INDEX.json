@@ -1,188 +1,196 @@
 {
  "README.md": {
-  "s-004708415842": {
-   "ebene": 1,
-   "hash": "b5bcaae40e73dc3b7384bc4eddbd4a0b81743cbe103001ab579b4bdc37a31a95",
+  "s-0be8967fe646": {
+   "ebene": 2,
+   "hash": "7ec361e7e42e42a7c2883b77bc9d9b17f95a917ff97f8c25ce362d496217cbc9",
    "status": "aktiv",
-   "titel": "# Kern",
+   "titel": "## 🧠 Code — SAI ausführen",
    "updates": 0,
-   "zeile": 312
+   "zeile": 337
   },
-  "s-061358c54daf": {
-   "ebene": 1,
-   "hash": "121fcc56a6fa589215df718653714e49a12cd52b4217ec22ec9b9704a92e07c2",
+  "s-171fad6278fc": {
+   "ebene": 2,
+   "hash": "e05ba655bca63a9d7ede46415cbb95c33c986ff1919f08aa899c4c067d658aff",
    "status": "aktiv",
-   "titel": "# Chart-Datenmodell (81 alt + 37 neu = 118)",
+   "titel": "## 👑 SAI 0 & SAI 10 — Souveränitäts-Matrix (wer was wo, schon jetzt)",
    "updates": 0,
-   "zeile": 350
+   "zeile": 272
   },
-  "s-09c52f05444c": {
+  "s-2db4eb34d560": {
    "ebene": 1,
    "hash": "68fcffd8583824c451cd1c8cba6b486ac1a15060b6388208853d6b832fd04b9e",
    "status": "aktiv",
    "titel": "# Deep-Secure-Abgleich (gebatcht + parallel)",
    "updates": 0,
-   "zeile": 317
+   "zeile": 391
   },
-  "s-0b110d4960ba": {
-   "ebene": 1,
-   "hash": "d9adfb7cd4c0ecb032c0450600dfb28ad5366b8a5212b5831c7dfb6beb1d443c",
-   "status": "aktiv",
-   "titel": "# UI-Ansichten (9 Frontend-Specs aus live Engine-Werten)",
-   "updates": 0,
-   "zeile": 347
-  },
-  "s-1a9a09a720d5": {
-   "ebene": 1,
-   "hash": "9dc1a48b752fa900da51308f1101f10ef1ae87f0e0fb40984304b59412656336",
-   "status": "aktiv",
-   "titel": "# SAI Jettons auf TON (TEP-74): 10 Jettons + 18 LP + Gas-Tabelle",
-   "updates": 0,
-   "zeile": 341
-  },
-  "s-2686b5302e6c": {
-   "ebene": 2,
-   "hash": "7ec361e7e42e42a7c2883b77bc9d9b17f95a917ff97f8c25ce362d496217cbc9",
-   "status": "aktualisiert",
-   "titel": "## 🧠 Code — SAI ausführen",
-   "updates": 1,
-   "zeile": 272
-  },
-  "s-2fc3e8fb3541": {
-   "ebene": 2,
-   "hash": "1d85eecaf3b64b0bd62bc56dc23aeac83b36c4b931ce8e27017be1947d7661c0",
-   "status": "aktiv",
-   "titel": "## 📜 Grundregeln",
-   "updates": 0,
-   "zeile": 363
-  },
-  "s-43e9dbaa9c85": {
-   "ebene": 1,
-   "hash": "4a470a0f636cedd207f09e7d942f2d43603232cfd23bffbb3b8f5528042c5aef",
-   "status": "aktiv",
-   "titel": "# Tesserakt 4D (dimensionen.md)",
-   "updates": 0,
-   "zeile": 353
-  },
-  "s-54302fd1bf17": {
-   "ebene": 2,
-   "hash": "25ca629b9f38101c58c11433d65f3a5c2318297a7b4c25da30acba2874bb6070",
-   "status": "aktualisiert",
-   "titel": "## 🗂 Repo-Struktur",
-   "updates": 1,
-   "zeile": 44
-  },
-  "s-54f2e83b42c0": {
-   "ebene": 1,
-   "hash": "6da17bc838face8a8c64a497e1373541d0230917c7577b90d72e5c49d24d252d",
-   "status": "aktiv",
-   "titel": "# Side-Chain-Logik SAI 0 ↔ SAI 10 (Bridge-Regeln 1–5)",
-   "updates": 0,
-   "zeile": 338
-  },
-  "s-6d4359952ad6": {
-   "ebene": 2,
-   "hash": "22fabc683edad50df7bbf6e31d7bdaac61bc871de3ad777aa25d333cfcd5501e",
-   "status": "aktiv",
-   "titel": "## 🔢 Das System in Zahlen",
-   "updates": 0,
-   "zeile": 231
-  },
-  "s-6e7633a5602b": {
-   "ebene": 1,
-   "hash": "aaf168072219cce388c6929692da6af3c6595c77bee20973f254a0fe63640cba",
-   "status": "aktiv",
-   "titel": "# Tests (Invarianten aus den .md-Quellen)",
-   "updates": 0,
-   "zeile": 359
-  },
-  "s-7fcbe58e18aa": {
-   "ebene": 2,
-   "hash": "43236339bf63bbfe00f8bc4a8cce0ba1f4b0f533d1c8b9d71525af2fd0313f6a",
-   "status": "aktualisiert",
-   "titel": "## 📖 Inhaltsverzeichnis",
-   "updates": 1,
-   "zeile": 14
-  },
-  "s-8333bd7890b9": {
+  "s-35cb3256ba0b": {
    "ebene": 1,
    "hash": "9279e8daf1e68143351dcede53ba021bc75834c9a0b10bf438cdf3763b056231",
    "status": "aktiv",
    "titel": "# Vault (privat ⟷ öffentlich)",
    "updates": 0,
-   "zeile": 322
+   "zeile": 396
   },
-  "s-85252c1cd43e": {
+  "s-41225c61969d": {
    "ebene": 1,
-   "hash": "b2ec80e40a2168591f2bc529e3c5bdd6ec3a39454685791f9672245423bbd290",
-   "status": "aktualisiert",
-   "titel": "# SAI — Super Autonomous Intelligence",
-   "updates": 1,
-   "zeile": 1
+   "hash": "b5bcaae40e73dc3b7384bc4eddbd4a0b81743cbe103001ab579b4bdc37a31a95",
+   "status": "aktiv",
+   "titel": "# Kern",
+   "updates": 0,
+   "zeile": 386
   },
-  "s-9ef4fcabff55": {
+  "s-46d2ca91aa71": {
    "ebene": 1,
    "hash": "62becd6325910e6f03bfedd228b0489c7bb37d348d18c1f2a3fd8ce883d1d713",
    "status": "aktiv",
    "titel": "# Backend-Engines (chain_manager · block_producer_pow · ki_rate · coin_regel · DB)",
    "updates": 0,
-   "zeile": 332
+   "zeile": 406
   },
-  "s-a5a1ade72723": {
-   "ebene": 1,
-   "hash": "6add5ec59e3ec361c3c61378fe7d8e7e8aeb16caf50abca25f8b257f2c33338f",
+  "s-6c71f82cdda8": {
+   "ebene": 2,
+   "hash": "1d85eecaf3b64b0bd62bc56dc23aeac83b36c4b931ce8e27017be1947d7661c0",
    "status": "aktiv",
-   "titel": "# Cell Cloud (Sperrung → Miete → ewiges Eigentum)",
+   "titel": "## 📜 Grundregeln",
    "updates": 0,
-   "zeile": 329
+   "zeile": 437
   },
-  "s-bf4ea7b9b3a2": {
+  "s-7436512cc7ab": {
    "ebene": 1,
    "hash": "0e38cf802e943cf2788159c0534d24d8c93a479366424ce975c0d9a3a01cae40",
    "status": "aktiv",
    "titel": "# HTTP-API (http.server, Stdlib) — bindet NUR auf 127.0.0.1",
    "updates": 0,
-   "zeile": 356
+   "zeile": 430
   },
-  "s-cfff7acfe82b": {
+  "s-85252c1cd43e": {
    "ebene": 1,
-   "hash": "97963bece41f4a8f72198b875dcc42705cac9c9fd5672a22d0013f5444cfee9d",
+   "hash": "b2ec80e40a2168591f2bc529e3c5bdd6ec3a39454685791f9672245423bbd290",
    "status": "aktiv",
-   "titel": "# 1:1-Manifest über gesendet/ (einmalig bauen, fertig)",
+   "titel": "# SAI — Super Autonomous Intelligence",
    "updates": 0,
-   "zeile": 326
+   "zeile": 1
   },
-  "s-e618191eebfc": {
-   "ebene": 1,
-   "hash": "bb91129c90891c2a3d60e15cd30fe22602f9a661584af7329decc75ca1d24dbb",
-   "status": "aktiv",
-   "titel": "# Wert-Pfad SAI→USDT + Statistik 0–10 + Paare + Chart-Bilanz",
-   "updates": 0,
-   "zeile": 335
-  },
-  "s-e785afb4e01a": {
-   "ebene": 1,
-   "hash": "9d147c6b54357281075dc916c54e4662221cebdae1d244c3070eb9558434d926",
-   "status": "aktiv",
-   "titel": "# Cell-Kette: Vermietung · Remieten · Revermiete (Stufen 0–4)",
-   "updates": 0,
-   "zeile": 344
-  },
-  "s-ef06b5c30eff": {
-   "ebene": 2,
-   "hash": "78837973cf8fa35a18311f381fd3ec71dc7d0cb6e9be3c3f5ebcba290b01c135",
-   "status": "aktiv",
-   "titel": "## 🪙 Coin-Regel: 8×12,5% = 100%",
-   "updates": 0,
-   "zeile": 241
-  },
-  "s-f8739a4c0abd": {
+  "s-8c5e1218df21": {
    "ebene": 2,
    "hash": "60b3b6484e0c31021326174d39e9d52e9bcd7e2a95591740677620d59442ab6e",
    "status": "aktiv",
    "titel": "## 🧩 Schichten-Modell (eigen ⟷ fremd, parallel, dual)",
    "updates": 0,
-   "zeile": 253
+   "zeile": 260
+  },
+  "s-8ee49c46c838": {
+   "ebene": 1,
+   "hash": "97963bece41f4a8f72198b875dcc42705cac9c9fd5672a22d0013f5444cfee9d",
+   "status": "aktiv",
+   "titel": "# 1:1-Manifest über gesendet/ (einmalig bauen, fertig)",
+   "updates": 0,
+   "zeile": 400
+  },
+  "s-8f3ccd10a146": {
+   "ebene": 1,
+   "hash": "6da17bc838face8a8c64a497e1373541d0230917c7577b90d72e5c49d24d252d",
+   "status": "aktiv",
+   "titel": "# Side-Chain-Logik SAI 0 ↔ SAI 10 (Bridge-Regeln 1–5)",
+   "updates": 0,
+   "zeile": 412
+  },
+  "s-8f6cb26855a4": {
+   "ebene": 1,
+   "hash": "9dc1a48b752fa900da51308f1101f10ef1ae87f0e0fb40984304b59412656336",
+   "status": "aktiv",
+   "titel": "# SAI Jettons auf TON (TEP-74): 10 Jettons + 18 LP + Gas-Tabelle",
+   "updates": 0,
+   "zeile": 415
+  },
+  "s-95839edac880": {
+   "ebene": 1,
+   "hash": "d9adfb7cd4c0ecb032c0450600dfb28ad5366b8a5212b5831c7dfb6beb1d443c",
+   "status": "aktiv",
+   "titel": "# UI-Ansichten (9 Frontend-Specs aus live Engine-Werten)",
+   "updates": 0,
+   "zeile": 421
+  },
+  "s-9c650491d37c": {
+   "ebene": 2,
+   "hash": "78837973cf8fa35a18311f381fd3ec71dc7d0cb6e9be3c3f5ebcba290b01c135",
+   "status": "aktiv",
+   "titel": "## 🪙 Coin-Regel: 8×12,5% = 100%",
+   "updates": 0,
+   "zeile": 248
+  },
+  "s-9cac8a7ebf94": {
+   "ebene": 2,
+   "hash": "22fabc683edad50df7bbf6e31d7bdaac61bc871de3ad777aa25d333cfcd5501e",
+   "status": "aktiv",
+   "titel": "## 🔢 Das System in Zahlen",
+   "updates": 0,
+   "zeile": 238
+  },
+  "s-b0061f2c802b": {
+   "ebene": 1,
+   "hash": "6add5ec59e3ec361c3c61378fe7d8e7e8aeb16caf50abca25f8b257f2c33338f",
+   "status": "aktiv",
+   "titel": "# Cell Cloud (Sperrung → Miete → ewiges Eigentum)",
+   "updates": 0,
+   "zeile": 403
+  },
+  "s-b8b12c58d4a4": {
+   "ebene": 1,
+   "hash": "aaf168072219cce388c6929692da6af3c6595c77bee20973f254a0fe63640cba",
+   "status": "aktiv",
+   "titel": "# Tests (Invarianten aus den .md-Quellen)",
+   "updates": 0,
+   "zeile": 433
+  },
+  "s-baa1d0bf9dff": {
+   "ebene": 1,
+   "hash": "bb91129c90891c2a3d60e15cd30fe22602f9a661584af7329decc75ca1d24dbb",
+   "status": "aktiv",
+   "titel": "# Wert-Pfad SAI→USDT + Statistik 0–10 + Paare + Chart-Bilanz",
+   "updates": 0,
+   "zeile": 409
+  },
+  "s-d74e9b818942": {
+   "ebene": 1,
+   "hash": "121fcc56a6fa589215df718653714e49a12cd52b4217ec22ec9b9704a92e07c2",
+   "status": "aktiv",
+   "titel": "# Chart-Datenmodell (81 alt + 37 neu = 118)",
+   "updates": 0,
+   "zeile": 424
+  },
+  "s-df4f9d4d97f4": {
+   "ebene": 1,
+   "hash": "4a470a0f636cedd207f09e7d942f2d43603232cfd23bffbb3b8f5528042c5aef",
+   "status": "aktiv",
+   "titel": "# Tesserakt 4D (dimensionen.md)",
+   "updates": 0,
+   "zeile": 427
+  },
+  "s-f23156c39821": {
+   "ebene": 1,
+   "hash": "9d147c6b54357281075dc916c54e4662221cebdae1d244c3070eb9558434d926",
+   "status": "aktiv",
+   "titel": "# Cell-Kette: Vermietung · Remieten · Revermiete (Stufen 0–4)",
+   "updates": 0,
+   "zeile": 418
+  },
+  "s-f5638d55e761": {
+   "ebene": 2,
+   "hash": "25ca629b9f38101c58c11433d65f3a5c2318297a7b4c25da30acba2874bb6070",
+   "status": "aktiv",
+   "titel": "## 🗂 Repo-Struktur",
+   "updates": 0,
+   "zeile": 44
+  },
+  "s-fcd9c743c64c": {
+   "ebene": 2,
+   "hash": "43236339bf63bbfe00f8bc4a8cce0ba1f4b0f533d1c8b9d71525af2fd0313f6a",
+   "status": "aktiv",
+   "titel": "## 📖 Inhaltsverzeichnis",
+   "updates": 0,
+   "zeile": 14
   }
  },
  "ReadyPlayerOneTON-SAI.md": {},
@@ -197,39 +205,15 @@
   }
  },
  "bautagebuch.md": {
-  "s-030f0790a482": {
+  "s-000ea3fd9ba2": {
    "ebene": 2,
-   "hash": "ad331a09e6f061723e149b352711feb2b61991510e813306ef4546c889e0102b",
+   "hash": "36c34e68eccb0f92711fa30fc4296c2852c57f8ec9702d8ca30cca67ce6c9ec3",
    "status": "aktiv",
-   "titel": "## BAUTAG 2026-12-12T13:12:57Z — Multi-CLI-Deploy",
+   "titel": "## BAUTAG 2026-12-12T13:04:51Z — Zyklus 6",
    "updates": 0,
-   "zeile": 128
+   "zeile": 51
   },
-  "s-050ff827eaa0": {
-   "ebene": 2,
-   "hash": "e7561d2e31ef39531ffb0fabddf13dcaf8ac478973a9a3029b9045dfc028ab1c",
-   "status": "aktiv",
-   "titel": "## BAUTAG 2026-12-12T13:33:55Z — Zyklus 30",
-   "updates": 0,
-   "zeile": 165
-  },
-  "s-19cb33f5a1b6": {
-   "ebene": 2,
-   "hash": "1708a8bbe311498f2590d8d2ecc7f3949e0bc0f229a6652e3d98c17c9012233b",
-   "status": "aktiv",
-   "titel": "## BAUTAG 2026-12-12T13:41:26Z — Multi-CLI-Deploy",
-   "updates": 0,
-   "zeile": 184
-  },
-  "s-1e31beb0efae": {
-   "ebene": 2,
-   "hash": "575fdf9009900b003622311c5751ef5ab23dfe208df2b80da2e9584cb92f61ea",
-   "status": "aktiv",
-   "titel": "## BAUTAG 2026-12-12T13:13:05Z — Multi-CLI-Deploy",
-   "updates": 0,
-   "zeile": 142
-  },
-  "s-20c673a04600": {
+  "s-0465d9bb5fde": {
    "ebene": 2,
    "hash": "957a583c24d69a3283e46f72900cd221b2d5091ac7a70ecdc1db39c9c49ca309",
    "status": "aktiv",
@@ -237,39 +221,7 @@
    "updates": 0,
    "zeile": 174
   },
-  "s-2184b603c24e": {
-   "ebene": 2,
-   "hash": "b2d107875ccfd19051b848f5868b02f8abbaae75d6822475b99543ad8d804515",
-   "status": "aktiv",
-   "titel": "## BAUTAG 2026-12-12T13:12:15Z — Zyklus 19",
-   "updates": 0,
-   "zeile": 113
-  },
-  "s-23f66826403a": {
-   "ebene": 2,
-   "hash": "8a197d44b8308f4cb9523e375990325a2f18d5f5b698b0dd702b90e42adee8c5",
-   "status": "aktiv",
-   "titel": "## BAUTAG 2026-12-12T13:33:55Z — Multi-CLI-Deploy",
-   "updates": 0,
-   "zeile": 170
-  },
-  "s-257fc318e44e": {
-   "ebene": 2,
-   "hash": "1475f886872122d2e0ddc0f2019c7da9bf79dff1eb9eb4c5aad91954c8db30fe",
-   "status": "aktiv",
-   "titel": "## BAUTAG 2026-12-12T13:12:23Z — Zyklus 20",
-   "updates": 0,
-   "zeile": 118
-  },
-  "s-2950e74e2c01": {
-   "ebene": 2,
-   "hash": "f01a96a5a729771897ee9f1d71eb6b787d75a8c91ba4b9f93502c307565ab561",
-   "status": "aktiv",
-   "titel": "## BAUTAG 2026-12-12T13:25:59Z — Zyklus 27",
-   "updates": 0,
-   "zeile": 151
-  },
-  "s-2dc91005fb85": {
+  "s-068593f8eece": {
    "ebene": 2,
    "hash": "1301e5223b8c61f505675854c134d8d594b94e5f5f03b7b7ccaa769b08922f16",
    "status": "aktiv",
@@ -277,13 +229,61 @@
    "updates": 0,
    "zeile": 88
   },
-  "s-35856decf82a": {
+  "s-06ee15e918e3": {
    "ebene": 2,
-   "hash": "a3d58ee46862ccf5efb9ddab7cd76001dad4c0200bdbfbf0bf429753cbd0ab66",
+   "hash": "a5c757f37590338b9d90a4a7e12a74e22167f3ae50b5bf4930e65f186680a3cc",
    "status": "aktiv",
-   "titel": "## BAUTAG 2026-12-12T13:10:59Z — Zyklus 15",
+   "titel": "## BAUTAG 2026-12-12T13:25:59Z — Multi-CLI-Deploy",
    "updates": 0,
-   "zeile": 93
+   "zeile": 156
+  },
+  "s-0c52fd66756b": {
+   "ebene": 2,
+   "hash": "f01a96a5a729771897ee9f1d71eb6b787d75a8c91ba4b9f93502c307565ab561",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T13:25:59Z — Zyklus 27",
+   "updates": 0,
+   "zeile": 151
+  },
+  "s-0efb45884521": {
+   "ebene": 2,
+   "hash": "c8dee717248854d390d120b2b96100dd54593952c063ac38bd7b9b4b86132651",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T13:13:04Z — Zyklus 24",
+   "updates": 0,
+   "zeile": 137
+  },
+  "s-0f64108c41dd": {
+   "ebene": 2,
+   "hash": "c20c450b3374f27401625a1e562d435c54eb7c2dc42c111d62ebb07ff63aa00f",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T13:04:57Z — Zyklus 9",
+   "updates": 0,
+   "zeile": 65
+  },
+  "s-100a4a838055": {
+   "ebene": 2,
+   "hash": "575fdf9009900b003622311c5751ef5ab23dfe208df2b80da2e9584cb92f61ea",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T13:13:05Z — Multi-CLI-Deploy",
+   "updates": 0,
+   "zeile": 142
+  },
+  "s-1ff0a097cb9a": {
+   "ebene": 2,
+   "hash": "d4d6afe4b5d90963c8de0b8660fe0858ee134de57218d43e1d5b8ade9893b8f5",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T13:12:57Z — Zyklus 23",
+   "updates": 0,
+   "zeile": 132
+  },
+  "s-38d8c4dcfeb6": {
+   "ebene": 2,
+   "hash": "274a37a958f2e172bc5bd414c946698aa1a6c57d93427212ebc83cb0cc89c7b0",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T13:04:58Z — Multi-CLI-Deploy",
+   "updates": 0,
+   "zeile": 70
   },
   "s-3f74223b8efe": {
    "ebene": 2,
@@ -293,119 +293,15 @@
    "updates": 0,
    "zeile": 1
   },
-  "s-44f06b507a1e": {
+  "s-4b1264cad570": {
    "ebene": 2,
-   "hash": "4a8ae5f5bb0dbc9e903fbcf7ffde06981f1e1d5f1cafbae11c2b9228d6b98f3f",
+   "hash": "1475f886872122d2e0ddc0f2019c7da9bf79dff1eb9eb4c5aad91954c8db30fe",
    "status": "aktiv",
-   "titel": "## BAUTAG 2026-12-12T13:04:58Z — Zyklus 11",
+   "titel": "## BAUTAG 2026-12-12T13:12:23Z — Zyklus 20",
    "updates": 0,
-   "zeile": 74
+   "zeile": 118
   },
-  "s-56b499e491e2": {
-   "ebene": 2,
-   "hash": "36c34e68eccb0f92711fa30fc4296c2852c57f8ec9702d8ca30cca67ce6c9ec3",
-   "status": "aktiv",
-   "titel": "## BAUTAG 2026-12-12T13:04:51Z — Zyklus 6",
-   "updates": 0,
-   "zeile": 51
-  },
-  "s-571bae3b89cd": {
-   "ebene": 2,
-   "hash": "251931a61b63b8a1290f867009176498fdd3834027eab5e7ed284a97ad7c7742",
-   "status": "aktiv",
-   "titel": "## BAUTAG 2026-12-12T13:11:07Z — Zyklus 16",
-   "updates": 0,
-   "zeile": 98
-  },
-  "s-5ecbb8431948": {
-   "ebene": 2,
-   "hash": "625f61db93d4a3eb6fe9dcb716bc16e511aa137e14f09dc18da8af45a3d80181",
-   "status": "aktiv",
-   "titel": "## BAUTAG 2026-12-12T13:04:51Z — Multi-CLI-Deploy",
-   "updates": 0,
-   "zeile": 56
-  },
-  "s-60e983714535": {
-   "ebene": 2,
-   "hash": "6a3e74e64a87fb3e7f742fd256ccb92981e10f0b99bedb33a8fced441ab41acb",
-   "status": "aktiv",
-   "titel": "## BAUTAG 2026-12-12T13:12:02Z — Zyklus 18",
-   "updates": 0,
-   "zeile": 108
-  },
-  "s-695ccfec0aac": {
-   "ebene": 2,
-   "hash": "274a37a958f2e172bc5bd414c946698aa1a6c57d93427212ebc83cb0cc89c7b0",
-   "status": "aktiv",
-   "titel": "## BAUTAG 2026-12-12T13:04:58Z — Multi-CLI-Deploy",
-   "updates": 0,
-   "zeile": 70
-  },
-  "s-6bc2a31066f7": {
-   "ebene": 2,
-   "hash": "c20c450b3374f27401625a1e562d435c54eb7c2dc42c111d62ebb07ff63aa00f",
-   "status": "aktiv",
-   "titel": "## BAUTAG 2026-12-12T13:04:57Z — Zyklus 9",
-   "updates": 0,
-   "zeile": 65
-  },
-  "s-717eb57eb959": {
-   "ebene": 2,
-   "hash": "3c92b91896f12cfbb1c2a30f79c6ce2d0660d7914d7de15b392bfc78945dcac4",
-   "status": "aktiv",
-   "titel": "## BAUTAG 2026-12-12T13:41:26Z — Zyklus 33",
-   "updates": 0,
-   "zeile": 179
-  },
-  "s-727ad988b2e4": {
-   "ebene": 2,
-   "hash": "175c3c93ef1f40efa9802190e7b80dfed6dfbc55d695947d77a3948ebf2af990",
-   "status": "aktiv",
-   "titel": "## BAUTAG 2026-12-12T12:59:49Z — Multi-CLI-Deploy",
-   "updates": 0,
-   "zeile": 35
-  },
-  "s-7d819433e7a1": {
-   "ebene": 2,
-   "hash": "a5c757f37590338b9d90a4a7e12a74e22167f3ae50b5bf4930e65f186680a3cc",
-   "status": "aktiv",
-   "titel": "## BAUTAG 2026-12-12T13:25:59Z — Multi-CLI-Deploy",
-   "updates": 0,
-   "zeile": 156
-  },
-  "s-836692c09c32": {
-   "ebene": 2,
-   "hash": "b6771331197174512fa55e1e9f4dd4d2ae649fb7db6ce940fb01bb08b942e2e5",
-   "status": "aktiv",
-   "titel": "## BAUTAG 2026-12-12T13:00:06Z — Multi-CLI-Deploy",
-   "updates": 0,
-   "zeile": 39
-  },
-  "s-85a5dd5dd873": {
-   "ebene": 2,
-   "hash": "58fcd3e5aa3d46a47b3188cf48c9508b86b21512590f2045d69e456a3b8e98fc",
-   "status": "aktiv",
-   "titel": "## BAUTAG 2026-12-12T13:41:27Z — Zyklus 35",
-   "updates": 0,
-   "zeile": 188
-  },
-  "s-86687f5dbdf4": {
-   "ebene": 2,
-   "hash": "abd3e924833b8158ef0781f72ee155aff017266fb05c6166acaa907fd58db26a",
-   "status": "aktiv",
-   "titel": "## BAUTAG 2026-12-12T13:25:59Z — Zyklus 29",
-   "updates": 0,
-   "zeile": 160
-  },
-  "s-867808103df5": {
-   "ebene": 2,
-   "hash": "cc53e0ccc38479702225d112410dca7067922e025d52aab9e7683a58e3c9f1e5",
-   "status": "aktiv",
-   "titel": "## BAUTAG 2026-12-12T13:05:37Z — Multi-CLI-Deploy",
-   "updates": 0,
-   "zeile": 84
-  },
-  "s-90b71532891f": {
+  "s-564d3905ecac": {
    "ebene": 2,
    "hash": "f71e3a02006326854258e5670b9f6de0e0c6b64f749611180641b0ac114d7274",
    "status": "aktiv",
@@ -413,7 +309,31 @@
    "updates": 0,
    "zeile": 60
   },
-  "s-96c21e246030": {
+  "s-57ecda658cab": {
+   "ebene": 2,
+   "hash": "175c3c93ef1f40efa9802190e7b80dfed6dfbc55d695947d77a3948ebf2af990",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T12:59:49Z — Multi-CLI-Deploy",
+   "updates": 0,
+   "zeile": 35
+  },
+  "s-581735708477": {
+   "ebene": 2,
+   "hash": "cc53e0ccc38479702225d112410dca7067922e025d52aab9e7683a58e3c9f1e5",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T13:05:37Z — Multi-CLI-Deploy",
+   "updates": 0,
+   "zeile": 84
+  },
+  "s-5be08092a863": {
+   "ebene": 2,
+   "hash": "1708a8bbe311498f2590d8d2ecc7f3949e0bc0f229a6652e3d98c17c9012233b",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T13:41:26Z — Multi-CLI-Deploy",
+   "updates": 0,
+   "zeile": 184
+  },
+  "s-6245e5b2d62e": {
    "ebene": 2,
    "hash": "40acc2905dd0d38ee6a52d384e41a80137740fd73f04644b2eaefaf8311d7db5",
    "status": "aktiv",
@@ -421,23 +341,7 @@
    "updates": 0,
    "zeile": 10
   },
-  "s-9e253dc22c7f": {
-   "ebene": 2,
-   "hash": "0d956e4160258338179537ba08d98aef73a0195770ebe4b4a6c06017faef0543",
-   "status": "aktiv",
-   "titel": "## BAUTAG 2026-12-12T13:12:57Z — Zyklus 21",
-   "updates": 0,
-   "zeile": 123
-  },
-  "s-d49013814e33": {
-   "ebene": 2,
-   "hash": "f4bb68b7e49bc03c2a6667da6673f95b723d77cc92133e8e26b46a773b304ba6",
-   "status": "aktiv",
-   "titel": "## BAUTAG 2026-12-12T12:59:26Z — Multi-CLI-Deploy",
-   "updates": 0,
-   "zeile": 23
-  },
-  "s-d6f1444df8c4": {
+  "s-642b34444618": {
    "ebene": 2,
    "hash": "b074b59a424f1174763d1e51f68b261d42db623ed939caae34468fee029cd97c",
    "status": "aktiv",
@@ -445,23 +349,31 @@
    "updates": 0,
    "zeile": 79
   },
-  "s-e24b096048b6": {
+  "s-65d668ae0b79": {
    "ebene": 2,
-   "hash": "c8dee717248854d390d120b2b96100dd54593952c063ac38bd7b9b4b86132651",
+   "hash": "251931a61b63b8a1290f867009176498fdd3834027eab5e7ed284a97ad7c7742",
    "status": "aktiv",
-   "titel": "## BAUTAG 2026-12-12T13:13:04Z — Zyklus 24",
+   "titel": "## BAUTAG 2026-12-12T13:11:07Z — Zyklus 16",
    "updates": 0,
-   "zeile": 137
+   "zeile": 98
   },
-  "s-f53202eedef1": {
+  "s-7f2551c52674": {
    "ebene": 2,
-   "hash": "d4d6afe4b5d90963c8de0b8660fe0858ee134de57218d43e1d5b8ade9893b8f5",
+   "hash": "625f61db93d4a3eb6fe9dcb716bc16e511aa137e14f09dc18da8af45a3d80181",
    "status": "aktiv",
-   "titel": "## BAUTAG 2026-12-12T13:12:57Z — Zyklus 23",
+   "titel": "## BAUTAG 2026-12-12T13:04:51Z — Multi-CLI-Deploy",
    "updates": 0,
-   "zeile": 132
+   "zeile": 56
   },
-  "s-fb591cd7b7ef": {
+  "s-804aa221c88d": {
+   "ebene": 2,
+   "hash": "58fcd3e5aa3d46a47b3188cf48c9508b86b21512590f2045d69e456a3b8e98fc",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T13:41:27Z — Zyklus 35",
+   "updates": 0,
+   "zeile": 188
+  },
+  "s-823764d99cd2": {
    "ebene": 2,
    "hash": "b63e874cb0b66582cc95c7beb2a7f6931ed52a9774b3780170a78bfbe542e048",
    "status": "aktiv",
@@ -469,24 +381,112 @@
    "updates": 0,
    "zeile": 103
   },
-  "s-fe331903dc84": {
+  "s-89f64303eaf0": {
+   "ebene": 2,
+   "hash": "6a3e74e64a87fb3e7f742fd256ccb92981e10f0b99bedb33a8fced441ab41acb",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T13:12:02Z — Zyklus 18",
+   "updates": 0,
+   "zeile": 108
+  },
+  "s-8abeffcb8528": {
+   "ebene": 2,
+   "hash": "a3d58ee46862ccf5efb9ddab7cd76001dad4c0200bdbfbf0bf429753cbd0ab66",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T13:10:59Z — Zyklus 15",
+   "updates": 0,
+   "zeile": 93
+  },
+  "s-8c367ea971cc": {
+   "ebene": 2,
+   "hash": "abd3e924833b8158ef0781f72ee155aff017266fb05c6166acaa907fd58db26a",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T13:25:59Z — Zyklus 29",
+   "updates": 0,
+   "zeile": 160
+  },
+  "s-8ce6a9275e25": {
+   "ebene": 2,
+   "hash": "8a197d44b8308f4cb9523e375990325a2f18d5f5b698b0dd702b90e42adee8c5",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T13:33:55Z — Multi-CLI-Deploy",
+   "updates": 0,
+   "zeile": 170
+  },
+  "s-8e551b041eae": {
+   "ebene": 2,
+   "hash": "b2d107875ccfd19051b848f5868b02f8abbaae75d6822475b99543ad8d804515",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T13:12:15Z — Zyklus 19",
+   "updates": 0,
+   "zeile": 113
+  },
+  "s-8e56f07ad346": {
+   "ebene": 2,
+   "hash": "0d956e4160258338179537ba08d98aef73a0195770ebe4b4a6c06017faef0543",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T13:12:57Z — Zyklus 21",
+   "updates": 0,
+   "zeile": 123
+  },
+  "s-91ee97b340fe": {
+   "ebene": 2,
+   "hash": "4a8ae5f5bb0dbc9e903fbcf7ffde06981f1e1d5f1cafbae11c2b9228d6b98f3f",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T13:04:58Z — Zyklus 11",
+   "updates": 0,
+   "zeile": 74
+  },
+  "s-c83ded97cb01": {
    "ebene": 2,
    "hash": "3435f362604c44ca77550203214401b25e915eb6b812a96beb6892b61b762540",
    "status": "aktiv",
    "titel": "## BAUTAG 2026-12-12T13:13:05Z — Zyklus 26",
    "updates": 0,
    "zeile": 146
+  },
+  "s-ce3076f570f0": {
+   "ebene": 2,
+   "hash": "3c92b91896f12cfbb1c2a30f79c6ce2d0660d7914d7de15b392bfc78945dcac4",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T13:41:26Z — Zyklus 33",
+   "updates": 0,
+   "zeile": 179
+  },
+  "s-d0dc2911ee74": {
+   "ebene": 2,
+   "hash": "e7561d2e31ef39531ffb0fabddf13dcaf8ac478973a9a3029b9045dfc028ab1c",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T13:33:55Z — Zyklus 30",
+   "updates": 0,
+   "zeile": 165
+  },
+  "s-e54bf13d0ead": {
+   "ebene": 2,
+   "hash": "ad331a09e6f061723e149b352711feb2b61991510e813306ef4546c889e0102b",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T13:12:57Z — Multi-CLI-Deploy",
+   "updates": 0,
+   "zeile": 128
+  },
+  "s-e994a999fe74": {
+   "ebene": 2,
+   "hash": "b6771331197174512fa55e1e9f4dd4d2ae649fb7db6ce940fb01bb08b942e2e5",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T13:00:06Z — Multi-CLI-Deploy",
+   "updates": 0,
+   "zeile": 39
+  },
+  "s-fc06cada9789": {
+   "ebene": 2,
+   "hash": "f4bb68b7e49bc03c2a6667da6673f95b723d77cc92133e8e26b46a773b304ba6",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T12:59:26Z — Multi-CLI-Deploy",
+   "updates": 0,
+   "zeile": 23
   }
  },
  "cell_cloud.md": {
-  "s-13ec84829f3f": {
-   "ebene": 2,
-   "hash": "687a58993d38930c535cddbb5348402d84253fa96b72819062b7175856aa4a3c",
-   "status": "aktiv",
-   "titel": "## Der Kreislauf (ASCII, geschlossen wie der Motor R ⟷ M)",
-   "updates": 0,
-   "zeile": 70
-  },
   "s-2fdb2ea98cfb": {
    "ebene": 1,
    "hash": "642046d7cd4b5ccb8292f09f2f5da8c79328e9b3dd71f460ad88f9a95ca5a3da",
@@ -495,15 +495,7 @@
    "updates": 0,
    "zeile": 1
   },
-  "s-3c36eb8cdb1a": {
-   "ebene": 2,
-   "hash": "c21c1916415e54fa0e869b653b582e6a1fc4c6d8bf80ca25c600b165abe54c66",
-   "status": "aktiv",
-   "titel": "## Die Original-Aussage des USERs (wörtlich, Erhaltungsheilung)",
-   "updates": 0,
-   "zeile": 8
-  },
-  "s-47496cdc20f9": {
+  "s-603724959103": {
    "ebene": 2,
    "hash": "240676da1f9cb042c4386a45acaa408514f278c41d4af65d47bc8f28c5f375cb",
    "status": "aktiv",
@@ -511,25 +503,49 @@
    "updates": 0,
    "zeile": 21
   },
-  "s-59c6045e7aab": {
-   "ebene": 2,
-   "hash": "4ca1bb65ff213634fe539419d68e7fc657abbe56f0e7115c20ccc5ed70f2ead6",
-   "status": "aktiv",
-   "titel": "## Regeln (aus der Spec abgeleitet, 1:1 an die Kern-Größen gekoppelt)",
-   "updates": 0,
-   "zeile": 105
-  },
-  "s-f925032c4383": {
+  "s-76a9fb65186f": {
    "ebene": 2,
    "hash": "1eb8da365cca6abb67d7f51688c407c5b1c7ea55c2834845dcfef4647f31666a",
    "status": "aktiv",
    "titel": "## Implementierung",
    "updates": 0,
    "zeile": 120
+  },
+  "s-ae5ff3db6e2c": {
+   "ebene": 2,
+   "hash": "c21c1916415e54fa0e869b653b582e6a1fc4c6d8bf80ca25c600b165abe54c66",
+   "status": "aktiv",
+   "titel": "## Die Original-Aussage des USERs (wörtlich, Erhaltungsheilung)",
+   "updates": 0,
+   "zeile": 8
+  },
+  "s-b54671202e8f": {
+   "ebene": 2,
+   "hash": "687a58993d38930c535cddbb5348402d84253fa96b72819062b7175856aa4a3c",
+   "status": "aktiv",
+   "titel": "## Der Kreislauf (ASCII, geschlossen wie der Motor R ⟷ M)",
+   "updates": 0,
+   "zeile": 70
+  },
+  "s-bd386aed9b1d": {
+   "ebene": 2,
+   "hash": "4ca1bb65ff213634fe539419d68e7fc657abbe56f0e7115c20ccc5ed70f2ead6",
+   "status": "aktiv",
+   "titel": "## Regeln (aus der Spec abgeleitet, 1:1 an die Kern-Größen gekoppelt)",
+   "updates": 0,
+   "zeile": 105
   }
  },
  "contracts/README.md": {
-  "s-26dbb05316b0": {
+  "s-305f2b61e017": {
+   "ebene": 2,
+   "hash": "51796dd440eb44a2184b4a1d887d8315c51164bcd2b67995a8ea8313d4d59201",
+   "status": "aktiv",
+   "titel": "## Verifikation",
+   "updates": 0,
+   "zeile": 41
+  },
+  "s-79a3bfd61c23": {
    "ebene": 2,
    "hash": "d4643e0b4de0184502e9235a64b41054b3dda688203d4efa2167f4ba03b28c88",
    "status": "aktiv",
@@ -537,21 +553,13 @@
    "updates": 0,
    "zeile": 15
   },
-  "s-44ffde43e306": {
+  "s-9dcf679f8b39": {
    "ebene": 2,
    "hash": "a0fe2e5359cd5a6773f95f40dc89df800746b965462f0fc7720ddc2ed64de272",
    "status": "aktiv",
    "titel": "## Ops (aus der Spec, JETTONS TEIL B)",
    "updates": 0,
    "zeile": 30
-  },
-  "s-6afde39c7a51": {
-   "ebene": 2,
-   "hash": "51796dd440eb44a2184b4a1d887d8315c51164bcd2b67995a8ea8313d4d59201",
-   "status": "aktiv",
-   "titel": "## Verifikation",
-   "updates": 0,
-   "zeile": 41
   },
   "s-9f119e2242f1": {
    "ebene": 1,
@@ -833,175 +841,7 @@
   }
  },
  "gesamter_chatverlauf.md": {
-  "s-0a880e3acfe6": {
-   "ebene": 2,
-   "hash": "3f7d4fb337174989d2719c9122e0a3907ab7ab0b7117bb7f2862984445b101f8",
-   "status": "aktiv",
-   "titel": "## NACHRICHT 32 — REIHENFOLGE-ANALYSE (4 Nachrichten)",
-   "updates": 0,
-   "zeile": 1730
-  },
-  "s-1e33afc7db6e": {
-   "ebene": 2,
-   "hash": "8e0376a7fe365a2edf1a8323dc4034e314000ee8ef1389245344f0a704f11670",
-   "status": "aktiv",
-   "titel": "## NACHRICHT 14 — SPLIT 1×25% → PoW+PoS, KLEINSTE EINHEIT, GENESIS",
-   "updates": 0,
-   "zeile": 640
-  },
-  "s-301922d233d5": {
-   "ebene": 2,
-   "hash": "f3fca3b3c9f9f8480026188b6d4633bfb5400310de67fc6165d49c93f4320177",
-   "status": "aktiv",
-   "titel": "## NACHRICHT 3 — TAUTOLOGIE",
-   "updates": 0,
-   "zeile": 107
-  },
-  "s-338f3179087a": {
-   "ebene": 2,
-   "hash": "a49fee21640057ac3c6d80919202686a55a9d1f4f30b12ff14273d8355310705",
-   "status": "aktiv",
-   "titel": "## NACHRICHT 33 — ALLE ASCII-GRAFIKEN SAMMLUNG (Stand: jetzt)",
-   "updates": 0,
-   "zeile": 1785
-  },
-  "s-4205213f43da": {
-   "ebene": 2,
-   "hash": "45280e0afd1c5f103803c61811da8e96d2895d0ed6224cc71abbf89c3530d55f",
-   "status": "aktiv",
-   "titel": "## NACHRICHT 20 — ANDERE RICHTUNG: MENGE → REWARD",
-   "updates": 0,
-   "zeile": 950
-  },
-  "s-4534f920e9a1": {
-   "ebene": 2,
-   "hash": "bc55eda9d31c1e4efd503fb7c5f337b30c23810b4afe9fde6792ff890847a478",
-   "status": "aktiv",
-   "titel": "## NACHRICHT 2 — EIN GANZES = n MAL SEIN n-TEL",
-   "updates": 0,
-   "zeile": 63
-  },
-  "s-4dc360f4cd65": {
-   "ebene": 2,
-   "hash": "9215ac57a041093421bbae1e98f322e68cf889c44362a83c594a14529792bb24",
-   "status": "aktiv",
-   "titel": "## NACHRICHT 5 — DREI ZEICHEN (=, ≡, :=)",
-   "updates": 0,
-   "zeile": 159
-  },
-  "s-52f46f704bd8": {
-   "ebene": 2,
-   "hash": "1884e5b74f9a911deee98dabd6fdc67f7f05a2510d00617bea4f0b2975ab9a1d",
-   "status": "aktiv",
-   "titel": "## NACHRICHT 26 — FULLSTACK UI/UX + BACKEND (Alle 20 Dateien)",
-   "updates": 0,
-   "zeile": 1263
-  },
-  "s-53464b69bbaf": {
-   "ebene": 2,
-   "hash": "99c4d7fe03a2e222261d98b974bd9ccc59567b7f4d073e2886767711460a0c6d",
-   "status": "aktiv",
-   "titel": "## NACHRICHT 9 — RICHTUNG = ZEIT, v UNABHÄNGIG, SPEICHER",
-   "updates": 0,
-   "zeile": 304
-  },
-  "s-5814349a0b76": {
-   "ebene": 2,
-   "hash": "e49d025105b7f05f4f59ec0c4a0782dbeb3e05f15ea5dbd2347aa2de316f71f7",
-   "status": "aktiv",
-   "titel": "## NACHRICHT 4 — META / BETA / GAMMA / FREQUENZEN",
-   "updates": 0,
-   "zeile": 133
-  },
-  "s-5ce94e4fb668": {
-   "ebene": 2,
-   "hash": "537d680c434f2f49c35cb908e3d7ff0aecebdd691f6c13a4b52f22a8aa33444b",
-   "status": "aktiv",
-   "titel": "## NACHRICHT 13 — NEUE ASCII MIT USER / CHAINS / BLOCKS / COINS",
-   "updates": 0,
-   "zeile": 571
-  },
-  "s-5e0c5963e13c": {
-   "ebene": 2,
-   "hash": "ef698e177d612050ebd8df4e838331db7cac5ffc995648d5e19ffbb08c973e76",
-   "status": "aktiv",
-   "titel": "## NACHRICHT 10 — COIN-REGEL 4×25% (VOR dem Split)",
-   "updates": 0,
-   "zeile": 350
-  },
-  "s-66bc3997bad0": {
-   "ebene": 2,
-   "hash": "2996595d9755c012b00a4f0c6ba83376acc636ebfc511a2743ec81c6c18771f4",
-   "status": "aktiv",
-   "titel": "## NACHRICHT 23 — ZUSAMMENFÜHRUNG DER LETZTEN SECHS (Text + ASCII)",
-   "updates": 0,
-   "zeile": 1129
-  },
-  "s-68f7cd892bbe": {
-   "ebene": 2,
-   "hash": "5aa77a1b9d1c35646fef3dba33e3ee5a5f8606b1e5de23e4b0d54c3f50827885",
-   "status": "aktiv",
-   "titel": "## NACHRICHT 34 — VOLLSTÄNDIGE SAMMLUNG (DIESE AKTUELLE)",
-   "updates": 0,
-   "zeile": 1799
-  },
-  "s-6d51870472a6": {
-   "ebene": 2,
-   "hash": "f8a5cf8c494af9dfa936cd25de3baf672cddab6f9a14bc85d7e9c2df9acd7a9c",
-   "status": "aktiv",
-   "titel": "## NACHRICHT 29 — SAI 0–10 + TON SIDE CHAIN + USDT + 18 NEUE PAARE",
-   "updates": 0,
-   "zeile": 1460
-  },
-  "s-768157e1ddf3": {
-   "ebene": 2,
-   "hash": "bcc751e4a0f3aeb3309bc0497117769fe500b21c681510731c3b72ad3b411dca",
-   "status": "aktiv",
-   "titel": "## NACHRICHT 11 — VIERECK / QUADRAT / TESSERAKT / 4D=5D&5D=3D",
-   "updates": 0,
-   "zeile": 398
-  },
-  "s-7d97a965eeef": {
-   "ebene": 2,
-   "hash": "f1a9c38e1208cf7f7e74e2882ef4f63e31b0e2ad907f10464611effc2dd9c814",
-   "status": "aktiv",
-   "titel": "## NACHRICHT 25 — DATEIEN NOCHMAL MIT KORREKTUREN (Vollständig)",
-   "updates": 0,
-   "zeile": 1232
-  },
-  "s-9a43ef6fd640": {
-   "ebene": 2,
-   "hash": "290169479ef62094e8d5067d14cc89e60bd9793f8dabd686f1333e14ddaa90ba",
-   "status": "aktiv",
-   "titel": "## NACHRICHT 21 — DUALER PARALLELER MOTOR (geschlossen, fertig)",
-   "updates": 0,
-   "zeile": 1019
-  },
-  "s-9c2f9194f7f6": {
-   "ebene": 2,
-   "hash": "61b8c36f771c920585aadbc614e4577270f12d64104105e82aff81641b72d625",
-   "status": "aktiv",
-   "titel": "## NACHRICHT 24 — 17 MD-DATEIEN (Repo-Struktur)",
-   "updates": 0,
-   "zeile": 1172
-  },
-  "s-9c7002b66ca9": {
-   "ebene": 2,
-   "hash": "befaad8e114bcd5573596f9982cf1f34a2cb1d7b315c379070c245175a865bad",
-   "status": "aktiv",
-   "titel": "## NACHRICHT 28 — SCHICHTEN-MODELL (eigen ⟷ fremd) mit SAI",
-   "updates": 0,
-   "zeile": 1412
-  },
-  "s-9dfada4384d4": {
-   "ebene": 2,
-   "hash": "a7556ff2cb67784bce82c92c77aa9ee94b0b4fd74472e04e8fd467c53016de25",
-   "status": "aktiv",
-   "titel": "## NACHRICHT 12 — ALLES IN EINER ASCII (erste Gesamtübersicht)",
-   "updates": 0,
-   "zeile": 434
-  },
-  "s-9e515dcec047": {
+  "s-009e3fd64f14": {
    "ebene": 2,
    "hash": "bfae1f17245bcce1a218bd553a5c4c1efb8b26389c72bd5ff754b0324fe51eab",
    "status": "aktiv",
@@ -1009,7 +849,79 @@
    "updates": 0,
    "zeile": 1344
   },
-  "s-a1f09edeb4c7": {
+  "s-0339aa904d6b": {
+   "ebene": 2,
+   "hash": "07f413b9a0ac2e74624d17f0c90c60df5a4d035bae16ce54fa65820e2dfe20a3",
+   "status": "aktiv",
+   "titel": "## NACHRICHT 18 — REWARD-BESCHREIBUNG (PoW + PoS)",
+   "updates": 0,
+   "zeile": 804
+  },
+  "s-035c331afca2": {
+   "ebene": 2,
+   "hash": "2996595d9755c012b00a4f0c6ba83376acc636ebfc511a2743ec81c6c18771f4",
+   "status": "aktiv",
+   "titel": "## NACHRICHT 23 — ZUSAMMENFÜHRUNG DER LETZTEN SECHS (Text + ASCII)",
+   "updates": 0,
+   "zeile": 1129
+  },
+  "s-04553118144b": {
+   "ebene": 2,
+   "hash": "a49fee21640057ac3c6d80919202686a55a9d1f4f30b12ff14273d8355310705",
+   "status": "aktiv",
+   "titel": "## NACHRICHT 33 — ALLE ASCII-GRAFIKEN SAMMLUNG (Stand: jetzt)",
+   "updates": 0,
+   "zeile": 1785
+  },
+  "s-271498a57272": {
+   "ebene": 2,
+   "hash": "1884e5b74f9a911deee98dabd6fdc67f7f05a2510d00617bea4f0b2975ab9a1d",
+   "status": "aktiv",
+   "titel": "## NACHRICHT 26 — FULLSTACK UI/UX + BACKEND (Alle 20 Dateien)",
+   "updates": 0,
+   "zeile": 1263
+  },
+  "s-29b9a5c0b037": {
+   "ebene": 2,
+   "hash": "39add932b5537722025fae4efc000e1027e87944736c97439b4716dda15e3101",
+   "status": "aktiv",
+   "titel": "## NACHRICHT 17 — LOCK ALS VERMIETBARER CLOUD-SPEICHER",
+   "updates": 0,
+   "zeile": 765
+  },
+  "s-3469a1dd3cda": {
+   "ebene": 2,
+   "hash": "3f7d4fb337174989d2719c9122e0a3907ab7ab0b7117bb7f2862984445b101f8",
+   "status": "aktiv",
+   "titel": "## NACHRICHT 32 — REIHENFOLGE-ANALYSE (4 Nachrichten)",
+   "updates": 0,
+   "zeile": 1730
+  },
+  "s-430aea5110b5": {
+   "ebene": 2,
+   "hash": "45280e0afd1c5f103803c61811da8e96d2895d0ed6224cc71abbf89c3530d55f",
+   "status": "aktiv",
+   "titel": "## NACHRICHT 20 — ANDERE RICHTUNG: MENGE → REWARD",
+   "updates": 0,
+   "zeile": 950
+  },
+  "s-4ae57d77cfeb": {
+   "ebene": 2,
+   "hash": "7411d33212814c2be09bb07d5bc4a9b2c2dc0cb6eb238b556eeae882998d3fca",
+   "status": "aktiv",
+   "titel": "## NACHRICHT 8 — RICHTUNG ALS DIMENSION / ALGORITHMUS",
+   "updates": 0,
+   "zeile": 251
+  },
+  "s-4ffab7fc6b55": {
+   "ebene": 2,
+   "hash": "bc55eda9d31c1e4efd503fb7c5f337b30c23810b4afe9fde6792ff890847a478",
+   "status": "aktiv",
+   "titel": "## NACHRICHT 2 — EIN GANZES = n MAL SEIN n-TEL",
+   "updates": 0,
+   "zeile": 63
+  },
+  "s-537bda54e1cd": {
    "ebene": 2,
    "hash": "b155304792623f990dbdb6f1dd1aad91c28123c5df72568a57e5cf9f1c332fc4",
    "status": "aktiv",
@@ -1017,13 +929,101 @@
    "updates": 0,
    "zeile": 1561
   },
-  "s-a760d30a6cde": {
+  "s-64b99826f7ed": {
    "ebene": 2,
-   "hash": "7411d33212814c2be09bb07d5bc4a9b2c2dc0cb6eb238b556eeae882998d3fca",
+   "hash": "f8a5cf8c494af9dfa936cd25de3baf672cddab6f9a14bc85d7e9c2df9acd7a9c",
    "status": "aktiv",
-   "titel": "## NACHRICHT 8 — RICHTUNG ALS DIMENSION / ALGORITHMUS",
+   "titel": "## NACHRICHT 29 — SAI 0–10 + TON SIDE CHAIN + USDT + 18 NEUE PAARE",
    "updates": 0,
-   "zeile": 251
+   "zeile": 1460
+  },
+  "s-6ef252fd4870": {
+   "ebene": 2,
+   "hash": "bcc751e4a0f3aeb3309bc0497117769fe500b21c681510731c3b72ad3b411dca",
+   "status": "aktiv",
+   "titel": "## NACHRICHT 11 — VIERECK / QUADRAT / TESSERAKT / 4D=5D&5D=3D",
+   "updates": 0,
+   "zeile": 398
+  },
+  "s-72900bffe26b": {
+   "ebene": 2,
+   "hash": "7e1de46d4b2ea0a127d88bcb36c452665554b1f1f2304b53383a02c7d4e6a5be",
+   "status": "aktiv",
+   "titel": "## NACHRICHT 16 — KI ALS SYSTEM + KURZE ERKLÄRUNG",
+   "updates": 0,
+   "zeile": 716
+  },
+  "s-78f2ed9292fc": {
+   "ebene": 2,
+   "hash": "537d680c434f2f49c35cb908e3d7ff0aecebdd691f6c13a4b52f22a8aa33444b",
+   "status": "aktiv",
+   "titel": "## NACHRICHT 13 — NEUE ASCII MIT USER / CHAINS / BLOCKS / COINS",
+   "updates": 0,
+   "zeile": 571
+  },
+  "s-7ffc45a0b253": {
+   "ebene": 2,
+   "hash": "61b8c36f771c920585aadbc614e4577270f12d64104105e82aff81641b72d625",
+   "status": "aktiv",
+   "titel": "## NACHRICHT 24 — 17 MD-DATEIEN (Repo-Struktur)",
+   "updates": 0,
+   "zeile": 1172
+  },
+  "s-80881759b43a": {
+   "ebene": 2,
+   "hash": "f1a9c38e1208cf7f7e74e2882ef4f63e31b0e2ad907f10464611effc2dd9c814",
+   "status": "aktiv",
+   "titel": "## NACHRICHT 25 — DATEIEN NOCHMAL MIT KORREKTUREN (Vollständig)",
+   "updates": 0,
+   "zeile": 1232
+  },
+  "s-8596b6ceeb77": {
+   "ebene": 2,
+   "hash": "f3fca3b3c9f9f8480026188b6d4633bfb5400310de67fc6165d49c93f4320177",
+   "status": "aktiv",
+   "titel": "## NACHRICHT 3 — TAUTOLOGIE",
+   "updates": 0,
+   "zeile": 107
+  },
+  "s-9a0b952a61d4": {
+   "ebene": 2,
+   "hash": "f7ca7d1ae825b8c71781824ae0fa7788efb0a17faa48b37ca39e27477effa533",
+   "status": "aktiv",
+   "titel": "## NACHRICHT 22 — TONNE",
+   "updates": 0,
+   "zeile": 1093
+  },
+  "s-a0446ddc3b33": {
+   "ebene": 2,
+   "hash": "f8d25bb0e767dd64b38420e386fb2b35b1d3b0bfc7554905ef36f9e9475bdf32",
+   "status": "aktiv",
+   "titel": "## NACHRICHT 7 — BLOCKCHAIN: ROOT + 9 CHILD-CHAINS",
+   "updates": 0,
+   "zeile": 215
+  },
+  "s-a49e4b10de71": {
+   "ebene": 2,
+   "hash": "a7556ff2cb67784bce82c92c77aa9ee94b0b4fd74472e04e8fd467c53016de25",
+   "status": "aktiv",
+   "titel": "## NACHRICHT 12 — ALLES IN EINER ASCII (erste Gesamtübersicht)",
+   "updates": 0,
+   "zeile": 434
+  },
+  "s-a8d554f2411d": {
+   "ebene": 2,
+   "hash": "e49d025105b7f05f4f59ec0c4a0782dbeb3e05f15ea5dbd2347aa2de316f71f7",
+   "status": "aktiv",
+   "titel": "## NACHRICHT 4 — META / BETA / GAMMA / FREQUENZEN",
+   "updates": 0,
+   "zeile": 133
+  },
+  "s-a9843e6c4bfb": {
+   "ebene": 2,
+   "hash": "ef698e177d612050ebd8df4e838331db7cac5ffc995648d5e19ffbb08c973e76",
+   "status": "aktiv",
+   "titel": "## NACHRICHT 10 — COIN-REGEL 4×25% (VOR dem Split)",
+   "updates": 0,
+   "zeile": 350
   },
   "s-b11b20980735": {
    "ebene": 1,
@@ -1033,63 +1033,7 @@
    "updates": 0,
    "zeile": 1
   },
-  "s-bd2cadf9c0ad": {
-   "ebene": 2,
-   "hash": "39add932b5537722025fae4efc000e1027e87944736c97439b4716dda15e3101",
-   "status": "aktiv",
-   "titel": "## NACHRICHT 17 — LOCK ALS VERMIETBARER CLOUD-SPEICHER",
-   "updates": 0,
-   "zeile": 765
-  },
-  "s-c62cd2b6b2a4": {
-   "ebene": 2,
-   "hash": "07f413b9a0ac2e74624d17f0c90c60df5a4d035bae16ce54fa65820e2dfe20a3",
-   "status": "aktiv",
-   "titel": "## NACHRICHT 18 — REWARD-BESCHREIBUNG (PoW + PoS)",
-   "updates": 0,
-   "zeile": 804
-  },
-  "s-d1f30e8fb222": {
-   "ebene": 2,
-   "hash": "17e3fd934b51748313f9a001a38633a3a98fec29321518b4298036a7872fb4ce",
-   "status": "aktiv",
-   "titel": "## NACHRICHT 31 — STATISTIK 0–10 SAI",
-   "updates": 0,
-   "zeile": 1635
-  },
-  "s-d208d8e0aa6d": {
-   "ebene": 2,
-   "hash": "f7ca7d1ae825b8c71781824ae0fa7788efb0a17faa48b37ca39e27477effa533",
-   "status": "aktiv",
-   "titel": "## NACHRICHT 22 — TONNE",
-   "updates": 0,
-   "zeile": 1093
-  },
-  "s-d6dfbc281663": {
-   "ebene": 2,
-   "hash": "f8d25bb0e767dd64b38420e386fb2b35b1d3b0bfc7554905ef36f9e9475bdf32",
-   "status": "aktiv",
-   "titel": "## NACHRICHT 7 — BLOCKCHAIN: ROOT + 9 CHILD-CHAINS",
-   "updates": 0,
-   "zeile": 215
-  },
-  "s-dc965c3a66b0": {
-   "ebene": 2,
-   "hash": "ca86192cde16027cd9f20afebbab7eee004cb6c003b966a2f73132ec420baf8d",
-   "status": "aktiv",
-   "titel": "## NACHRICHT 15 — WIEDER ALLES IN ASCII (nach Split)",
-   "updates": 0,
-   "zeile": 692
-  },
-  "s-dfb61fe3fdad": {
-   "ebene": 2,
-   "hash": "691926f9cecb4b028e5ebfefe3f1b60e42b26980152f0081ecec0f5c3d981842",
-   "status": "aktiv",
-   "titel": "## NACHRICHT 6 — RICHTUNG ALS GANZES",
-   "updates": 0,
-   "zeile": 186
-  },
-  "s-e3873ff9298b": {
+  "s-c83ec2f2d7ee": {
    "ebene": 2,
    "hash": "e030593190e44edc4eedc87430c5f944558e512d2f16f0ec6a42d053152558fb",
    "status": "aktiv",
@@ -1097,7 +1041,63 @@
    "updates": 0,
    "zeile": 17
   },
-  "s-f459196f38f8": {
+  "s-c89b7df80078": {
+   "ebene": 2,
+   "hash": "5aa77a1b9d1c35646fef3dba33e3ee5a5f8606b1e5de23e4b0d54c3f50827885",
+   "status": "aktiv",
+   "titel": "## NACHRICHT 34 — VOLLSTÄNDIGE SAMMLUNG (DIESE AKTUELLE)",
+   "updates": 0,
+   "zeile": 1799
+  },
+  "s-d29c3bf4dff7": {
+   "ebene": 2,
+   "hash": "290169479ef62094e8d5067d14cc89e60bd9793f8dabd686f1333e14ddaa90ba",
+   "status": "aktiv",
+   "titel": "## NACHRICHT 21 — DUALER PARALLELER MOTOR (geschlossen, fertig)",
+   "updates": 0,
+   "zeile": 1019
+  },
+  "s-deb34b631213": {
+   "ebene": 2,
+   "hash": "17e3fd934b51748313f9a001a38633a3a98fec29321518b4298036a7872fb4ce",
+   "status": "aktiv",
+   "titel": "## NACHRICHT 31 — STATISTIK 0–10 SAI",
+   "updates": 0,
+   "zeile": 1635
+  },
+  "s-e440205dd385": {
+   "ebene": 2,
+   "hash": "99c4d7fe03a2e222261d98b974bd9ccc59567b7f4d073e2886767711460a0c6d",
+   "status": "aktiv",
+   "titel": "## NACHRICHT 9 — RICHTUNG = ZEIT, v UNABHÄNGIG, SPEICHER",
+   "updates": 0,
+   "zeile": 304
+  },
+  "s-e72f6563613d": {
+   "ebene": 2,
+   "hash": "8e0376a7fe365a2edf1a8323dc4034e314000ee8ef1389245344f0a704f11670",
+   "status": "aktiv",
+   "titel": "## NACHRICHT 14 — SPLIT 1×25% → PoW+PoS, KLEINSTE EINHEIT, GENESIS",
+   "updates": 0,
+   "zeile": 640
+  },
+  "s-e8b24bee9e58": {
+   "ebene": 2,
+   "hash": "9215ac57a041093421bbae1e98f322e68cf889c44362a83c594a14529792bb24",
+   "status": "aktiv",
+   "titel": "## NACHRICHT 5 — DREI ZEICHEN (=, ≡, :=)",
+   "updates": 0,
+   "zeile": 159
+  },
+  "s-ec34a63221d6": {
+   "ebene": 2,
+   "hash": "ca86192cde16027cd9f20afebbab7eee004cb6c003b966a2f73132ec420baf8d",
+   "status": "aktiv",
+   "titel": "## NACHRICHT 15 — WIEDER ALLES IN ASCII (nach Split)",
+   "updates": 0,
+   "zeile": 692
+  },
+  "s-f2d179aeeb67": {
    "ebene": 2,
    "hash": "85147e30a40b38e48da9a4baa18af7d3f65917852e5f980357f75f68e19de527",
    "status": "aktiv",
@@ -1105,13 +1105,21 @@
    "updates": 0,
    "zeile": 881
   },
-  "s-f66063a4188e": {
+  "s-f755303653d4": {
    "ebene": 2,
-   "hash": "7e1de46d4b2ea0a127d88bcb36c452665554b1f1f2304b53383a02c7d4e6a5be",
+   "hash": "befaad8e114bcd5573596f9982cf1f34a2cb1d7b315c379070c245175a865bad",
    "status": "aktiv",
-   "titel": "## NACHRICHT 16 — KI ALS SYSTEM + KURZE ERKLÄRUNG",
+   "titel": "## NACHRICHT 28 — SCHICHTEN-MODELL (eigen ⟷ fremd) mit SAI",
    "updates": 0,
-   "zeile": 716
+   "zeile": 1412
+  },
+  "s-ff5a538f65f5": {
+   "ebene": 2,
+   "hash": "691926f9cecb4b028e5ebfefe3f1b60e42b26980152f0081ecec0f5c3d981842",
+   "status": "aktiv",
+   "titel": "## NACHRICHT 6 — RICHTUNG ALS GANZES",
+   "updates": 0,
+   "zeile": 186
   }
  },
  "gesamtes_system_user_ki.md": {
@@ -1150,10 +1158,10 @@
  "lauf_register.md": {
   "s-7946aa54bbf2": {
    "ebene": 1,
-   "hash": "c84edf09ce4adab3676ee65d7a49b10eebf3f3cc90baeb7466db8ce262af9b41",
+   "hash": "42c05162af8d96447c4d211b765ad5dc8e5956ae68ed3d3894dd54bd5225425c",
    "status": "aktualisiert",
    "titel": "# LAUF-REGISTER — jeder Befehl, der etwas zum Laufen gebracht hat",
-   "updates": 2,
+   "updates": 1,
    "zeile": 1
   }
  },
@@ -1368,15 +1376,15 @@
   }
  },
  "umsetzung.md": {
-  "s-6917b3dbe18d": {
+  "s-1375212feec7": {
    "ebene": 2,
-   "hash": "fd465620b084718c2cfb234fdbd8d8394daf3c576f88d1e68fc06d4dcf6df5bd",
-   "status": "aktualisiert",
-   "titel": "## Nachrichten-Specs → Code",
-   "updates": 1,
-   "zeile": 38
+   "hash": "946e24400389a4e923465373fe1c7b4fe04e29d2206abd92a7a0d4376045b2ca",
+   "status": "aktiv",
+   "titel": "## Backend-Specs → Kern-Code (alle 1:1)",
+   "updates": 0,
+   "zeile": 9
   },
-  "s-73fd97a4ac5c": {
+  "s-2ea74f169b80": {
    "ebene": 2,
    "hash": "9eaf8de6ff7122049276ca68af4a21b4852881d98f357dafa5c0102f59b9745c",
    "status": "aktiv",
@@ -1384,13 +1392,13 @@
    "updates": 0,
    "zeile": 23
   },
-  "s-ba8bd1d609d8": {
+  "s-b71337bfd919": {
    "ebene": 2,
-   "hash": "ab5b847c378a431eab2972eb0aaa6cf6f4714141af2f2fdde9604899e19a0d81",
+   "hash": "fd465620b084718c2cfb234fdbd8d8394daf3c576f88d1e68fc06d4dcf6df5bd",
    "status": "aktiv",
-   "titel": "## Regel des Bauprozesses",
+   "titel": "## Nachrichten-Specs → Code",
    "updates": 0,
-   "zeile": 73
+   "zeile": 38
   },
   "s-d19cd1915ed1": {
    "ebene": 1,
@@ -1400,13 +1408,13 @@
    "updates": 0,
    "zeile": 1
   },
-  "s-d54ec7073709": {
+  "s-e702d648c6cb": {
    "ebene": 2,
-   "hash": "946e24400389a4e923465373fe1c7b4fe04e29d2206abd92a7a0d4376045b2ca",
+   "hash": "ab5b847c378a431eab2972eb0aaa6cf6f4714141af2f2fdde9604899e19a0d81",
    "status": "aktiv",
-   "titel": "## Backend-Specs → Kern-Code (alle 1:1)",
+   "titel": "## Regel des Bauprozesses",
    "updates": 0,
-   "zeile": 9
+   "zeile": 75
   }
  },
  "vollstaendige_sammlung.md": {
