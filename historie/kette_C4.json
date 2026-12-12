@@ -434,5 +434,20 @@
    "github": "SAI 10"
   },
   "hash": "84a5c1d6ed87063eef5c722eb85af670a0207bb95e317aa7c38889e17b9ce544"
+ },
+ {
+  "nummer": 29,
+  "zeit": "2026-12-12T13:57:15Z",
+  "datei": "verzahnung/INDEX.json",
+  "coin": "SAI 3",
+  "art": "aenderung",
+  "vorher": "d3f9164a02eb66f30871572414a0b0c33e4d2950c121c8fb5fdc97a64ac6a710",
+  "neu": "0fca51bb7419399b58a4a1b1752869b12c2094e081250c333b026f0911bc0804",
+  "vorher_hash": "84a5c1d6ed87063eef5c722eb85af670a0207bb95e317aa7c38889e17b9ce544",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "0757f6e4ee159bd41c7d7b65d84090320aea5dd45d9163c691b3565b9a473896"
  }
 ]

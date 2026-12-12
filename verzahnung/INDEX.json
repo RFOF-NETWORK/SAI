@@ -293,6 +293,14 @@
    "updates": 0,
    "zeile": 1
   },
+  "s-405c33810d8e": {
+   "ebene": 2,
+   "hash": "092d01286333f41a2bc66d1f25c7a8683251404c5d48c8b0d3d6aaede492975b",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T13:53:09Z — Zyklus 36",
+   "updates": 0,
+   "zeile": 193
+  },
   "s-4b1264cad570": {
    "ebene": 2,
    "hash": "1475f886872122d2e0ddc0f2019c7da9bf79dff1eb9eb4c5aad91954c8db30fe",
@@ -429,6 +437,14 @@
    "updates": 0,
    "zeile": 123
   },
+  "s-8ffbaf6bf142": {
+   "ebene": 2,
+   "hash": "41b0e4332030be19387c823994c05e71a9e51b439bef146cc4abb99de9a73229",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T13:53:09Z — Multi-CLI-Deploy",
+   "updates": 0,
+   "zeile": 198
+  },
   "s-91ee97b340fe": {
    "ebene": 2,
    "hash": "4a8ae5f5bb0dbc9e903fbcf7ffde06981f1e1d5f1cafbae11c2b9228d6b98f3f",
@@ -436,6 +452,14 @@
    "titel": "## BAUTAG 2026-12-12T13:04:58Z — Zyklus 11",
    "updates": 0,
    "zeile": 74
+  },
+  "s-c6de07d383e4": {
+   "ebene": 2,
+   "hash": "a61c2f198c23d73231fcd2fc310d40caf9a30ff6369d526c74097483c9ff5852",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-12T13:53:09Z — Zyklus 38",
+   "updates": 0,
+   "zeile": 202
   },
   "s-c83ded97cb01": {
    "ebene": 2,
@@ -1158,10 +1182,10 @@
  "lauf_register.md": {
   "s-7946aa54bbf2": {
    "ebene": 1,
-   "hash": "42c05162af8d96447c4d211b765ad5dc8e5956ae68ed3d3894dd54bd5225425c",
+   "hash": "f618cbb2d686370b141582c9fcc19482bca0283819a35594991e4815c7b7cd71",
    "status": "aktualisiert",
    "titel": "# LAUF-REGISTER — jeder Befehl, der etwas zum Laufen gebracht hat",
-   "updates": 1,
+   "updates": 2,
    "zeile": 1
   }
  },
