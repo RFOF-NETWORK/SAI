@@ -30,6 +30,7 @@
 | 13 | [sai_ton_usdt_extension.md](sai_ton_usdt_extension.md) | **SAI → TON → USDT Extension** — N29+30+31+32 wörtlich, in dieser Reihenfolge |
 | 14 | [sai_0_bis_10_ton_side_chain.md](sai_0_bis_10_ton_side_chain.md) · [wert_pfad_pro_tx.md](wert_pfad_pro_tx.md) · [statistik_0_bis_10_sai.md](statistik_0_bis_10_sai.md) · [reihenfolge_analyse.md](reihenfolge_analyse.md) | Die 4 Einzeldateien aus N29–32 (SAI 0–10 + TON Side Chain + 18 Paare, Wert-Pfad pro TX, Statistik, Reihenfolge) |
 | 15 | [alle_ascii_grafiken_sammlung.md](alle_ascii_grafiken_sammlung.md) · [vollstaendige_sammlung.md](vollstaendige_sammlung.md) | N33 (ASCII-Grafiken-Sammlung) + N34 (die vollständige aktuelle Nachricht) |
+| 16 | [umsetzung.md](umsetzung.md) | **Umsetzungs-Matrix** — jede Spec ↔ Code-Modul, 1:1 abgeglichen |
 
 ---
 
@@ -185,6 +186,13 @@ Die .md-Spezifikation ist umgesetzt als Python-Paket (`sai/`) — **Stdlib-only*
 | `sai/core/crossover.py` | t* zwischen Zyklus 1 und 2 (Zunahme > Abnahme) |
 | `sai/core/vault.py` | privat ⟷ öffentlich (HMAC-SHA256-Masking, Stdlib) |
 | `sai/core/cell_cloud.py` | Cell Cloud: Liquiditätssperre → +9 Zellen, Miete → 12,5 % ewiges Eigentum |
+| `sai/core/chain_manager.py` | Root 360° + 9 Chains, Routing ⌊θ/40°⌋+1, Supply (n+1)·u, Chains(d)=9^d |
+| `sai/core/block_producer.py` | PoW: H < target, reward = 1u·9^t, r(t+1) = 9·r(t), gebundene Nonce |
+| `sai/core/ki_rate_engine.py` | Selbstbeschleunigung: 8·9^t, 64·9^t, A(t) = u·9^(t(t+1)/2) |
+| `sai/core/coin_regel_engine.py` | applyCoinRule: 25+25+12,5·4 %, LOCK aktiv⟷wartend, kein Burning |
+| `sai/core/wert_pfad.py` | SAI→USDT pro TX, Statistik 0–10, 18 Paare + 18 LP, Chart-Bilanz 118 |
+| `sai/core/datenbank.py` | sqlite3 (Stdlib): chains/blocks/coins nach database_schema.md |
+| [umsetzung.md](umsetzung.md) | Die Spec↔Code-Matrix — was wo 1:1 umgesetzt ist |
 | `sai/core/abgleich.py` | Deep-Secure-Abgleichs-Scanning — SHA-256-Inventar, LINT, Spec-Tests, 1:1 — gebatcht, 8 Threads |
 | `sai/ports.py` + `sai/adapters/` | Ports (eigen ⟷ fremd) + Adapter (lokal offline-first) |
 | `sai/__main__.py` | Ein CLI-Artefakt (Viele Dateien, ein CLI) |
@@ -209,6 +217,12 @@ python3 -m sai manifest
 
 # Cell Cloud (Sperrung → Miete → ewiges Eigentum)
 python3 -m sai cellcloud --sperrungen 3 --mieten 6
+
+# Backend-Engines (chain_manager · block_producer_pow · ki_rate · coin_regel · DB)
+python3 -m sai chains
+
+# Wert-Pfad SAI→USDT + Statistik 0–10 + Paare + Chart-Bilanz
+python3 -m sai wert
 
 # Tests (Invarianten aus den .md-Quellen)
 python3 -m unittest discover -s tests
