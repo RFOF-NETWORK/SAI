@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  heilung:
+    name: Tests + Deep-Secure-Abgleich
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Python 3.12 einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Kern-Invarianten prüfen
+        run: python3 -m sai verify
+
+      - name: Alle Tests (Invarianten aus den .md-Quellen)
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Deep-Secure-Abgleich (LINT + TEST + gesendet/ 1:1)
+        run: python3 -m sai scan
