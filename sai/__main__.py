@@ -55,6 +55,7 @@ from sai.core import quellcode as qcode
 from sai.core import multi_cli as mcli
 from sai.core import dauerlauf as dauer
 from sai.core import schichten as sch
+from sai.core import historie as hist
 
 
 def cmd_status(_args) -> int:
@@ -196,6 +197,36 @@ def cmd_schichten(args) -> int:
     puls = werk.puls()
     print(f"Puls parallel über alle {len(puls['schichten'])} Schichten: heil={puls['heil']}")
     return 0
+
+
+def cmd_historie(args) -> int:
+    h = hist.Historie(wurzel=args.wurzel)
+    if args.datei:
+        bloecke = h.historie_datei(args.datei)
+        if not bloecke or (len(bloecke) == 1 and bloecke[0]["art"] == hist.ART_GENESIS):
+            print(f"Keine Blöcke für {args.datei} — erst 'sai historie' laufen lassen.")
+            return 1
+        for b in bloecke:
+            if b["art"] == hist.ART_GENESIS:
+                continue
+            print(f"#{b['nummer']} {b['zeit']} {b['art']:<9} {b['coin']} Chain C{hist.chain_von(args.datei)} · vorher={b['vorher'][:12]}… neu={b['neu'][:12]}…")
+        fehler = h.pruefe()
+        print("Kette heil." if not fehler else f"VERLETZUNG: {fehler}")
+        return 0 if not fehler else 1
+    if args.pruefe:
+        fehler = h.pruefe()
+        if fehler:
+            for f in fehler:
+                print(f"VERLETZUNG: {f}")
+            return 1
+        print("Historie-Ketten heil: Verkettung + Gegenwarts-Nachweis OK (außerhalb von GitHub, dual parallel TON ⟷ GitHub).")
+        return 0
+    bericht = h.historisiere()
+    print(f"Historie: {bericht['neu']} neu · {bericht['veraendert']} verändert · {bericht['entfernt']} entfernt · {bericht['unveraendert']} unverändert")
+    print(f"Blöcke angehängt: {bericht['bloecke']} — dual parallel in: {', '.join(bericht['side_chains'])}")
+    fehler = h.pruefe()
+    print("Ketten heil." if not fehler else f"VERLETZUNG: {fehler}")
+    return 0 if not fehler else 1
 
 
 def cmd_seal(args) -> int:
@@ -428,6 +459,11 @@ def main(argv=None) -> int:
     p_sch = unter.add_parser("schichten", help="Schichten-Modell eigen ⟷ fremd (parallel, dual): Übersicht + Prüfung + Nacharbeit")
     p_sch.add_argument("--registriere", nargs=3, metavar=("SCHICHT", "eigen|fremd", "NAME"), help="Eintrag nachtragen (idempotent, gebunden)")
     p_sch.set_defaults(func=cmd_schichten, registriere=None)
+    p_hist = unter.add_parser("historie", help="Datei-Historie-Kette: jede Datei/Veränderung als Block in die Chain ihres Coins — außerhalb von GitHub, dual parallel TON ⟷ GitHub")
+    p_hist.add_argument("--pruefe", action="store_true", help="Verkettung + Gegenwarts-Nachweis prüfen")
+    p_hist.add_argument("--datei", metavar="PFAD", help="Historie einer einzelnen Datei zeigen (Nachweis)")
+    p_hist.add_argument("--wurzel", default=".")
+    p_hist.set_defaults(func=cmd_historie)
 
     args = parser.parse_args(argv)
     return args.func(args)

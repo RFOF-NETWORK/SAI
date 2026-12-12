@@ -88,6 +88,7 @@ def standard_befehle() -> List[Tuple[str, List[str]]]:
         ("chain_manager", _sai_argv("chains")),
         ("wert_pfad", _sai_argv("wert")),
         ("side_chain_bridge", _sai_argv("bridge")),
+        ("historie", _sai_argv("historie")),
         ("jettons", _sai_argv("jettons")),
         ("cell_kette", _sai_argv("kette")),
         ("frontend", _sai_argv("ui", "alle")),

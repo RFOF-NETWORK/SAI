@@ -114,3 +114,21 @@ verbessern/erweitern → wieder laufen lassen, und so weiter und so fort.
 | 2026-12-12T13:13:05Z | 2 | multi_cli_deploy (`qc`) | OK | 208 |
 | 2026-12-12T13:13:05Z | 2 | jk_takt (`qc --puls 4`) | OK | 184 |
 | 2026-12-12T13:13:05Z | 2 | manifest (`manifest`) | OK | 197 |
+| 2026-12-12T13:25:52Z | 1 | durchscannen (`scan`) | OK | 327 |
+| 2026-12-12T13:25:56Z | 1 | tests (`/usr/local/bin/python -m unittest discover -s tests`) | OK | 3956 |
+| 2026-12-12T13:25:56Z | 1 | cell_cloud (`cellcloud --sperrungen 2 --mieten 4`) | OK | 184 |
+| 2026-12-12T13:25:56Z | 1 | chain_manager (`chains`) | OK | 185 |
+| 2026-12-12T13:25:56Z | 1 | wert_pfad (`wert`) | OK | 177 |
+| 2026-12-12T13:25:57Z | 1 | side_chain_bridge (`bridge`) | OK | 199 |
+| 2026-12-12T13:25:57Z | 1 | historie (`historie`) | OK | 287 |
+| 2026-12-12T13:25:57Z | 1 | jettons (`jettons`) | OK | 179 |
+| 2026-12-12T13:25:57Z | 1 | cell_kette (`kette`) | OK | 175 |
+| 2026-12-12T13:25:57Z | 1 | frontend (`ui alle`) | OK | 177 |
+| 2026-12-12T13:25:58Z | 1 | charts (`charts`) | OK | 183 |
+| 2026-12-12T13:25:58Z | 1 | tesserakt (`tesserakt`) | OK | 195 |
+| 2026-12-12T13:25:58Z | 1 | autopilot_plan (`auto --trocken`) | OK | 183 |
+| 2026-12-12T13:25:59Z | 1 | autopilot_bau (`auto`) | OK | 541 |
+| 2026-12-12T13:25:59Z | 1 | qc_sektionen (`qc --trocken`) | OK | 196 |
+| 2026-12-12T13:25:59Z | 1 | multi_cli_deploy (`qc`) | OK | 192 |
+| 2026-12-12T13:25:59Z | 1 | jk_takt (`qc --puls 4`) | OK | 234 |
+| 2026-12-12T13:25:59Z | 1 | manifest (`manifest`) | OK | 175 |

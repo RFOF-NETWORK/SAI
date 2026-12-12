@@ -1,6 +1,6 @@
 # SAI — Super Autonomous Intelligence
 
-![Dateien](https://img.shields.io/badge/Dateien-150-blue)
+![Dateien](https://img.shields.io/badge/Dateien-162-blue)
 ![Umfang](https://img.shields.io/badge/Umfang-~3_MB-informational)
 ![Hash](https://img.shields.io/badge/Git-SHA_256-8A2BE2)
 ![Status](https://img.shields.io/badge/Motor-geschlossen_·_dual_·_parallel_·_fertig-brightgreen)
@@ -36,6 +36,7 @@
 | 18 | [SAI.qc](SAI.qc) · [cli/](cli/) | **qc = QuellCode** — die .md's 1:1 gewrappt (vier Optionen: wrap · unwrap · parse · unparse, JK-Takt parallel paritätisch) + **Multi-CLI-Deploy**: die EINE CI/CD (`sai qc`) deployed 8 eigen-CLIs, vernetzt via cli/INDEX.json, ohne Server |
 | 19 | [lauf_register.md](lauf_register.md) | **Dauerlauf-Register** — jeder Befehl, der etwas zum Laufen gebracht hat (`sai dauer`): durchscannen → laufen lassen → abbrechen → verbessern/erweitern → wieder, und so weiter und so fort |
 | 20 | [ReadyPlayerOneTON-SAI.md](ReadyPlayerOneTON-SAI.md) | **Master-Spec** — Side Chain Logik (SAI 0 ↔ SAI 10 auf TON) · Jettons (TEP-74) · Cell-Token mit Haltung/Anwendung/Vermietung/Remieten/Revermiete |
+| 21 | [historie/](historie/) | **Datei-Historie-Kette** — jede Datei und jede Veränderung als Block in die Chain ihres jeweiligen Coins (SAI 0–8 auf C1–C9), SHA-256-verkettet, nachweisbar, **außerhalb von GitHub** · dual parallel: TON-SideChain ⟷ GitHub-SideChain (SAI 10 beide Seiten, gleichzeitig) — so wird GitHub zu **TON 2.0** · Register offen für jede zukünftige Side Chain (`sai historie`, `--pruefe`, `--datei PFAD`) |
 
 ---
 
@@ -83,6 +84,17 @@
 │   ├── gesendet_05_vollstaendige_zusammenfuehrung.txt
 │   ├── gesendet_06_gesamter_chatverlauf.txt
 │   └── gesendet_07_meine_nachrichten_chat.md
+├── historie/
+│   ├── INDEX.json
+│   ├── kette_C1.json
+│   ├── kette_C2.json
+│   ├── kette_C3.json
+│   ├── kette_C4.json
+│   ├── kette_C5.json
+│   ├── kette_C6.json
+│   ├── kette_C7.json
+│   ├── kette_C8.json
+│   └── kette_C9.json
 ├── ordner/
 │   ├── 81_charts.md
 │   ├── anhang.md
@@ -133,6 +145,7 @@
 │   │   ├── crossover.py
 │   │   ├── dauerlauf.py
 │   │   ├── datenbank.py
+│   │   ├── historie.py
 │   │   ├── jettons.py
 │   │   ├── ki_rate_engine.py
 │   │   ├── kombi/
@@ -156,6 +169,7 @@
 │   │   ├── persistenz.py
 │   │   ├── quellcode.py
 │   │   ├── reward_engine.py
+│   │   ├── schichten.py
 │   │   ├── side_chain.py
 │   │   ├── tesserakt.py
 │   │   ├── ui.py
@@ -172,6 +186,7 @@
 │   ├── test_contracts.py
 │   ├── test_dauerlauf.py
 │   ├── test_fertigstellung.py
+│   ├── test_historie.py
 │   ├── test_invariants.py
 │   ├── test_quellcode.py
 │   ├── test_ready_player_one.py
@@ -285,6 +300,7 @@ Die .md-Spezifikation ist umgesetzt als Python-Paket (`sai/`) — **Stdlib-only*
 | `sai/core/abgleich.py` | Deep-Secure-Abgleichs-Scanning — SHA-256-Inventar, LINT, Spec-Tests, 1:1 — gebatcht, 8 Threads |
 | `sai/core/autopilot.py` | **KI-Autopilot**: scan → plan (deterministisch) → baue (parallel, gebatcht) → heile → protokoll · Bau-Regeln · INDEX-Registry |
 | `sai/core/dauerlauf.py` | **Dauerlauf**: durchscannen → laufen lassen (alle 16 Befehle) → **Selbstheilung via JK-FF** (halten=beobachten · setzen=FIX+Manifest · ruecksetzen=Autopilot+qc-Deploy · kippen=erneut laufen) → **Abbruch nur als Fallback** (erst nach allen 4 JK-Zuständen) → verbessern/erweitern → wieder · **keine Dauerschleife**: Heilung je Fehler genau einmal, max 64 Zyklen, Timeout 300 s |
+| `sai/core/historie.py` | **Historie-Kette (GitHub → TON 2.0)**: Chain(pfad) = (sha256(pfad) % 9) + 1 → Block in die Chain des Coins, dessen Code betroffen ist · Genesis-Block 1u je Kette · Block = nummer/zeit/datei/coin/art/vorher/neu/vorher_hash/hash/**seiten** · `seiten` trägt ALLE Side Chains gleichzeitig: **ton** ⟷ **github** (SAI 10, dual, parallel) + jede zukünftige via `registriere_side_chain` · idempotent (ohne Veränderung kein Block) · `pruefe()` = Verkettung + Gegenwarts-Nachweis — `sai historie` |
 | `sai/core/schichten.py` | **Schichten-Modell-Engine** (eigen ⟷ fremd, parallel, dual): 5 Schichten satzgetreu aus dual_abhaengigkeit/ · Port dazwischen (CodePort · FunktionsPort · Auth/ConnectPort · KIPort · UrheberPort) · Adapter pro Fremd-Seite · `durchreiche()` = der einzige legale Weg zur Fremd-Seite · `puls()` prüft alle 5 Schichten gleichzeitig · `registriere()` für Nacharbeiten (idempotent, gebunden) — `sai schichten` |
 | `sai/core/quellcode.py` | **SAI.qc-Format (qc = QuellCode)**: wrap/unwrap/parse/unparse 1:1 roundtrip + JK-Flipflop-Takt (halten·setzen·ruecksetzen·kippen, 4 Banken parallel, Parität) |
 | `sai/core/multi_cli.py` | **Multi-CLI-Deployer**: die EINE CI/CD (`sai qc`) deployed pro Sektion ein eigen-CLI (stdlib-only, offline, kein Server), Netz via cli/INDEX.json |
