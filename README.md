@@ -1,6 +1,6 @@
 # SAI — Super Autonomous Intelligence
 
-![Dateien](https://img.shields.io/badge/Dateien-148-blue)
+![Dateien](https://img.shields.io/badge/Dateien-150-blue)
 ![Umfang](https://img.shields.io/badge/Umfang-~3_MB-informational)
 ![Hash](https://img.shields.io/badge/Git-SHA_256-8A2BE2)
 ![Status](https://img.shields.io/badge/Motor-geschlossen_·_dual_·_parallel_·_fertig-brightgreen)
@@ -122,6 +122,7 @@
 │   │   ├── __init__.py
 │   │   ├── abgleich.py
 │   │   ├── api_server.py
+│   │   ├── autopilot.py
 │   │   ├── block_producer.py
 │   │   ├── cell_cloud.py
 │   │   ├── cell_kette.py
@@ -151,7 +152,9 @@
 │   │   ├── lock_manager.py
 │   │   ├── menge_engine.py
 │   │   ├── motor.py
+│   │   ├── multi_cli.py
 │   │   ├── persistenz.py
+│   │   ├── quellcode.py
 │   │   ├── reward_engine.py
 │   │   ├── side_chain.py
 │   │   ├── tesserakt.py
@@ -167,9 +170,12 @@
 │   ├── test_autopilot.py
 │   ├── test_cell_cloud.py
 │   ├── test_contracts.py
+│   ├── test_dauerlauf.py
 │   ├── test_fertigstellung.py
 │   ├── test_invariants.py
+│   ├── test_quellcode.py
 │   ├── test_ready_player_one.py
+│   ├── test_schichten.py
 │   └── test_umsetzung.py
 ├── contracts/
 │   ├── README.md
@@ -239,7 +245,7 @@
 | 4 · KI | SAI (= eAI) | Cocoon (TON) |
 | 5 · Erfinder/Urheber | SAI · eAI · u · 9 Chains · 8×12,5% · LOCK · Motor · Tonne | TON · Telegram · Cocoon · Python · Tact/FunC · W3C |
 
-Jede Schicht: **Port dazwischen, Adapter pro Fremd-Seite.** Kern unabhängig, Nutzung abhängig — dual, parallel.
+Jede Schicht: **Port dazwischen, Adapter pro Fremd-Seite.** Kern unabhängig, Nutzung abhängig — dual, parallel. **Umsetzung als Code:** `sai/core/schichten.py` (`sai schichten`) — Übersicht, `puls()` (alle 5 Schichten gleichzeitig geprüft), Nacharbeiten via `--registriere`.
 
 ## 🧠 Code — SAI ausführen
 
@@ -279,6 +285,7 @@ Die .md-Spezifikation ist umgesetzt als Python-Paket (`sai/`) — **Stdlib-only*
 | `sai/core/abgleich.py` | Deep-Secure-Abgleichs-Scanning — SHA-256-Inventar, LINT, Spec-Tests, 1:1 — gebatcht, 8 Threads |
 | `sai/core/autopilot.py` | **KI-Autopilot**: scan → plan (deterministisch) → baue (parallel, gebatcht) → heile → protokoll · Bau-Regeln · INDEX-Registry |
 | `sai/core/dauerlauf.py` | **Dauerlauf**: durchscannen → laufen lassen (alle 16 Befehle) → **Selbstheilung via JK-FF** (halten=beobachten · setzen=FIX+Manifest · ruecksetzen=Autopilot+qc-Deploy · kippen=erneut laufen) → **Abbruch nur als Fallback** (erst nach allen 4 JK-Zuständen) → verbessern/erweitern → wieder · **keine Dauerschleife**: Heilung je Fehler genau einmal, max 64 Zyklen, Timeout 300 s |
+| `sai/core/schichten.py` | **Schichten-Modell-Engine** (eigen ⟷ fremd, parallel, dual): 5 Schichten satzgetreu aus dual_abhaengigkeit/ · Port dazwischen (CodePort · FunktionsPort · Auth/ConnectPort · KIPort · UrheberPort) · Adapter pro Fremd-Seite · `durchreiche()` = der einzige legale Weg zur Fremd-Seite · `puls()` prüft alle 5 Schichten gleichzeitig · `registriere()` für Nacharbeiten (idempotent, gebunden) — `sai schichten` |
 | `sai/core/quellcode.py` | **SAI.qc-Format (qc = QuellCode)**: wrap/unwrap/parse/unparse 1:1 roundtrip + JK-Flipflop-Takt (halten·setzen·ruecksetzen·kippen, 4 Banken parallel, Parität) |
 | `sai/core/multi_cli.py` | **Multi-CLI-Deployer**: die EINE CI/CD (`sai qc`) deployed pro Sektion ein eigen-CLI (stdlib-only, offline, kein Server), Netz via cli/INDEX.json |
 | `sai/core/kombi/` | **Autonom gebaute Kombi-Module (10, aus 5 Bausteinen)** mit echten Identitäten: M(t) = ∏r(i) · r(t+1)−r(t) = b(t) · b(t+1)−b(t) = b²(t) · Motor ≡ M · zunahme = ΔM · t* · zyklus_rate = r(3k−1) · APY exakt fallend |

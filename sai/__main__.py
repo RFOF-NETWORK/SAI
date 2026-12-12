@@ -54,6 +54,7 @@ from sai.core import autopilot as autop
 from sai.core import quellcode as qcode
 from sai.core import multi_cli as mcli
 from sai.core import dauerlauf as dauer
+from sai.core import schichten as sch
 
 
 def cmd_status(_args) -> int:
@@ -175,6 +176,25 @@ def cmd_dauer(args) -> int:
     verbessert = bericht["verbessert"]
     print(f"Verbessert/erweitert: {len(verbessert['fixes'])} Fixes · {len(verbessert['kombi'])} Kombi-Module · {len(verbessert['clis'])} CLIs")
     print(f"Lauf-Register: {dl.register_pfad} — durchscannen → laufen → abbrechen → verbessern → wieder")
+    return 0
+
+
+def cmd_schichten(args) -> int:
+    werk = sch.SchichtenWerk()
+    if args.registriere:
+        nummer, seite, name = args.registriere
+        if not werk.registriere(int(nummer), seite, name):
+            print(f"Registrierung abgelehnt (Schicht {nummer}, {seite}, '{name}' — doppelt oder gebunden)")
+            return 1
+        print(f"Nachgetragen: Schicht {nummer} · {seite} · {name}")
+    print(werk.uebersicht())
+    verletzungen = werk.pruefe()
+    if verletzungen:
+        for v in verletzungen:
+            print(f"VERLETZUNG: {v}")
+        return 1
+    puls = werk.puls()
+    print(f"Puls parallel über alle {len(puls['schichten'])} Schichten: heil={puls['heil']}")
     return 0
 
 
@@ -405,6 +425,9 @@ def main(argv=None) -> int:
     p_dauer.add_argument("--timeout", type=int, default=120, help="Timeout je Befehl in Sekunden (max 300)")
     p_dauer.add_argument("--wurzel", default=".")
     p_dauer.set_defaults(func=cmd_dauer)
+    p_sch = unter.add_parser("schichten", help="Schichten-Modell eigen ⟷ fremd (parallel, dual): Übersicht + Prüfung + Nacharbeit")
+    p_sch.add_argument("--registriere", nargs=3, metavar=("SCHICHT", "eigen|fremd", "NAME"), help="Eintrag nachtragen (idempotent, gebunden)")
+    p_sch.set_defaults(func=cmd_schichten, registriere=None)
 
     args = parser.parse_args(argv)
     return args.func(args)
