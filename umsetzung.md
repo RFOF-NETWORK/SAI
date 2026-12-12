@@ -45,6 +45,10 @@
 | N30 Wert-Pfad pro TX | `wert_pfad.py` | ✓ USDT_per_TX = TX × 25% × Unit |
 | N31 Statistik 0–10 | `wert_pfad.py` | ✓ Tabelle exakt |
 | Cell Cloud (Liquiditätssperre) | `cell_cloud.py` | ✓ +9 Zellen/Sperrung, 12,5% Wandlung, ewig |
+| RP1 Part 1 Side Chain Logik (Bridge-Regeln 1–5) | `side_chain.py` | ✓ LOCK auf SAI 0, Abbildung 1:1, Unlock nur bestätigt, NUR EINE, SAI 9/10 nicht gepaart, 18 Paare |
+| RP1 Part 2 Jettons (TEP-74) | `jettons.py` | ✓ 10 Jettons SAI 0–9, SAI 10 kein Jetton, Mint nur Bridge 1:1, Burn gegen Unlock, Custom 8×12,5%-Split, Gas-Tabelle |
+| RP1 Part 3 Cell-Token: Haltung/Anwendung/Vermietung/Remieten/Revermiete/Hierarchie | `cell_kette.py` | ✓ Stufen 0–4, Eigentum Stufe 1, Marge pro Stufe, Zustände FREI/LOCKED/VERMIETET/EINGEFROREN, Modi 100\|100\|50/50 |
+| RP1 Part 4 SAI 0 ROOT version (Zell-Token) | `cell_kette.py` + `cell_cloud.py` | ✓ gleiche Hierarchie nativ auf SAI 0, ZELL decimals 44 |
 | N33/N34 Sammlungen | .md-Dateien (Spec-Ebene) | ✓ alle_ascii_grafiken_sammlung.md, vollstaendige_sammlung.md |
 
 ## Regel des Bauprozesses

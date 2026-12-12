@@ -1,6 +1,6 @@
 # SAI — Super Autonomous Intelligence
 
-![Dateien](https://img.shields.io/badge/Dateien-58-blue)
+![Dateien](https://img.shields.io/badge/Dateien-96-blue)
 ![Umfang](https://img.shields.io/badge/Umfang-~3_MB-informational)
 ![Hash](https://img.shields.io/badge/Git-SHA_256-8A2BE2)
 ![Status](https://img.shields.io/badge/Motor-geschlossen_·_dual_·_parallel_·_fertig-brightgreen)
@@ -31,13 +31,14 @@
 | 14 | [sai_0_bis_10_ton_side_chain.md](sai_0_bis_10_ton_side_chain.md) · [wert_pfad_pro_tx.md](wert_pfad_pro_tx.md) · [statistik_0_bis_10_sai.md](statistik_0_bis_10_sai.md) · [reihenfolge_analyse.md](reihenfolge_analyse.md) | Die 4 Einzeldateien aus N29–32 (SAI 0–10 + TON Side Chain + 18 Paare, Wert-Pfad pro TX, Statistik, Reihenfolge) |
 | 15 | [alle_ascii_grafiken_sammlung.md](alle_ascii_grafiken_sammlung.md) · [vollstaendige_sammlung.md](vollstaendige_sammlung.md) | N33 (ASCII-Grafiken-Sammlung) + N34 (die vollständige aktuelle Nachricht) |
 | 16 | [umsetzung.md](umsetzung.md) | **Umsetzungs-Matrix** — jede Spec ↔ Code-Modul, 1:1 abgeglichen |
+| 17 | [ReadyPlayerOneTON-SAI.md](ReadyPlayerOneTON-SAI.md) | **Master-Spec** — Side Chain Logik (SAI 0 ↔ SAI 10 auf TON) · Jettons (TEP-74) · Cell-Token mit Haltung/Anwendung/Vermietung/Remieten/Revermiete |
 
 ---
 
 ## 🗂 Repo-Struktur
 
 ```text
-SAI/
+.
 ├── dual_abhaengigkeit/
 │   ├── schicht_1_codesprachen.md
 │   ├── schicht_2_funktionen.md
@@ -68,6 +69,7 @@ SAI/
 │   │   └── ux_flows.md
 │   └── kern.md
 ├── gesendet/
+│   ├── MANIFEST.sha256
 │   ├── alles_gesendet.md
 │   ├── gesendet_00_meine_nachricht.md
 │   ├── gesendet_01_abhaengigkeit_dualitaet.txt
@@ -75,8 +77,7 @@ SAI/
 │   ├── gesendet_03_repo_struktur.txt
 │   ├── gesendet_04_gesamtes_system_user_ki.txt
 │   ├── gesendet_05_vollstaendige_zusammenfuehrung.txt
-│   ├── gesendet_06_gesamter_chatverlauf.txt
-│   └── MANIFEST.sha256
+│   └── gesendet_06_gesamter_chatverlauf.txt
 ├── ordner/
 │   ├── 81_charts.md
 │   ├── anhang.md
@@ -102,15 +103,21 @@ SAI/
 │   ├── core/
 │   │   ├── __init__.py
 │   │   ├── abgleich.py
+│   │   ├── block_producer.py
 │   │   ├── cell_cloud.py
+│   │   ├── chain_manager.py
 │   │   ├── coin_regel.py
+│   │   ├── coin_regel_engine.py
 │   │   ├── crossover.py
+│   │   ├── datenbank.py
+│   │   ├── ki_rate_engine.py
 │   │   ├── konstanten.py
 │   │   ├── lock_manager.py
 │   │   ├── menge_engine.py
 │   │   ├── motor.py
 │   │   ├── reward_engine.py
-│   │   └── vault.py
+│   │   ├── vault.py
+│   │   └── wert_pfad.py
 │   ├── tests/
 │   │   └── __init__.py
 │   ├── __init__.py
@@ -118,7 +125,12 @@ SAI/
 │   └── ports.py
 ├── tests/
 │   ├── test_cell_cloud.py
-│   └── test_invariants.py
+│   ├── test_invariants.py
+│   └── test_umsetzung.py
+├── .gitignore
+├── README.md
+├── ReadyPlayerOneTON-SAI.md
+├── alle_ascii_grafiken_sammlung.md
 ├── cell_cloud.md
 ├── dual_abhaengigkeit.md
 ├── fullstack_repo.md
@@ -126,11 +138,12 @@ SAI/
 ├── gesamtes_system_user_ki.md
 ├── heilung_ci_cd.md
 ├── kern.md
-├── README.md
 ├── reihenfolge_analyse.md
 ├── sai_0_bis_10_ton_side_chain.md
 ├── sai_ton_usdt_extension.md
 ├── statistik_0_bis_10_sai.md
+├── umsetzung.md
+├── vollstaendige_sammlung.md
 ├── wert_pfad_pro_tx.md
 └── zusammenfuehrung.md
 ```
@@ -192,6 +205,9 @@ Die .md-Spezifikation ist umgesetzt als Python-Paket (`sai/`) — **Stdlib-only*
 | `sai/core/coin_regel_engine.py` | applyCoinRule: 25+25+12,5·4 %, LOCK aktiv⟷wartend, kein Burning |
 | `sai/core/wert_pfad.py` | SAI→USDT pro TX, Statistik 0–10, 18 Paare + 18 LP, Chart-Bilanz 118 |
 | `sai/core/datenbank.py` | sqlite3 (Stdlib): chains/blocks/coins nach database_schema.md |
+| `sai/core/side_chain.py` | SAI 0 ↔ SAI 10: Bridge-Regeln 1–5 (LOCK auf SAI 0, Abbildung 1:1, nur EINE Side Chain, 18 Paare) |
+| `sai/core/jettons.py` | TEP-74: 10 Jettons (SAI 0–9), SAI 10 = kein Jetton, Mint nur durch Bridge, Burn gegen Unlock, 8×12,5 %-Split, Gas-Tabelle |
+| `sai/core/cell_kette.py` | Cell-Kette Stufen 0–4: Haltung · Anwendung · Vermietung · Remieten · Revermiete · „Wer bekommt was“ |
 | [umsetzung.md](umsetzung.md) | Die Spec↔Code-Matrix — was wo 1:1 umgesetzt ist |
 | `sai/core/abgleich.py` | Deep-Secure-Abgleichs-Scanning — SHA-256-Inventar, LINT, Spec-Tests, 1:1 — gebatcht, 8 Threads |
 | `sai/ports.py` + `sai/adapters/` | Ports (eigen ⟷ fremd) + Adapter (lokal offline-first) |
@@ -223,6 +239,15 @@ python3 -m sai chains
 
 # Wert-Pfad SAI→USDT + Statistik 0–10 + Paare + Chart-Bilanz
 python3 -m sai wert
+
+# Side-Chain-Logik SAI 0 ↔ SAI 10 (Bridge-Regeln 1–5)
+python3 -m sai bridge
+
+# SAI Jettons auf TON (TEP-74): 10 Jettons + 18 LP + Gas-Tabelle
+python3 -m sai jettons
+
+# Cell-Kette: Vermietung · Remieten · Revermiete (Stufen 0–4)
+python3 -m sai kette
 
 # Tests (Invarianten aus den .md-Quellen)
 python3 -m unittest discover -s tests
