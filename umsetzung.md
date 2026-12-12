@@ -65,6 +65,7 @@
 | KI-Autopilot (Bau-Regeln, Abwesenheit) | `autopilot.py` + `kombi/` + `bautagebuch.md` | ✓ scan → plan (deterministisch) → baue (parallel, gebatcht) → heile (`sai scan`) → protokoll · INDEX-Registry: nie zweimal bauen · 10 Kombi-Module aus 5 Bausteinen, echte Identitäten M=∏r, Δr=b, Δb=b², Motor≡M, zunahme=ΔM, t*, zyklus_rate=r(3k−1), APY exakt fallend — `python -m sai auto` |
 | SAI.qc (qc = QuellCode, eigen Codesprache) | `quellcode.py` + `SAI.qc` | ✓ 7 .md's + ueber 1:1 gewrappt (Erhaltungsheilung) · vier Optionen roundtrip-exakt: wrap, unwrap, parse, unparse — gegenseitig anwendbar, alle gleich funktional · JK-Flipflop-Takt: 4 Zustaende parallel paritätisch (halten·setzen·ruecksetzen·kippen), gebunden 1..64 |
 | Multi-CLI (CI/CD, kein Server) | `multi_cli.py` + `cli/` | ✓ die EINE CI/CD (`sai qc`) deployed pro Sektion ein eigen-CLI (stdlib-only, offline) · jedes CLI enthält Inhalt 1:1 + alle vier Optionen + JK-Takt + --netz · vernetzt via cli/INDEX.json (8 CLIs) · Ersetzungsheilung nur bei Abweichung, sonst nie wieder anfassen |
+| Dauerlauf (immer wieder zum Laufen bringen) | `dauerlauf.py` + `lauf_register.md` | ✓ `sai dauer`: durchscannen → laufen lassen (16 Befehle: Tests, 10 Engines, Autopilot, qc, JK-Takt, Manifest) → abbrechen (bei Fehler/Timeout) → verbessern/erweitern (FIX + Autopilot + qc-Deploy) → wieder · jeder Befehl im Lauf-Register · gebunden: max 64 Zyklen, Timeout 300 s |
 | N33/N34 Sammlungen | .md-Dateien (Spec-Ebene) | ✓ alle_ascii_grafiken_sammlung.md, vollstaendige_sammlung.md |
 
 ## Regel des Bauprozesses

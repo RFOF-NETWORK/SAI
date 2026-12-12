@@ -53,6 +53,7 @@ from sai.core.api_server import BIND_HOST, api_server_erzeugen
 from sai.core import autopilot as autop
 from sai.core import quellcode as qcode
 from sai.core import multi_cli as mcli
+from sai.core import dauerlauf as dauer
 
 
 def cmd_status(_args) -> int:
@@ -163,6 +164,17 @@ def cmd_qc(args) -> int:
     for name in gebaut:
         print("  +", f"{args.ziel}/{name}.py")
     print("Vier Optionen pro CLI: wrap · unwrap · parse · unparse — JK-Takt: --puls N")
+    return 0
+
+
+def cmd_dauer(args) -> int:
+    dl = dauer.Dauerlauf(wurzel=args.wurzel, zyklen=args.zyklen, endlos=args.endlos, timeout=args.timeout)
+    bericht = dl.lauf()
+    modus = "ENDLOS (gebunden auf 64 Zyklen, dann erneut starten)" if args.endlos else f"{bericht['zyklen']} Zyklus/Zyklen"
+    print(f"Dauerlauf ({modus}): {bericht['befehle']} Befehle registriert, {bericht['fehler']} Fehler.")
+    verbessert = bericht["verbessert"]
+    print(f"Verbessert/erweitert: {len(verbessert['fixes'])} Fixes · {len(verbessert['kombi'])} Kombi-Module · {len(verbessert['clis'])} CLIs")
+    print(f"Lauf-Register: {dl.register_pfad} — durchscannen → laufen → abbrechen → verbessern → wieder")
     return 0
 
 
@@ -387,6 +399,12 @@ def main(argv=None) -> int:
     p_qc.add_argument("--zellen", type=int, default=8)
     p_qc.add_argument("--trocken", action="store_true", help="nur Sektionen zaehlen, nichts deployen")
     p_qc.set_defaults(func=cmd_qc)
+    p_dauer = unter.add_parser("dauer", help="Dauerlauf: durchscannen → laufen lassen → abbrechen → verbessern/erweitern → wieder (Lauf-Register)")
+    p_dauer.add_argument("--zyklen", type=int, default=1)
+    p_dauer.add_argument("--endlos", action="store_true", help="immer weiter (gebunden: max 64 Zyklen je Lauf, dann erneut starten)")
+    p_dauer.add_argument("--timeout", type=int, default=120, help="Timeout je Befehl in Sekunden (max 300)")
+    p_dauer.add_argument("--wurzel", default=".")
+    p_dauer.set_defaults(func=cmd_dauer)
 
     args = parser.parse_args(argv)
     return args.func(args)
