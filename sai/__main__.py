@@ -93,6 +93,25 @@ def reward_engine_apy(zyklus: int):
     return apy(zyklus)
 
 
+def cmd_motor(args) -> int:
+    from sai.core.motor import waehle_formel, waehle_formel_fuer_kette, KONTEXT_FORMELN, KETTEN_KONTEXTE
+    schritte = max(0, min(int(args.schritte), 64))
+    if getattr(args, "kette", None):
+        formel = waehle_formel_fuer_kette(args.kette)
+        print(f"Kette '{args.kette}' → die KETTE waehlt SELBST: Formel '{formel}' (ohne User-Entscheid)")
+    else:
+        formel = waehle_formel(args.kontext)
+        print(f"Kontext '{args.kontext}' → das System waehlt SELBST: Formel '{formel}' (ohne User-Entscheid)")
+    motor = DualerMotor(formel=formel)
+    for t, rate, menge in (motor.schritt() for _ in range(schritte)):
+        print(f"  Schritt {t}: r = {rate:>10,} · Menge = {menge:>15,}u · faellt nie: {motor.supply_faellt_nie()}")
+    print(f"  Kontext-Tabelle ({len(KONTEXT_FORMELN)} Eintraege, gebunden): "
+          + " · ".join(f"{k}→{v}" for k, v in sorted(KONTEXT_FORMELN.items())))
+    print(f"  Ketten-Tabelle ({len(KETTEN_KONTEXTE)} Eintraege, gebunden): "
+          + " · ".join(f"{k}→{v}" for k, v in sorted(KETTEN_KONTEXTE.items())))
+    return 0
+
+
 def cmd_verify(_args) -> int:
     assert CHAINS * SEKTOR_GRAD == 360
     assert TONNE == 9
@@ -147,6 +166,14 @@ def cmd_auto(args) -> int:
 
 
 def cmd_qc(args) -> int:
+    if args.papier_roh:
+        pr = qcode.papier_roh(".")
+        if pr["heil"]:
+            print(f"qc PAPIER ROH: {pr['dateien']} .md-Dateien 1:1 durch alle vier Optionen — ungewrappt + ungeparst byte-identisch (Emulator + Compiler, serverless).")
+            return 0
+        for f in pr["fehler"]:
+            print(f"ABWEICHUNG: {f}")
+        return 1
     if args.puls:
         netz = qcode.JKNetz(zellen=args.zellen)
         erg = None
@@ -232,9 +259,13 @@ def cmd_historie(args) -> int:
             return 1
         print("Historie-Ketten heil: Verkettung + Gegenwarts-Nachweis OK (außerhalb von GitHub, dual parallel TON ⟷ GitHub).")
         return 0
+    live = stn.readme_aktualisieren(args.wurzel)
     bericht = h.historisiere()
     print(f"Historie: {bericht['neu']} neu · {bericht['veraendert']} verändert · {bericht['entfernt']} entfernt · {bericht['unveraendert']} unverändert")
     print(f"Blöcke angehängt: {bericht['bloecke']} — dual parallel in: {', '.join(bericht['side_chains'])}")
+    if "grund" not in live:
+        zustand = "aktualisiert (LIVE)" if live["aktualisiert"] else "unverändert (schon aktuell)"
+        print(f"README-Live-Blöcke: {zustand} — Gesamt {live['gesamt']} Blöcke, Grafik {'ja' if live['grafik'] else 'nein'}")
     fehler = h.pruefe()
     print("Ketten heil." if not fehler else f"VERLETZUNG: {fehler}")
     return 0 if not fehler else 1
@@ -252,6 +283,9 @@ def cmd_verzahnung(args) -> int:
         return 0
     bericht = v.verzahne()
     print(f"Verzahnung: {bericht['dateien']} MD-Dateien · {bericht['neu']} neu · {bericht['aktualisiert']} aktualisiert (nur an der exakten Stelle) · {bericht['unveraendert']} unverändert · {bericht['entfernt']} entfernt (verbleibt als Eintrag)")
+    if getattr(args, "netz", False):
+        n = v.netz()
+        print(f"Verzahnungs-Netz: {n['knoten']} Knoten · {n['kanten']} Kanten — jeder Abschnitt zitiert 2 Partner (1 gleiche Datei + 1 andere Datei, deterministisch)")
     abweichungen = v.pruefe()
     print("Verzahnung heil — nichts zerstört, Inhalt nie verändert." if not abweichungen else f"ABWEICHUNG: {abweichungen}")
     return 0
@@ -261,6 +295,10 @@ def cmd_seiten(args) -> int:
     usdt_eur = Fraction(str(args.usdt_eur).replace(",", "."))
     b = stn.bericht(wurzel=args.wurzel, usdt_eur=usdt_eur)
     print(stn.drucke(b))
+    if args.readme:
+        live = stn.readme_aktualisieren(args.wurzel)
+        if "grund" not in live:
+            print(f"README-Live-Blöcke: {'aktualisiert' if live['aktualisiert'] else 'unverändert (schon aktuell)'} — Gesamt {live['gesamt']} Blöcke")
     return 0
 
 
@@ -344,6 +382,119 @@ def cmd_bridge(_args) -> int:
     print(f"  bridge_in: Rückweg bestätigt → UNLOCK SAI 1 · locked(SAI 1)={b.locks(1)} · kein Burning")
     print(f"  Paare: {len(b.paare_neu())} neu (nur SAI 0–8 × USDT/GRAM) · nicht gepaart: {b.nicht_gepaart()}")
     print(f"  Bleibt auf SAI 0: {len(BLEIBT_AUF_SAI_0)} Dinge · Geht über SAI 10: {len(GEHT_UEBER_SAI_10)} Dinge")
+    return 0
+
+
+def cmd_bridgekette(args) -> int:
+    from sai.core.bridge_kette import BridgeKette
+    k = BridgeKette(wurzel=args.wurzel)
+    if args.vorgang:
+        ergebnis = k.erster_echter_vorgang()
+        if ergebnis["ausgefuehrt"]:
+            block = ergebnis["block"]
+            print(f"ERSTER ECHTER BRIDGE-VORGANG: Block {block['nummer']} · {block['richtung']} · {block['coin']} · {block['menge']}u (REGEL 1+3: Lock statt Burning, 1:1-Abbildung)")
+        else:
+            print(f"Erster Vorgang existiert bereits — idempotent, nichts wiederholt ({ergebnis['grund']})")
+    if args.out:
+        coin, menge = args.out
+        block = k.vorgang_out(int(coin), Fraction(menge.replace(",", ".")))
+        k._speichere()
+        print(f"out: Block {block['nummer']} · SAI {coin} · {menge}u gelockt + 1:1 abgebildet")
+    if args.zurueck:
+        coin, menge = args.zurueck
+        block = k.vorgang_in(int(coin), Fraction(menge.replace(",", ".")))
+        k._speichere()
+        print(f"in:  Block {block['nummer']} · SAI {coin} · {menge}u freigegeben (REGEL 2: Gegenwert bestätigt)")
+    fehler = k.pruefe()
+    if fehler:
+        for f in fehler:
+            print(f"BRIDGE-KETTE: {f}")
+        return 1
+    s = k.status()
+    print(f"Bridge-Kette heil: {s['vorgaenge']} Vorgänge · locked {s['locked']}u · Abbildung {s['abbildung']}u · treu={s['treu']} · Spitze {s['spitze'][:16]}…")
+    return 0
+
+
+def cmd_owner(_args) -> int:
+    from sai.core import eigentuemer as egt
+    print("Eigentümer + Admin — festcodiert, kein Konflikt möglich (Phase 31)")
+    for o in egt.OWNER:
+        print(f"  {o['dns']:<20} {o['adresse']}  [{o['rolle']}]")
+    print(f"  Primärer Admin: {egt.PRIMAERER_ADMIN} · KEIN ANDERER darf Admin sein (Gesetz 10)")
+    fehler = egt.pruefe_gesetze()
+    if fehler:
+        for f in fehler:
+            print(f"GESETZ: {f}")
+        return 1
+    print(f"SAI-Gesetze: {len(egt.GESETZE)} festgeschrieben, so oder so — alle heil (hash-anchored)")
+    for name, regel in egt.GESETZE:
+        print(f"  {name}: {regel}")
+    print("GitHub Pages: index.html (Root) führt zur momentanen Website — README.md, umsetzung.md, ReadyPlayerOneTON-SAI.md")
+    return 0
+
+
+def cmd_admin(args) -> int:
+    from sai.core import eigentuemer as egt
+    if args.start:
+        session = egt.start_session(args.dns, args.schluessel)
+        print(f"Admin-Session gestartet für {session['dns']} (rolle admin, max {session['dauer_s'] // 3600} h)")
+        print(f"  Token: {session['token']}")
+        print(f"  Gebunden an: DNS + Gesetze-Hash {session['gesetze_hash'][:16]}… (zustandslos, offline)")
+        return 0
+    if args.pruefe:
+        ergebnis = egt.pruefe_session(args.dns, args.token, args.schluessel)
+        if ergebnis["gueltig"]:
+            print(f"Session gültig: {ergebnis['dns']} ({ergebnis['rolle']}) — Admin-Zugriff bestätigt")
+            return 0
+        print(f"Session UNGÜLTIG: {ergebnis['grund']}")
+        return 1
+    print("Nichts getan — nutze --start oder --pruefe")
+    return 0
+
+
+def cmd_wallet(args) -> int:
+    from sai.core import ki_wallet
+    print("KI-Wallet — SAI signiert SELBST, ohne Dritte (ed25519, RFC 8032, pure Python)")
+    if args.seed:
+        seed = bytes.fromhex(args.seed)
+    else:
+        seed = ki_wallet.neues_seed()
+        print("  (Demo-Seed, nur zur Laufzeit — NICHT im Repo, nicht wiederverwendbar)")
+    paar = ki_wallet.schluesselpaar(seed)
+    print(f"  Öffentlicher Schlüssel: {paar['pub']}")
+    print(f"  Form: {paar['form']} · Seed wird nie gespeichert oder geloggt")
+    payload = args.text.encode("utf-8")
+    sig = ki_wallet.signiere(seed, payload)
+    print(f"  Payload: {args.text!r}")
+    print(f"  Payload-Hash: {ki_wallet.payload_hash(payload)}")
+    print(f"  Signatur: {sig[:32]}…{sig[-16:]}")
+    print(f"  Verifiziert: {ki_wallet.pruefe(paar['pub'], payload, sig)}")
+    antrag = ki_wallet.multisig_antrag(payload)
+    print(f"  2-von-2-Multisig (Admin ⟷ KI): {antrag['regel']}")
+    print(f"  benoetigt: {' + '.join(antrag['benoetigt'])} — der Admin behält IMMER Zugriff")
+    return 0
+
+
+def cmd_bot(args) -> int:
+    from sai.adapters.telegram_bot import PAGES_URL, TelegramBotAdapter
+    bot = TelegramBotAdapter(trocken=args.trocken)
+    if bot.trocken:
+        print("Telegram-Bot: TROCKENLAUF — kein TELEGRAM_BOT_TOKEN in der Umgebung, nichts gesendet")
+        print(f"  Würde setzen: Menu-Button → {PAGES_URL}")
+        print("  Admin-Aus-Schalter bleibt: BotFather /revoke macht den Token sofort ungültig")
+        return 0
+    if args.menu:
+        ergebnis = bot.setze_menu_button()
+        print(f"Menu-Button → {PAGES_URL}: {'OK' if ergebnis.get('ok') else 'FEHLER: ' + str(ergebnis.get('description'))}")
+    if args.befehle:
+        ergebnis = bot.setze_befehle()
+        print(f"Befehle registriert (status, owner, website): {'OK' if ergebnis.get('ok') else 'FEHLER'}")
+    if args.status:
+        if not args.chat_id:
+            print("FEHLER: --status braucht --chat-id")
+            return 1
+        ergebnis = bot.sende_status(args.chat_id, args.status)
+        print(f"Status gesendet an {args.chat_id}: {'OK' if ergebnis.get('ok') else 'FEHLER'}")
     return 0
 
 
@@ -432,6 +583,11 @@ def main(argv=None) -> int:
 
     unter.add_parser("status", help="Kern-Größen zeigen").set_defaults(func=cmd_status)
     unter.add_parser("zyklen", help="3 Zyklen + t* + Vermietung zeigen").set_defaults(func=cmd_zyklen)
+    p_motor = unter.add_parser("motor", help="Dualer Motor R⟷M: das System waehlt die Formel SELBST per Kontext (summe = Zyklen-Daten, produkt = Superexponentiell) — ohne User-Entscheid")
+    p_motor.add_argument("--kette", default=None, help="Kette C1..C9 / t_stern / tonne: die KETTE waehlt ihre Formel selbst")
+    p_motor.add_argument("--kontext", default="zyklen", help="Spec-Kontext (zyklen|menge|supply|superexponentiell|...)")
+    p_motor.add_argument("--schritte", type=int, default=3, help="Motor-Schritte (max 64)")
+    p_motor.set_defaults(func=cmd_motor)
     unter.add_parser("verify", help="Kern-Invarianten prüfen").set_defaults(func=cmd_verify)
 
     p_scan = unter.add_parser("scan", help="Deep-Secure-Abgleichs-Scanning")
@@ -462,6 +618,31 @@ def main(argv=None) -> int:
     unter.add_parser("chains", help="Chain-Manager + PoW + KI-Rate + Coin-Regel + DB (1:1 Backend-Specs)").set_defaults(func=cmd_chains)
     unter.add_parser("wert", help="Wert-Pfad SAI→USDT + Statistik 0–10 + Paare + Chart-Bilanz").set_defaults(func=cmd_wert)
     unter.add_parser("bridge", help="Side-Chain-Logik SAI 0 ⟷ SAI 10 (Bridge-Regeln 1–5)").set_defaults(func=cmd_bridge)
+    p_bk = unter.add_parser("bridgekette", help="Bridge-KETTE: jeder Vorgang als SHA-256-Block ab Genesis — der erste ECHTE Bridge-Vorgang, nachweisbar außerhalb von GitHub")
+    p_bk.add_argument("--vorgang", action="store_true", help="ersten echten Vorgang ausführen (idempotent: 1u SAI 0 gelockt + abgebildet)")
+    p_bk.add_argument("--out", nargs=2, metavar=("COIN", "MENGE"), help="Vorgang SAI 0 → SAI 10 (Lock + 1:1-Abbildung)")
+    p_bk.add_argument("--zurueck", nargs=2, metavar=("COIN", "MENGE"), help="Vorgang SAI 10 → SAI 0 (REGEL 2: nur bei bestätigtem Gegenwert)")
+    p_bk.add_argument("--wurzel", default=".")
+    p_bk.set_defaults(func=cmd_bridgekette)
+    unter.add_parser("owner", help="Eigentümer + Admin + SAI-Gesetze — festcodiert, kein Konflikt möglich").set_defaults(func=cmd_owner)
+    p_adm = unter.add_parser("admin", help="Admin-Session (nur Owner, KEIN ANDERER darf Admin sein): zustandslos, offline, gebunden")
+    p_adm.add_argument("--start", action="store_true", help="Session starten (Token ausgeben)")
+    p_adm.add_argument("--pruefe", action="store_true", help="Session nachweisen")
+    p_adm.add_argument("--dns", required=True, help="Owner-DNS (satoramy-on.ton | rfof-network-on.ton)")
+    p_adm.add_argument("--schluessel", default="", help="Geheimnis (HMAC-SHA256, wird nie gespeichert)")
+    p_adm.add_argument("--token", default="", help="Token aus --start (für --pruefe)")
+    p_adm.set_defaults(func=cmd_admin)
+    p_wallet = unter.add_parser("wallet", help="KI-Wallet: SAI signiert SELBST (ed25519, pure Python, keine Dritte) + 2-von-2-Multisig Admin⟷KI")
+    p_wallet.add_argument("--text", default="Website setzen: https://rfof-network.github.io/SAI/", help="Zu signierendes Payload")
+    p_wallet.add_argument("--seed", default="", help="32-Byte-Seed als Hex (ohne: Demo-Seed, nur zur Laufzeit)")
+    p_wallet.set_defaults(func=cmd_wallet)
+    p_bot = unter.add_parser("bot", help="Telegram-Bot (fremd, via Bot-API): Menu-Button auf die Pages-URL + Statusberichte — Token NUR via TELEGRAM_BOT_TOKEN, nie im Repo")
+    p_bot.add_argument("--menu", action="store_true", help="Menu-Button auf die GitHub-Pages-URL setzen")
+    p_bot.add_argument("--befehle", action="store_true", help="Bot-Befehle registrieren (status, owner, website)")
+    p_bot.add_argument("--status", default="", help="Status-Nachricht an den Admin senden")
+    p_bot.add_argument("--chat-id", default="", help="Telegram-Chat-Id des Admins")
+    p_bot.add_argument("--trocken", action="store_true", help="Trockenlauf: nichts senden")
+    p_bot.set_defaults(func=cmd_bot)
     unter.add_parser("jettons", help="SAI Jettons auf TON (TEP-74): 10 Jettons + 18 LP + Gas").set_defaults(func=cmd_jettons)
     unter.add_parser("kette", help="Cell-Kette: Vermietung · Remieten · Revermiete (Stufen 0–4)").set_defaults(func=cmd_kette)
     p_ui = unter.add_parser("ui", help="Frontend-Ansichten (9 Specs): dashboard|chains|coins|lock_vermietung|rewards|ki_status|charts_81|user|ux_flows|alle")
@@ -484,6 +665,7 @@ def main(argv=None) -> int:
     p_qc.add_argument("--puls", type=int, default=0, help="JK-Takt: 1..64 Pulse, 4 Zustaende parallel paritaetisch")
     p_qc.add_argument("--zellen", type=int, default=8)
     p_qc.add_argument("--trocken", action="store_true", help="nur Sektionen zaehlen, nichts deployen")
+    p_qc.add_argument("--papier-roh", action="store_true", help="ALLE .md 1:1 durch wrap/unwrap/parse/unparse (papier roh, Emulator + Compiler-Beweis)")
     p_qc.set_defaults(func=cmd_qc)
     p_dauer = unter.add_parser("dauer", help="Dauerlauf: durchscannen → laufen lassen → abbrechen → verbessern/erweitern → wieder (Lauf-Register)")
     p_dauer.add_argument("--zyklen", type=int, default=1)
@@ -496,6 +678,7 @@ def main(argv=None) -> int:
     p_sch.add_argument("--registriere", nargs=3, metavar=("SCHICHT", "eigen|fremd", "NAME"), help="Eintrag nachtragen (idempotent, gebunden)")
     p_sch.set_defaults(func=cmd_schichten, registriere=None)
     p_seiten = unter.add_parser("seiten", help="Seiten-Status: läuft SAI 0? Blockhöhen, Werte je Coin/Chain/LP, SAI 10 dual TON ⟷ GitHub, Euro (Referenz)")
+    p_seiten.add_argument("--readme", action="store_true", help="Live-Blöcke in README.md aktualisieren (Matrix + GESAMT + Statistik-Grafik, nur an den exakten Stellen)")
     p_seiten.add_argument("--usdt-eur", default="0,92", help="Referenzkurs USDT/EUR (Angabe, kein Markt-Feed)")
     p_seiten.add_argument("--wurzel", default=".")
     p_seiten.set_defaults(func=cmd_seiten)
@@ -505,6 +688,7 @@ def main(argv=None) -> int:
     p_hist.add_argument("--wurzel", default=".")
     p_hist.set_defaults(func=cmd_historie)
     p_vzn = unter.add_parser("verzahnung", help="Verschränkte Verzahnung: jeder MD-Abschnitt zitiert sich (Id + Hash), Updates nur an der exakten Stelle — nichts zerstört")
+    p_vzn.add_argument("--netz", action="store_true", help="Verzahnungs-NETZ: jeder Abschnitt zitiert 2 Partner (deterministisch)")
     p_vzn.add_argument("--pruefe", action="store_true", help="Registry ↔ Datei-Gegenwart abgleichen")
     p_vzn.add_argument("--wurzel", default=".")
     p_vzn.set_defaults(func=cmd_verzahnung)

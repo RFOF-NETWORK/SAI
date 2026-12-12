@@ -22,10 +22,71 @@ CYCLE_DATA = {
 
 
 FORMELN = ("summe", "produkt")
-"""Zwei Spec-Formeln, beide erhalten (Erhaltungsheilung):
-  summe   — Supply = 9 + Σ 9^t (ordner/dualer_motor.md, Zyklen-Daten)
-  produkt — Supply = u·9^(t(t+1)/2) (ordner/ki_rate_engine.md, superexponentiell)
-Die Entscheidung, welche gilt, bleibt beim USER — der Motor fährt beide."""
+"""Beide Spec-Formeln GELTEN (USER-Entscheid 2026-12-12: beides) — je Kontext:
+  summe   — Zyklen-Daten 1u→92u→66.431u→48.427.562u (ordner/dualer_motor.md,
+            Kompakt-Diagramm ZYKLUS 1–3, Kern-Diagramm)
+  produkt — Superexponentielle Menge A(t) = u·9^(t(t+1)/2) (ordner/ki_rate_engine.md,
+            zusammenfuehrung.md: „Supply(t) = u·9^(t(t+1)/2)“, MENGE-Kasten im Kern)
+Der Motor fährt beide gleichzeitig (Erhaltungsheilung: Form bleibt, beide heil)."""
+
+KONTEXT_FORMELN = {
+    "zyklen": "summe",
+    "zyklus": "summe",
+    "kompakt": "summe",
+    "kern": "summe",
+    "genesis": "summe",
+    "menge": "produkt",
+    "supply": "produkt",
+    "superexponentiell": "produkt",
+    "ki_rate": "produkt",
+}
+"""Kontext → Formel: das System entscheidet SELBST, ohne den User —
+deterministisch, aus den .md-Quellen abgeleitet, gebunden an diese Tabelle."""
+
+MAX_KONTEXT = 64
+
+
+KETTEN_KONTEXTE = {
+    **{f"chain_{k}": ("summe" if k <= 3 else "produkt") for k in range(1, 10)},
+    "t_stern": "summe",
+    "tonne": "produkt",
+}
+"""Kette -> Kontext-Formel (das System entscheidet SELBST, ohne den User):
+  C1-C3  = die 3 Zyklen 1u->92u->66.431u->48.427.562u (dualer_motor.md) -> summe
+  C4-C9  = Genesis-Umfang, Superexponentielle Menge A(t)=u*9^(t(t+1)/2) -> produkt
+  t*     = Crossover Zunahme > Abnahme zwischen ZYKLUS 1 und 2 -> summe
+  tonne  = 9u := 1 Ganzes, von der Menge gefuellt (MENGE-Kasten im Kern) -> produkt
+Deterministisch, gebunden an diese Tabelle, dual parallel zur USER-Formel."""
+
+MAX_KETTEN = 64
+
+
+def waehle_formel_fuer_kette(kette) -> str:
+    """Selbst-Ausfuehrfaehigkeit je Kette: die KETTE (C1..C9, t*, tonne) waehlt
+    ihre Formel selbst - der Kontext kommt aus der Spec, nicht vom User."""
+    name = str(kette).strip().lower()
+    if len(name) > MAX_KETTEN:
+        raise ValueError(f"kette laenger als {MAX_KETTEN} Zeichen")
+    if name.startswith("c") and name[1:].isdigit():
+        name = f"chain_{int(name[1:])}"
+    elif name.isdigit():
+        name = f"chain_{int(name)}"
+    formel = KETTEN_KONTEXTE.get(name)
+    if formel is None:
+        raise KeyError(f"unbekannte Kette {kette!r} - waehle aus {sorted(KETTEN_KONTEXTE)}")
+    return formel
+
+
+def waehle_formel(kontext: str) -> str:
+    """Selbst-Ausführfähigkeit ohne User: der KONTEXT wählt die Formel.
+    Kontext kommt aus der Spec (Zyklen-Diagramm ↔ Menge-Superexponentielle),
+    die Zuordnung ist deterministisch und gebunden (MAX_KONTEXT)."""
+    if len(kontext) > MAX_KONTEXT:
+        raise ValueError(f"kontext laenger als {MAX_KONTEXT} Zeichen")
+    formel = KONTEXT_FORMELN.get(kontext.strip().lower())
+    if formel is None:
+        raise KeyError(f"unbekannter Kontext {kontext!r} — waehle aus {sorted(KONTEXT_FORMELN)}")
+    return formel
 
 
 class DualerMotor:

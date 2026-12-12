@@ -299,5 +299,35 @@
    "github": "SAI 10"
   },
   "hash": "6c4573c43304a3d422f8da548801f2e45dad8a5310afd9f1c3c0d409bef0fdbb"
+ },
+ {
+  "nummer": 20,
+  "zeit": "2026-12-12T14:59:36Z",
+  "datei": "tests/test_eigentuemer.py",
+  "coin": "SAI 1",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "aeb87ca0f50f27e2c6cb50cc73166e200ceeb875383c0b87dd6888e31a927232",
+  "vorher_hash": "6c4573c43304a3d422f8da548801f2e45dad8a5310afd9f1c3c0d409bef0fdbb",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "975d3876a16bcb3a5053a03403ede3a6086431c7b105d6d2c1569725949b4977"
+ },
+ {
+  "nummer": 21,
+  "zeit": "2026-12-12T15:26:24Z",
+  "datei": "sai/ports.py",
+  "coin": "SAI 1",
+  "art": "aenderung",
+  "vorher": "84bce47930a595788c55fba53a38b2857a8677066ed438a8a0d14e8d18bf981b",
+  "neu": "3d39adf2dc10ffae449c822c2a07ea255990348d07a932fb06c2412991e2aa9f",
+  "vorher_hash": "975d3876a16bcb3a5053a03403ede3a6086431c7b105d6d2c1569725949b4977",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "d8738133a9d6d83961a415227db425b0c32175a075d88807065973e67c32ccab"
  }
 ]

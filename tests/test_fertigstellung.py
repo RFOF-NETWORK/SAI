@@ -22,6 +22,32 @@ from sai.core.motor import FORMELN, DualerMotor
 from sai.core.tesserakt import ECKEN, KANTEN, EBENEN, kollaps_fixpunkt, zeichnen
 
 
+class KetteFormelTest(unittest.TestCase):
+    """Selbst-Ausfuehrfaehigkeit je Kette: C1..C9, t*, tonne waehlen ihre Formel."""
+
+    def test_zyklen_ketten_summe(self):
+        from sai.core.motor import waehle_formel_fuer_kette
+        for k in (1, 2, 3):
+            self.assertEqual(waehle_formel_fuer_kette(f"C{k}"), "summe")
+        self.assertEqual(waehle_formel_fuer_kette("t_stern"), "summe")
+
+    def test_umfang_ketten_produkt(self):
+        from sai.core.motor import waehle_formel_fuer_kette
+        for k in range(4, 10):
+            self.assertEqual(waehle_formel_fuer_kette(f"C{k}"), "produkt")
+        self.assertEqual(waehle_formel_fuer_kette("tonne"), "produkt")
+
+    def test_kette_als_zahl(self):
+        from sai.core.motor import waehle_formel_fuer_kette
+        self.assertEqual(waehle_formel_fuer_kette(1), "summe")
+        self.assertEqual(waehle_formel_fuer_kette(9), "produkt")
+
+    def test_unbekannte_kette(self):
+        from sai.core.motor import waehle_formel_fuer_kette
+        with self.assertRaises(KeyError):
+            waehle_formel_fuer_kette("chain_99")
+
+
 class AuthAdapterTest(unittest.TestCase):
     """Schicht 3 — eigen SAI Login ⟷ fremd Telegram Login (AuthPort)."""
 
@@ -290,6 +316,34 @@ class MotorFormelTest(unittest.TestCase):
     def test_unbekannte_formel(self):
         with self.assertRaises(ValueError):
             DualerMotor(formel="etwas anderes")
+
+
+class FormelSelbstwahlTest(unittest.TestCase):
+    """Selbst-Ausführfähigkeit ohne User: der Kontext wählt die Formel (deterministisch)."""
+
+    def test_zyklen_kontext_waehlt_summe(self):
+        from sai.core.motor import waehle_formel
+        self.assertEqual(waehle_formel("zyklen"), "summe")
+        self.assertEqual(waehle_formel("Kompakt"), "summe")
+
+    def test_menge_kontext_waehlt_produkt(self):
+        from sai.core.motor import waehle_formel
+        self.assertEqual(waehle_formel("menge"), "produkt")
+        self.assertEqual(waehle_formel("superexponentiell"), "produkt")
+
+    def test_unbekannter_kontext_und_bindung(self):
+        from sai.core.motor import MAX_KONTEXT, waehle_formel
+        with self.assertRaises(KeyError):
+            waehle_formel("etwas anderes")
+        with self.assertRaises(ValueError):
+            waehle_formel("x" * (MAX_KONTEXT + 1))
+
+    def test_motor_laeuft_mit_gewaehlter_formel_ohne_user(self):
+        from sai.core.motor import waehle_formel
+        m = DualerMotor(formel=waehle_formel("supply"))
+        m.laufe(2)
+        self.assertEqual(m.menge_u, 9 ** 3)
+        self.assertTrue(m.supply_faellt_nie())
 
 
 class TesseraktTest(unittest.TestCase):

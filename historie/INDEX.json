@@ -4,18 +4,21 @@
   "github"
  ],
  "ordner": {
-  ".": "6f27556f6af1f36822c2c0834fac0e84fb282125090fc456cc165be5dfa07811",
+  ".": "7cf6d797c84bbb2d1adc1daf419b91623a17e852e759d7c5d049c2848448ab7c",
+  ".github": "2a374926de02e44b6f77640fc3b21a360d4559998435281fb6cbdd61a0fad505",
+  "bridge": "09e143e2082912d4823bb1d91cb9ac65066a0df438369eca7f39e5589bb8869e",
   "cli": "115fe94bd420f107717f6a7f5a3951244324e3cc1e895a17c7a42cf58a1c2124",
   "contracts": "1f8b55fa35ee36bcef614ac37c3d827033ab466be9ffdf9ede944556569601d6",
   "dual_abhaengigkeit": "94e204b6f2314d6763b24c88393331088b473af818416f788fc63481f37d1518",
   "fullstack": "01648c93588c9fafab8257df094744a01ba996ae086343b70f89a0c85cddcd42",
   "gesendet": "917fd5c4cd5e596b0352f5e6356569347b0230b3fa11cd89ba67106b0741f983",
   "ordner": "9fbed3dfe5694b9dc607245692c3b9d4f05b8f9449b568c1ddaafe89d10a4516",
-  "sai": "3154516662d5fa09840e21e220be346e12f8851e88b0b1895197f9a2f76dd5c6",
-  "tests": "477869ea23107d7094a86028248fd0fed66200360e47eea7ed4006e202b40dda",
-  "verzahnung": "0f6f251846eb2397e97adb22b6706b4be4c7a65e831d87ff161adc1a820381e6",
-  "sai/adapters": "06e1d9a48ba283bfdb8912c47015b4b6eb76cce279b09686f50fe7783e1d9d91",
-  "sai/core": "e782fb8580c82bdddf9bd85933ad0b0f091a1f8619d5d3e0537e323078c6d71a",
+  "sai": "73948ca15d0be6ade9407a1618962e58fb294872d64eb5487e06e80d956f1a6e",
+  "tests": "127997ef87729af8e295a4b5ceda2d605e59371fa0958c517ebd67dd9187bc9f",
+  "verzahnung": "21ae4fb84ae3f071664ec1051891d8954b38141178c0f857c4131ae98c5f98dc",
+  ".github/workflows": "b2c9dd6f6af5c7e86a71c1b1bfa80668affe520da5aad2b5c4dc3522aa47b11e",
+  "sai/adapters": "b7c284723e83f1566cc474585aaae2500b0081be2d914de7b090ab3d313a74eb",
+  "sai/core": "44ecb2141c532ca6ea9bf3846a881fbedd69ac1c8713cbf6da77c7b0f459e0cd",
   "sai/tests": "689e3228967e99727347118b24beff7ea604292b0b08c6643d10e873f624d7b0",
   "sai/core/kombi": "de4d730c7bcb3ea6118804723b02266aca1685653d88ca8a29ca91a4349678cc",
   "fullstack/backend": "06a56af3c369667b1d019ce51dc1117759498a9c155f27ba50956dd1d5920b7d",
@@ -24,48 +27,48 @@
  "ketten": {
   "C1": {
    "coin": "SAI 0",
-   "bloecke": 23,
-   "spitze": "f25032256c3313792603756f961e7a2070c123abd68f5d3f3886467a8901137e"
+   "bloecke": 24,
+   "spitze": "99d38f7417d41cf7f2d0b4d361f06f56c58eb88a31c6c433308c3a049b139b7f"
   },
   "C2": {
    "coin": "SAI 1",
-   "bloecke": 20,
-   "spitze": "6c4573c43304a3d422f8da548801f2e45dad8a5310afd9f1c3c0d409bef0fdbb"
+   "bloecke": 22,
+   "spitze": "d8738133a9d6d83961a415227db425b0c32175a075d88807065973e67c32ccab"
   },
   "C3": {
    "coin": "SAI 2",
-   "bloecke": 11,
-   "spitze": "c188a7dfdae4c7bd8cc85ddfc02bd78e0d49bfe542fe5e47dc7e693035c95fe6"
+   "bloecke": 21,
+   "spitze": "b3d1af170af7f79031368dcfcc894e9a659112e11fb397923caa0b9a9962ddd9"
   },
   "C4": {
    "coin": "SAI 3",
-   "bloecke": 30,
-   "spitze": "0757f6e4ee159bd41c7d7b65d84090320aea5dd45d9163c691b3565b9a473896"
+   "bloecke": 53,
+   "spitze": "d2acbafd1ecb3f3b6f279039376b24553ec16813c4b96b0005c815e089066f5f"
   },
   "C5": {
    "coin": "SAI 4",
-   "bloecke": 16,
-   "spitze": "fb07e457e30ecc4d99d9170c49c053de525ff5fa04a5ae50de6f2bfc6956a10a"
+   "bloecke": 17,
+   "spitze": "44e0a10c53e24e5b64f1a813d25cf3e3da10d21b451092b199e9a4b5c11dc20b"
   },
   "C6": {
    "coin": "SAI 5",
-   "bloecke": 32,
-   "spitze": "ad5b2cf484bddef4ccf5a840b73c961f8de48d4643a14b5e44a4dee580802198"
+   "bloecke": 51,
+   "spitze": "c82b18bdbc84aded5d0740598057af58de8a26b446a6a1765bab984a2e901911"
   },
   "C7": {
    "coin": "SAI 6",
-   "bloecke": 16,
-   "spitze": "d977991dd1ed14af2494796e011d44f9e8dcdcb14a73ff28804cd3363d2c5582"
+   "bloecke": 37,
+   "spitze": "a40635257b47144b0177ef3a7fef4b409402e5cc429c54d0e9912a216ef0ada6"
   },
   "C8": {
    "coin": "SAI 7",
-   "bloecke": 25,
-   "spitze": "3f760ad9d6c08b2f5ac68afb3c266e91804350743692168626b390781f2619b6"
+   "bloecke": 29,
+   "spitze": "4880f4998c2aa3d41948c57bc52c7a87bbae96a97174a89b68314519aa84e9fd"
   },
   "C9": {
    "coin": "SAI 8",
-   "bloecke": 32,
-   "spitze": "15938b8c1f2316a2ee24ecc0a6ab51fc573a7de516b746548101b389db354456"
+   "bloecke": 45,
+   "spitze": "298de4b3bd94abbfa30cb2567b6bcfc0bcfc8122e66bfd2c5f481ba1f720f2fe"
   }
  }
 }

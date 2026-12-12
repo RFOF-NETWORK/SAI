@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAI — Super Autonomous Intelligence | Eigentümer · Admin · Gesetze</title>
+<style>
+  :root { --bg: #0b0e14; --fg: #e6e6e6; --muted: #9aa4b2; --akzent: #2ee6a8; --linie: #1d2430; --karte: #121826; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: "SF Mono", Consolas, "Courier New", monospace; line-height: 1.6; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem; }
+  header { border-bottom: 1px solid var(--linie); padding-bottom: 1rem; margin-bottom: 2rem; }
+  h1 { margin: 0 0 .25rem 0; font-size: 1.6rem; color: var(--akzent); letter-spacing: .5px; }
+  .unter { color: var(--muted); font-size: .9rem; }
+  section { background: var(--karte); border: 1px solid var(--linie); border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+  h2 { margin: 0 0 .75rem 0; font-size: 1.05rem; color: var(--akzent); }
+  code, .adresse { background: #0a0f1a; border: 1px solid var(--linie); border-radius: 6px; padding: .15rem .45rem; font-size: .85rem; word-break: break-all; }
+  ul { margin: .5rem 0; padding-left: 1.25rem; }
+  li { margin: .3rem 0; }
+  a { color: var(--akzent); text-decoration: none; border-bottom: 1px dotted var(--akzent); }
+  a:hover { border-bottom-style: solid; }
+  .gesetze { display: grid; gap: .4rem; }
+  .gesetz { display: flex; gap: .75rem; font-size: .9rem; }
+  .gesetz .nr { color: var(--muted); min-width: 10.5rem; }
+  footer { border-top: 1px solid var(--linie); margin-top: 2rem; padding-top: 1rem; color: var(--muted); font-size: .8rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>SAI — Super Autonomous Intelligence</h1>
+  <div class="unter">Eigentümer festcodiert · Admin-Session nur für den Owner · SAI-Gesetze festgeschrieben, so oder so — kein Konflikt möglich</div>
+</header>
+
+<section>
+  <h2>Eigentümer (festcodiert, kein anderer darf Admin sein)</h2>
+  <ul>
+    <li><span class="adresse">satoramy-on.ton</span> → <code>UQDk-1Gqc4YIC22LTAAZLxomhkyp-V52B0yaeHgmk3t9Lli6</code> — <strong>primärer Admin</strong></li>
+    <li><span class="adresse">rfof-network-on.ton</span> → <code>UQBC897o_c95hU1CH0ehymckpE4m1C8wbn0EzMHnJC-_BpKW</code> — Admin</li>
+  </ul>
+  <p class="unter">Festcodiert in <code>sai/core/eigentuemer.py</code> · Session: <code>python3 -m sai admin --start --dns satoramy-on.ton --schluessel …</code> · Zustandslos, offline, gebunden an DNS + Gesetze-Hash (HMAC-SHA256, max 12 h).</p>
+</section>
+
+<section>
+  <h2>SAI-Gesetze (12, hash-anchored — jede Änderung wird gemeldet)</h2>
+  <div class="gesetze">
+    <div class="gesetz"><span class="nr">gesetz_1_u</span><span>u = 10^-44 — die kleinste Einheit, unveränderbar</span></div>
+    <div class="gesetz"><span class="nr">gesetz_2_kein_burning</span><span>KEIN BURNING — nichts wird verbrannt, nur gelockt</span></div>
+    <div class="gesetz"><span class="nr">gesetz_3_supply_faellt_nie</span><span>Die Supply fällt nie (monoton steigend)</span></div>
+    <div class="gesetz"><span class="nr">gesetz_4_coin_regel</span><span>8 × 12,5 % = 100 %, LOCK 2 × 12,5 % abwechselnd</span></div>
+    <div class="gesetz"><span class="nr">gesetz_5_wahrheit_sai_0</span><span>SAI 0 ist die Wahrheit — jede Side Chain bildet sie nur ab</span></div>
+    <div class="gesetz"><span class="nr">gesetz_6_eine_side_chain</span><span>Nur EINE Side Chain (SAI 10), Register offen für zukünftige</span></div>
+    <div class="gesetz"><span class="nr">gesetz_7_sai_10_ohne_supply</span><span>SAI 10 hat KEINEN eigenen Supply — reine 1:1-Abbildung der Locks</span></div>
+    <div class="gesetz"><span class="nr">gesetz_8_nicht_gepaart</span><span>SAI 9 und SAI 10 werden nicht gepaart; nur SAI 0–8 (18 Paare)</span></div>
+    <div class="gesetz"><span class="nr">gesetz_9_tonne</span><span>9u ≡ 1 Ganzes ≡ Genesis — die Tonne ist voll und bleibt voll</span></div>
+    <div class="gesetz"><span class="nr">gesetz_10_admin</span><span>KEIN ANDERER darf Admin sein — nur die festcodierten Owner-Adressen</span></div>
+    <div class="gesetz"><span class="nr">gesetz_11_heilung</span><span>Heilung löscht nichts — Ersetzungs- und Erhaltungsheilung, Register wächst</span></div>
+    <div class="gesetz"><span class="nr">gesetz_12_motor</span><span>Der Motor ist geschlossen, dual, parallel, fertig — die Kette wählt ihre Formel selbst</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Momentane Website(s) — hierhin führt diese Seite</h2>
+  <ul>
+    <li><a href="README.md">README.md</a> — Kern in einer Zeile, Repo-Struktur, SAI 0 &amp; SAI 10 Souveränitäts-Matrix, LIVE-Blöcke</li>
+    <li><a href="umsetzung.md">umsetzung.md</a> — Umsetzungs-Matrix: jede Spec ↔ Code-Modul, 1:1 abgeglichen</li>
+    <li><a href="ReadyPlayerOneTON-SAI.md">ReadyPlayerOneTON-SAI.md</a> — Master-Spec: Side Chain, Jettons, Cell-Token, Vermietung</li>
+    <li><a href="kern.md">kern.md</a> — Kompakt-Diagramm des gesamten Systems</li>
+    <li><a href="gesamter_chatverlauf.md">gesamter_chatverlauf.md</a> — Gesamter Chatverlauf, zusammengeführt, nichts gelöscht</li>
+    <li><a href="https://github.com/RFOF-NETWORK/SAI">GitHub-Repo RFOF-NETWORK/SAI</a> — Quelle (GitHub als TON 2.0: Historie-Kette dual parallel)</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Widerstand mir zu Ehren — Futures Trading, TON verschränkt zu TRON/USDT</h2>
+  <p class="unter">Der Owner hat Futures Trading in TON verschränkt zu TRON und USDT vollzogen — zu sehen vor allen Dingen in Tonkeeper:</p>
+  <p><a href="https://app.keeperwallet.com/r/TB8UBJJH" rel="noopener">https://app.keeperwallet.com/r/TB8UBJJH</a></p>
+</section>
+
+<footer>
+  SAI — stdlib-only, offline-fähig, serverless · Dauerlauf autonom via GitHub Actions (Cron alle 6 h) · Historie dual parallel: TON ⟷ GitHub · Kein Burning. Supply fällt nie.
+</footer>
+
+</div>
+</body>
+</html>
