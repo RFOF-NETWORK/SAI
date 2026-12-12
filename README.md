@@ -36,6 +36,9 @@ oder manuell. Läufe pro Branch werden bis zu 100-fach wartend serialisiert und
 prüfen den neuesten Branch-Stand beim Start, nicht zwingend den auslösenden Commit.
 Wenn die Warteschlange voll ist oder ein Push konkurrierend erfolgt, kann ein
 Lauf ausfallen; ein fehlgeschlagener Git-Push wird nicht als Erfolg gemeldet.
+Die CI lädt den Git-Ref statt eines direkten SHA-256-Fetches und prüft, dass der
+ausgecheckte Commit zum auslösenden Ereignis gehört. Hat sich der Ref inzwischen
+verändert, schlägt der alte Lauf ausdrücklich fehl, statt falschen Code zu prüfen.
 
 Die Hashkette erkennt Inkonsistenzen, beweist aber weder Urheberschaft noch
 Unveränderlichkeit gegen jemanden, der alle Daten neu schreiben kann. Registry
