@@ -30,6 +30,7 @@ from sai.core import (
 from sai.core import coin_regel as cr
 from sai.core import abgleich as ab
 from sai.core import vault as vt
+from sai.core.cell_cloud import CellCloudEngine, ZELLEN_PRO_SPERRUNG, WANDLUNG
 
 
 def cmd_status(_args) -> int:
@@ -115,6 +116,22 @@ def cmd_open(args) -> int:
     return 0
 
 
+def cmd_cellcloud(args) -> int:
+    e = CellCloudEngine()
+    print(f"Cell Cloud — Speicher-Schaffung durch Liquiditätssperre (LOCK 12,5%A ⟷ 12,5%B)")
+    for i in range(args.sperrungen):
+        e.sperrung()
+        print(f"  SPERRUNG {i + 1}: +{ZELLEN_PRO_SPERRUNG} Zellen (9u ≡ 1 Tonne) → Pool = {e.pool}")
+    eigen = 0
+    for i in range(args.mieten):
+        eigen = e.miete("user1", 8)
+    print(f"  MIETEN:    {args.mieten} × 8 Zellen gemietet")
+    print(f"  EIGENTUM:  user1 hält jetzt {eigen} Zellen für immer ({float(WANDLUNG) * 100:g}% Wandlung, kein Burning)")
+    print(f"  BEDARF:    bei Bedarf 20 Zellen → mieten noch nötig: {e.mietbedarf('user1', 20)} (fällt mit jeder Miete)")
+    print(f"  POOL:      {e.pool} Zellen — wächst mit jeder Sperrung, mieten immer möglich")
+    return 0
+
+
 def cmd_manifest(_args) -> int:
     anzahl = ab.schreibe_manifest(".")
     print(f"✓ 1:1-Manifest geschrieben: {anzahl} Datei(en) in gesendet/MANIFEST.sha256")
@@ -149,6 +166,11 @@ def main(argv=None) -> int:
         p.set_defaults(func=func)
 
     unter.add_parser("manifest", help="1:1-Manifest über gesendet/ erzeugen").set_defaults(func=cmd_manifest)
+
+    p_cell = unter.add_parser("cellcloud", help="Cell-Cloud-Demo: Sperrung → Miete → ewiges Eigentum")
+    p_cell.add_argument("--sperrungen", type=int, default=3)
+    p_cell.add_argument("--mieten", type=int, default=6)
+    p_cell.set_defaults(func=cmd_cellcloud)
 
     args = parser.parse_args(argv)
     return args.func(args)

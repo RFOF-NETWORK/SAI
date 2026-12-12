@@ -25,7 +25,8 @@
 | 8 | [heilung_ci_cd.md](heilung_ci_cd.md) | Heilung ≡ CI/CD-Pipeline, die als ein CLI ausgeliefert wird |
 | 9 | [gesamter_chatverlauf.md](gesamter_chatverlauf.md) | Gesamter Chatverlauf, 34 Nachrichten, zusammengeführt |
 | 10 | [zusammenfuehrung.md](zusammenfuehrung.md) | Vollständige Zusammenführung: alle Grafiken, nichts geheilt |
-| 11 | [gesendet/](gesendet/) | **Alles Gesendete wörtlich 1:1** (00–06) + eine durchgezogene Gesamtnachricht |
+| 11 | [cell_cloud.md](cell_cloud.md) | **Cell Cloud** — Speicher-Schaffung durch Liquiditätssperre, Miete erschafft ewiges Eigentum |
+| 12 | [gesendet/](gesendet/) | **Alles Gesendete wörtlich 1:1** (00–06) + eine durchgezogene Gesamtnachricht |
 
 ---
 
@@ -103,7 +104,7 @@ SAI/
 | 12,5 % | PoW | ↑↑ |
 | 12,5 % | PoS | ↑↑ |
 
-**LOCK:** 12,5 % A ⟷ 12,5 % B abwechselnd — vereint 25 % = vermietbarer Cloud-Speicher. Vermietung: 100 % | 100 % | 50/50.
+**LOCK:** 12,5 % A ⟷ 12,5 % B abwechselnd — vereint 25 % = vermietbarer Cloud-Speicher. Vermietung: 100 % | 100 % | 50/50. **Cell Cloud:** jede Sperrung erschafft 9 Zellen, jede Miete wandelt 12,5 % in ewiges Eigentum — immer weniger mieten müssen, aber immer mieten können (siehe [cell_cloud.md](cell_cloud.md)).
 
 ## 🧩 Schichten-Modell (eigen ⟷ fremd, parallel, dual)
 
@@ -131,6 +132,7 @@ Die .md-Spezifikation ist umgesetzt als Python-Paket (`sai/`) — **Stdlib-only*
 | `sai/core/lock_manager.py` | LOCK 12,5 % A ⟷ 12,5 % B abwechselnd · Vermietung 100 % \| 100 % \| 50/50 |
 | `sai/core/crossover.py` | t* zwischen Zyklus 1 und 2 (Zunahme > Abnahme) |
 | `sai/core/vault.py` | privat ⟷ öffentlich (HMAC-SHA256-Masking, Stdlib) |
+| `sai/core/cell_cloud.py` | Cell Cloud: Liquiditätssperre → +9 Zellen, Miete → 12,5 % ewiges Eigentum |
 | `sai/core/abgleich.py` | Deep-Secure-Abgleichs-Scanning — SHA-256-Inventar, LINT, Spec-Tests, 1:1 — gebatcht, 8 Threads |
 | `sai/ports.py` + `sai/adapters/` | Ports (eigen ⟷ fremd) + Adapter (lokal offline-first) |
 | `sai/__main__.py` | Ein CLI-Artefakt (Viele Dateien, ein CLI) |
@@ -153,7 +155,10 @@ python3 -m sai open --schluessel GEHEIM --hexdaten <hex>
 # 1:1-Manifest über gesendet/ (einmalig bauen, fertig)
 python3 -m sai manifest
 
-# Tests (17 Invarianten aus den .md-Quellen)
+# Cell Cloud (Sperrung → Miete → ewiges Eigentum)
+python3 -m sai cellcloud --sperrungen 3 --mieten 6
+
+# Tests (Invarianten aus den .md-Quellen)
 python3 -m unittest discover -s tests
 ```
 
