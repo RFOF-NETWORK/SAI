@@ -31,5 +31,8 @@ jobs:
       - name: Alle Tests (Invarianten aus den .md-Quellen)
         run: python3 -m unittest discover -s tests -v
 
+      - name: TonConnect-Oberfläche prüfen
+        run: node --test tests/test_wallet_ui.js
+
       - name: Deep-Secure-Abgleich (LINT + TEST + gesendet/ 1:1)
         run: python3 -m sai scan

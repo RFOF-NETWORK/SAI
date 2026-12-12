@@ -1,6 +1,8 @@
 name: Dauerlauf (autonom, ohne User und ohne Agent)
 
 on:
+  push:
+    branches: [main]
   schedule:
     # Alle 6 Stunden — der Dauerlauf bringt alles immer wieder zum Laufen,
     # ohne dass jemand anwesend sein muss (nie wieder server-abhängig).
@@ -10,8 +12,14 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: dauerlauf-${{ github.ref }}
+  cancel-in-progress: false
+  queue: max
+
 jobs:
   dauerlauf:
+    if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, '[sai-automation]')
     name: Durchscannen → Laufen → Heilen (JK-FF) → qc → Live-Blöcke
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -20,6 +28,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.ref_name }}
         env:
           GIT_DEFAULT_HASH: sha256
 
@@ -28,46 +37,79 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Motor-Block und CLI-Netz ausführen
+        id: motor_block
+        continue-on-error: true
+        run: python3 -m sai ki-block --lauf-id "github:$GITHUB_RUN_ID"
+
+      - name: Motor-Blockkette prüfen
+        run: python3 -m sai ki-block --pruefe
+
+      - name: Motor-Block dauerhaft speichern
+        run: |
+          git config user.name "SAI Dauerlauf (KI, autonom)"
+          git config user.email "RFOF-NETWORK@users.noreply.github.com"
+          git add ki/motor-bloecke.json
+          if ! git diff --cached --quiet; then
+            git commit -m "[sai-automation] Motor-Block und CLI-Netz protokolliert" -m "Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>"
+            git push
+          fi
+
+      - name: CLI-Netz-Ergebnis auswerten
+        if: steps.motor_block.outcome == 'failure'
+        run: exit 1
+
       - name: Kern-Invarianten
+        if: github.event_name != 'push'
         run: python3 -m sai verify
 
       - name: "Dauerlauf (25 Befehle, gebunden — max 64 Zyklen, Timeout 300 s, Heilung je Fehler genau einmal)"
+        if: github.event_name != 'push'
         run: python3 -m sai dauer --zyklen 1
 
       - name: Interaktions-Kette prüfen (jede Interaktion hat Hash und Id)
+        if: github.event_name != 'push'
         run: python3 -m sai dauer --pruefe
 
       - name: qc PAPIER ROH — alle .md ungewrappt + ungeparst 1:1 (Emulator + Compiler)
+        if: github.event_name != 'push'
         run: python3 -m sai qc --papier-roh
 
       - name: Historie-Ketten + LIVE-BLÖCKE (README folgt den echten Ketten)
+        if: github.event_name != 'push'
         run: python3 -m sai historie
 
       - name: Historie-Ketten prüfen (dual parallel TON ⟷ GitHub)
+        if: github.event_name != 'push'
         run: python3 -m sai historie --pruefe
 
       - name: Verzahnung (Registry an der exakten Stelle aktualisieren)
+        if: github.event_name != 'push'
         run: python3 -m sai verzahnung
 
       - name: Verzahnung prüfen (jeder MD-Abschnitt zitiert sich, Id + Hash)
+        if: github.event_name != 'push'
         run: python3 -m sai verzahnung --pruefe
 
       - name: Deep-Secure-Abgleich
+        if: github.event_name != 'push'
         run: python3 -m sai scan
 
       - name: Live-Blöcke + Register + Ketten committen (serverless, ohne User)
+        if: github.event_name != 'push'
         run: |
           git config user.name "SAI Dauerlauf (KI, autonom)"
           git config user.email "RFOF-NETWORK@users.noreply.github.com"
           git add README.md lauf_register.md bautagebuch.md historie/ verzahnung/ || true
           if ! git diff --cached --quiet; then
-            git commit -m "Dauerlauf (autonom): Live-Bloecke in README aktualisiert — Blockhoehen aus den echten Ketten (dual parallel ton<->github)"
+            git commit -m "[sai-automation] Dauerlauf: Live-Bloecke in README aktualisiert" -m "Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>"
             git push
           else
             echo "Nichts veraendert — idempotent, kein Commit."
           fi
 
       - name: Nachweis als Artefakt (lauf_register + Ketten, 90 Tage)
+        if: github.event_name != 'push'
         uses: actions/upload-artifact@v4
         with:
           name: dauerlauf-nachweis

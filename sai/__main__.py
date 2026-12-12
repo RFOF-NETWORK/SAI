@@ -12,6 +12,8 @@
 import argparse
 import sys
 from fractions import Fraction
+from pathlib import Path
+from uuid import uuid4
 
 from sai import __version__
 from sai.core import (
@@ -58,6 +60,7 @@ from sai.core import schichten as sch
 from sai.core import historie as hist
 from sai.core import verzahnung as vzn
 from sai.core import seiten as stn
+from sai.core import ki_block
 
 
 def cmd_status(_args) -> int:
@@ -110,6 +113,29 @@ def cmd_motor(args) -> int:
     print(f"  Ketten-Tabelle ({len(KETTEN_KONTEXTE)} Eintraege, gebunden): "
           + " · ".join(f"{k}→{v}" for k, v in sorted(KETTEN_KONTEXTE.items())))
     return 0
+
+
+def cmd_ki_block(args) -> int:
+    wurzel = Path(args.wurzel)
+    try:
+        if args.pruefe:
+            pfad = wurzel / "ki" / "motor-bloecke.json"
+            if not pfad.is_file():
+                raise ValueError(f"Motor-Blockkette fehlt: {pfad}")
+            bloecke = ki_block.lade_kette(pfad)
+            print(f"Motor-Blockkette geprüft: {len(bloecke)} Block/Blöcke")
+            return 0
+        lauf_id = args.lauf_id if args.lauf_id is not None else uuid4().hex
+        block, neu = ki_block.lauf(wurzel, lauf_id)
+    except (OSError, ValueError) as fehler:
+        print(f"Motor-Block FEHLER: {fehler}", file=sys.stderr)
+        return 1
+    print(f"Motor-Block {block['t']} ({'neu' if neu else 'bereits vorhanden'}): "
+          f"R=9^{block['reward']['exponent']} · M=9^{block['menge_u']['exponent']}u · "
+          f"{block['status']} · Hash {block['hash']}")
+    for cli in block["clis"]:
+        print(f"  {cli['name']}: {cli['status']}")
+    return 0 if block["status"] == "OK" else 1
 
 
 def cmd_verify(_args) -> int:
@@ -436,11 +462,12 @@ def cmd_owner(_args) -> int:
 def cmd_admin(args) -> int:
     from sai.core import eigentuemer as egt
     if args.start:
-        session = egt.start_session(args.dns, args.schluessel)
-        print(f"Admin-Session gestartet für {session['dns']} (rolle admin, max {session['dauer_s'] // 3600} h)")
-        print(f"  Token: {session['token']}")
-        print(f"  Gebunden an: DNS + Gesetze-Hash {session['gesetze_hash'][:16]}… (zustandslos, offline)")
-        return 0
+        try:
+            egt.start_session(args.dns, args.schluessel)
+        except RuntimeError as fehler:
+            print(f"Session NICHT gestartet: {fehler}")
+            return 1
+        raise RuntimeError("Admin-Session darf ohne Wallet-Besitznachweis nicht gestartet werden")
     if args.pruefe:
         ergebnis = egt.pruefe_session(args.dns, args.token, args.schluessel)
         if ergebnis["gueltig"]:
@@ -616,6 +643,11 @@ def main(argv=None) -> int:
     p_motor.add_argument("--kontext", default="zyklen", help="Spec-Kontext (zyklen|menge|supply|superexponentiell|...)")
     p_motor.add_argument("--schritte", type=int, default=3, help="Motor-Schritte (max 64)")
     p_motor.set_defaults(func=cmd_motor)
+    p_ki_block = unter.add_parser("ki-block", help="CLI-Netz ausführen und Motor-Block hashverketten")
+    p_ki_block.add_argument("--wurzel", default=".", help="Repository-Wurzel")
+    p_ki_block.add_argument("--lauf-id", help="Idempotente Lauf-ID (ohne: zufällig)")
+    p_ki_block.add_argument("--pruefe", action="store_true", help="Gespeicherte Motor-Blockkette prüfen")
+    p_ki_block.set_defaults(func=cmd_ki_block)
     unter.add_parser("verify", help="Kern-Invarianten prüfen").set_defaults(func=cmd_verify)
 
     p_scan = unter.add_parser("scan", help="Deep-Secure-Abgleichs-Scanning")
@@ -653,12 +685,12 @@ def main(argv=None) -> int:
     p_bk.add_argument("--wurzel", default=".")
     p_bk.set_defaults(func=cmd_bridgekette)
     unter.add_parser("owner", help="Eigentümer + Admin + SAI-Gesetze — festcodiert, kein Konflikt möglich").set_defaults(func=cmd_owner)
-    p_adm = unter.add_parser("admin", help="Admin-Session (nur Owner, KEIN ANDERER darf Admin sein): zustandslos, offline, gebunden")
-    p_adm.add_argument("--start", action="store_true", help="Session starten (Token ausgeben)")
-    p_adm.add_argument("--pruefe", action="store_true", help="Session nachweisen")
+    p_adm = unter.add_parser("admin", help="Admin-Session deaktiviert: Wallet-Besitznachweis fehlt")
+    p_adm.add_argument("--start", action="store_true", help="Deaktiviert")
+    p_adm.add_argument("--pruefe", action="store_true", help="Deaktiviert; alte Tokens werden abgelehnt")
     p_adm.add_argument("--dns", required=True, help="Owner-DNS (satoramy-on.ton | rfof-network-on.ton)")
-    p_adm.add_argument("--schluessel", default="", help="Geheimnis (HMAC-SHA256, wird nie gespeichert)")
-    p_adm.add_argument("--token", default="", help="Token aus --start (für --pruefe)")
+    p_adm.add_argument("--schluessel", default="", help="Veraltete Option, nicht als Nachweis verwendbar")
+    p_adm.add_argument("--token", default="", help="Veraltete Option, wird nicht akzeptiert")
     p_adm.set_defaults(func=cmd_admin)
     p_wallet = unter.add_parser("wallet", help="KI-Wallet: SAI signiert SELBST (ed25519, pure Python, keine Dritte) + 2-von-2-Multisig Admin⟷KI")
     p_wallet.add_argument("--text", default="Website setzen: https://rfof-network.github.io/SAI/", help="Zu signierendes Payload")

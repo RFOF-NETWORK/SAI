@@ -83,9 +83,9 @@ class ConnectAdapterTest(unittest.TestCase):
         c = TONConnectAdapter()
         self.assertIsInstance(c, ConnectPort)
         adresse = "U" + "Q" + "A" * 46
-        self.assertTrue(c.connect(adresse))
-        self.assertFalse(c.connect("zu-kurz"))
-        self.assertFalse(c.connect(""))
+        with self.assertRaises(NotImplementedError):
+            c.connect(adresse)
+        self.assertFalse(c.ist_verbunden(adresse))
 
 
 class KIAdapterTest(unittest.TestCase):

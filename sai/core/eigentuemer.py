@@ -8,16 +8,11 @@ Satzgetreu (Phase 31 + 36):
   - SAI hat festgeschriebene Gesetze, so oder so — keine Konflikte möglich
   - GitHub Pages: index.html führt dahin, wo die momentane Website ist
 
-Die Gesetze sind hash-anchored (sha256 über name|regel) — jede Änderung
-wird von pruefe_gesetze() gemeldet. Die Admin-Session ist zustandslos und
-offline (HMAC-SHA256, Stdlib-only): der Token ist an DNS + Gesetze gebunden,
-gilt also nur für genau diese Adresse und genau diese Gesetze.
+Die bisherige Admin-Session ist deaktiviert: Ein frei gewählter HMAC-Schlüssel
+beweist weder Wallet-Besitz noch eine verlässliche Ablaufzeit.
 """
 
 import hashlib
-import hmac
-import json
-import time
 
 OWNER = (
     {
@@ -59,7 +54,7 @@ def extensionen() -> tuple[dict, ...]:
 
 PRIMAERER_ADMIN = "satoramy-on.ton"
 ADMIN_SESSION_DAUER_S = 12 * 3600
-"""Eine Admin-Session gilt max 12 h (gebunden) — dann neu starten."""
+"""Vormals behauptete Sitzungsdauer; Admin-Sessions sind deaktiviert."""
 
 GESETZE = (
     ("gesetz_1_u", "u = 10^-44 — die kleinste Einheit, unveränderbar"),
@@ -112,33 +107,10 @@ def ist_admin(dns: str) -> bool:
 
 
 def start_session(dns: str, schluessel: str) -> dict:
-    """Admin-Session starten — NUR für festcodierte Owner-Adressen.
-    Kein anderer darf Admin sein: fremde DNS werden abgelehnt."""
-    if not ist_admin(dns):
-        raise ValueError("KEIN ANDERER darf Admin sein — nur festcodierte Owner-Adressen")
-    if not schluessel:
-        raise ValueError("Schlüssel fehlt")
-    token = hmac.new(
-        schluessel.encode("utf-8"),
-        f"admin-session|{dns}|{PRIMAERER_ADMIN}".encode("utf-8"),
-        hashlib.sha256,
-    ).hexdigest()
-    return {
-        "dns": dns,
-        "token": token,
-        "token_hash": _sha(token),
-        "gesetze_hash": _sha(json.dumps(gesetze_hashes(), sort_keys=True)),
-        "dauer_s": ADMIN_SESSION_DAUER_S,
-    }
+    """Keine Session ohne verifizierten Wallet-Besitz ausstellen."""
+    raise RuntimeError("Admin-Session deaktiviert: kein verifizierter Wallet-Besitznachweis")
 
 
 def pruefe_session(dns: str, token: str, schluessel: str, jetzt: float | None = None) -> dict:
-    """Session nachweisen: Token + DNS + Gültigkeit (offline, zustandslos)."""
-    if not ist_admin(dns):
-        return {"gueltig": False, "grund": "KEIN ANDERER darf Admin sein"}
-    erwartet = start_session(dns, schluessel)["token"]
-    if not hmac.compare_digest(token, erwartet):
-        return {"gueltig": False, "grund": "Token ungültig"}
-    if jetzt is not None and jetzt > ADMIN_SESSION_DAUER_S:
-        return {"gueltig": False, "grund": "Session abgelaufen (max 12 h) — neu starten"}
-    return {"gueltig": True, "dns": dns, "rolle": "admin"}
+    """Auch zuvor ausgestellte Tokens nicht mehr als Identitätsnachweis akzeptieren."""
+    return {"gueltig": False, "grund": "Admin-Session deaktiviert: kein verifizierter Wallet-Besitznachweis"}
