@@ -4,7 +4,7 @@
   "github"
  ],
  "ordner": {
-  ".": "c609bfab227241c07612682d684f5299d6837cba1ece0ba7f90ec3d0f0f791c4",
+  ".": "68f5f10535fb2820fd7062a27bc6c0fb7647c9bc853377ad99fc34548631dd09",
   ".github": "ece09ed8b6d90804102263387fb8f428f935c73a4546e8e45235b5293cda9b83",
   "bridge": "09e143e2082912d4823bb1d91cb9ac65066a0df438369eca7f39e5589bb8869e",
   "cli": "115fe94bd420f107717f6a7f5a3951244324e3cc1e895a17c7a42cf58a1c2124",
@@ -14,8 +14,8 @@
   "gesendet": "917fd5c4cd5e596b0352f5e6356569347b0230b3fa11cd89ba67106b0741f983",
   "ordner": "9fbed3dfe5694b9dc607245692c3b9d4f05b8f9449b568c1ddaafe89d10a4516",
   "sai": "22ef661381a89be01bdf6a1f6e6625586bd7b5c235b3dee5ff9f0ab2d60ebe28",
-  "tests": "c14ac3e413abc4e493736f7b518920d9c3039cfb587708c252260030e438881f",
-  "verzahnung": "115149e5e11f7ad4aa6a6a2dedf513423b6cd9c445b8d3b4cb6068214c9aee5b",
+  "tests": "d97259d6836a6114895fc3a4706125a856d6063cea4f15ad7c7f11cf69c6bf84",
+  "verzahnung": "cb6eb822dd9d325ef05c84ba3034c666f8fa5341ecd9aa6d1c11c71f108f06ac",
   ".github/workflows": "a46fa5ccda8321e2fba7582bf57834ced45a8d8e3b8c361fb576a9519b433d43",
   "sai/adapters": "b13172115fb0e3d82cf114dea302cebae0273f84fe84a50d2a3fbd4b6ce4966f",
   "sai/core": "077a6ca9f0fff7852167ee3e084947a2ea581832fdec0e9432a69e0bcd58e631",
@@ -42,8 +42,8 @@
   },
   "C4": {
    "coin": "SAI 3",
-   "bloecke": 65,
-   "spitze": "2ae0fd6af13cb783a888b2e09f7257379faa8e863b6bef5f28eea68b507c8e69"
+   "bloecke": 67,
+   "spitze": "fce12d78372be7673734bbdeb1e6fdaeb7fc9170490452de0439c692dd0342e5"
   },
   "C5": {
    "coin": "SAI 4",
@@ -57,8 +57,8 @@
   },
   "C7": {
    "coin": "SAI 6",
-   "bloecke": 44,
-   "spitze": "8c1a00e0e44853848dcdc887828822c240fa9a85a9107b5ca70303f1293fba5f"
+   "bloecke": 46,
+   "spitze": "0355881f1ec19d43a545369d649b7d2c5ea2030b58bd1cdecbce190457cf1c05"
   },
   "C8": {
    "coin": "SAI 7",
@@ -67,8 +67,8 @@
   },
   "C9": {
    "coin": "SAI 8",
-   "bloecke": 52,
-   "spitze": "5d90313a44f6957d7a5550eff4c966b7ccf8253bf4b8dd5a2b0617eaf058da3e"
+   "bloecke": 53,
+   "spitze": "aae8afaf9c14d3780ff6a8958e6d5232c8ce398c1a7af531776b093a65798a35"
   }
  }
 }

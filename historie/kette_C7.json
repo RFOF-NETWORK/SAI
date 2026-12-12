@@ -659,5 +659,35 @@
    "github": "SAI 10"
   },
   "hash": "8c1a00e0e44853848dcdc887828822c240fa9a85a9107b5ca70303f1293fba5f"
+ },
+ {
+  "nummer": 44,
+  "zeit": "2026-12-12T16:27:20Z",
+  "datei": "README.md",
+  "coin": "SAI 6",
+  "art": "aenderung",
+  "vorher": "af3c99db300d77a71fb1c863343512b2515a40188906e6a25ac7a88026af10bc",
+  "neu": "095cf7ea750947c46e5787e99bb0efa33ec8e5e677cbcf94349deb821727fc1b",
+  "vorher_hash": "8c1a00e0e44853848dcdc887828822c240fa9a85a9107b5ca70303f1293fba5f",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "c57fd8b934828a7856e1cfd0835626a969e6c292c6933464a9b47c47c31641d6"
+ },
+ {
+  "nummer": 45,
+  "zeit": "2026-12-12T16:27:20Z",
+  "datei": "tests/test_dapp.py",
+  "coin": "SAI 6",
+  "art": "aenderung",
+  "vorher": "aaa8e1f3086b1eec6a675b9eb13e76ea2d36b6cf495675db194352de16f7da81",
+  "neu": "ba3de81d01654615af86d94c5cd24ad7af71b611d9837909ff8c1d64dea4101e",
+  "vorher_hash": "c57fd8b934828a7856e1cfd0835626a969e6c292c6933464a9b47c47c31641d6",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "0355881f1ec19d43a545369d649b7d2c5ea2030b58bd1cdecbce190457cf1c05"
  }
 ]

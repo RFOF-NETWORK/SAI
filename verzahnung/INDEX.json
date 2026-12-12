@@ -3,17 +3,17 @@
   "s-0be8967fe646": {
    "ebene": 2,
    "hash": "2884a5f04d9c0cc6117cee2a26d84ba11b224f7cdcdda80f3417db180921e6cc",
-   "status": "aktualisiert",
+   "status": "aktiv",
    "titel": "## 🧠 Code — SAI ausführen",
    "updates": 8,
    "zeile": 361
   },
   "s-171fad6278fc": {
    "ebene": 2,
-   "hash": "b869b9fddd9f88de869d9e12ac39068de3d4f1d8256162c9f8a07036b335c429",
+   "hash": "6fdbb400531b38ef3b2accb9a92090cc74037c43dfec4ad7d566825abdf528bf",
    "status": "aktualisiert",
    "titel": "## 👑 SAI 0 & SAI 10 — Souveränitäts-Matrix (wer was wo, schon jetzt)",
-   "updates": 20,
+   "updates": 21,
    "zeile": 294
   },
   "s-2db4eb34d560": {
@@ -186,10 +186,10 @@
   },
   "s-fcd9c743c64c": {
    "ebene": 2,
-   "hash": "2d3af4a1bd25fd14e68e05b3fe9f5fe55040ac905cb4fb1c4e84a5d63b5cf574",
-   "status": "aktiv",
+   "hash": "a894424d3e3626962a2611a440429c787e12540c8d83c086de9deec60a1acbb5",
+   "status": "aktualisiert",
    "titel": "## 📖 Inhaltsverzeichnis",
-   "updates": 5,
+   "updates": 6,
    "zeile": 14
   }
  },
@@ -1586,10 +1586,10 @@
   },
   "s-b71337bfd919": {
    "ebene": 2,
-   "hash": "2db6ac48a8499b5fa3410bf101c6b359658c4194f4f16dd69dc95410ca0aefa5",
+   "hash": "28f98630ae19a96d3aa67dc8151d56c0b7e0feff31b8b537a679ce97b3da6e3e",
    "status": "aktualisiert",
    "titel": "## Nachrichten-Specs → Code",
-   "updates": 9,
+   "updates": 10,
    "zeile": 38
   },
   "s-d19cd1915ed1": {
