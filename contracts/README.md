@@ -15,6 +15,8 @@ Pair-Entwurf Beträge, ohne Token-Ein- und Auszahlungen umzusetzen. Eine
 projektweite Tact-Konfiguration und vollständige Sandbox-Transaktionstests
 fehlen. Vor einem Deployment müssen Implementierung, Nachrichtenformate,
 Berechtigungen, Rückabwicklung und Sicherheitsaudit vollständig geklärt werden.
+Für den eigenen Pool sind 0,3 % Handelsgebühr pro Swap vorgesehen; der
+Pair-Entwurf erhebt diese Gebühr noch nicht.
 
 Ein Sandbox-Test prüft positive Zellzahlen und Laufzeiten sowie, ob der
 eingehende Nachrichtenwert mindestens `mieteProCellTag × zellen × tage`
