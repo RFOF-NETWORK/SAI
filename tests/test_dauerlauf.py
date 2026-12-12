@@ -277,6 +277,7 @@ class BindungTest(unittest.TestCase):
                 "wert_pfad",
                 "side_chain_bridge",
                 "bridge_kette",
+                "eigentuemer",
                 "historie",
                 "verzahnung",
                 "seiten_status",

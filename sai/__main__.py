@@ -415,6 +415,43 @@ def cmd_bridgekette(args) -> int:
     return 0
 
 
+def cmd_owner(_args) -> int:
+    from sai.core import eigentuemer as egt
+    print("Eigentümer + Admin — festcodiert, kein Konflikt möglich (Phase 31)")
+    for o in egt.OWNER:
+        print(f"  {o['dns']:<20} {o['adresse']}  [{o['rolle']}]")
+    print(f"  Primärer Admin: {egt.PRIMAERER_ADMIN} · KEIN ANDERER darf Admin sein (Gesetz 10)")
+    fehler = egt.pruefe_gesetze()
+    if fehler:
+        for f in fehler:
+            print(f"GESETZ: {f}")
+        return 1
+    print(f"SAI-Gesetze: {len(egt.GESETZE)} festgeschrieben, so oder so — alle heil (hash-anchored)")
+    for name, regel in egt.GESETZE:
+        print(f"  {name}: {regel}")
+    print("GitHub Pages: index.html (Root) führt zur momentanen Website — README.md, umsetzung.md, ReadyPlayerOneTON-SAI.md")
+    return 0
+
+
+def cmd_admin(args) -> int:
+    from sai.core import eigentuemer as egt
+    if args.start:
+        session = egt.start_session(args.dns, args.schluessel)
+        print(f"Admin-Session gestartet für {session['dns']} (rolle admin, max {session['dauer_s'] // 3600} h)")
+        print(f"  Token: {session['token']}")
+        print(f"  Gebunden an: DNS + Gesetze-Hash {session['gesetze_hash'][:16]}… (zustandslos, offline)")
+        return 0
+    if args.pruefe:
+        ergebnis = egt.pruefe_session(args.dns, args.token, args.schluessel)
+        if ergebnis["gueltig"]:
+            print(f"Session gültig: {ergebnis['dns']} ({ergebnis['rolle']}) — Admin-Zugriff bestätigt")
+            return 0
+        print(f"Session UNGÜLTIG: {ergebnis['grund']}")
+        return 1
+    print("Nichts getan — nutze --start oder --pruefe")
+    return 0
+
+
 def cmd_jettons(_args) -> int:
     jettons = jettons_bauen()
     print("SAI Jettons auf TON (TEP-74) — ReadyPlayerOneTON-SAI.md, Part 2")
@@ -541,6 +578,14 @@ def main(argv=None) -> int:
     p_bk.add_argument("--zurueck", nargs=2, metavar=("COIN", "MENGE"), help="Vorgang SAI 10 → SAI 0 (REGEL 2: nur bei bestätigtem Gegenwert)")
     p_bk.add_argument("--wurzel", default=".")
     p_bk.set_defaults(func=cmd_bridgekette)
+    unter.add_parser("owner", help="Eigentümer + Admin + SAI-Gesetze — festcodiert, kein Konflikt möglich").set_defaults(func=cmd_owner)
+    p_adm = unter.add_parser("admin", help="Admin-Session (nur Owner, KEIN ANDERER darf Admin sein): zustandslos, offline, gebunden")
+    p_adm.add_argument("--start", action="store_true", help="Session starten (Token ausgeben)")
+    p_adm.add_argument("--pruefe", action="store_true", help="Session nachweisen")
+    p_adm.add_argument("--dns", required=True, help="Owner-DNS (satoramy-on.ton | rfof-network-on.ton)")
+    p_adm.add_argument("--schluessel", default="", help="Geheimnis (HMAC-SHA256, wird nie gespeichert)")
+    p_adm.add_argument("--token", default="", help="Token aus --start (für --pruefe)")
+    p_adm.set_defaults(func=cmd_admin)
     unter.add_parser("jettons", help="SAI Jettons auf TON (TEP-74): 10 Jettons + 18 LP + Gas").set_defaults(func=cmd_jettons)
     unter.add_parser("kette", help="Cell-Kette: Vermietung · Remieten · Revermiete (Stufen 0–4)").set_defaults(func=cmd_kette)
     p_ui = unter.add_parser("ui", help="Frontend-Ansichten (9 Specs): dashboard|chains|coins|lock_vermietung|rewards|ki_status|charts_81|user|ux_flows|alle")
