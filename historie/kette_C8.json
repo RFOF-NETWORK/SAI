@@ -479,5 +479,80 @@
    "github": "SAI 10"
   },
   "hash": "80dc5914139995b7375410f9f56deafa23cd9674e6a19b893c88467bcdc1f514"
+ },
+ {
+  "nummer": 32,
+  "zeit": "2026-12-13T07:35:37Z",
+  "datei": "contracts/tests/compile.ts",
+  "coin": "SAI 7",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "fe510f6a57b03b649725fbbae1b621bad465b819706fcce8e462aa24078d204d",
+  "vorher_hash": "80dc5914139995b7375410f9f56deafa23cd9674e6a19b893c88467bcdc1f514",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "5f5e402200606631b6f781cf8c6f1ad641122e27ad6ba65e52ffcb36f127788b"
+ },
+ {
+  "nummer": 33,
+  "zeit": "2026-12-13T07:35:37Z",
+  "datei": "ki/motor-bloecke.json",
+  "coin": "SAI 7",
+  "art": "aenderung",
+  "vorher": "c85bc960e377834d7bc51b106f9522434fb71e64a5261b03660e45759860725e",
+  "neu": "cafce595769957f8948c5fa2bc887a86c22e4b6aedcb6aeb27b3f8b6906b6e99",
+  "vorher_hash": "5f5e402200606631b6f781cf8c6f1ad641122e27ad6ba65e52ffcb36f127788b",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "6d6379c091646c3a039cdf7d866fd3d6c94bb4a33d7a1d2e028c0d7b9aad20b7"
+ },
+ {
+  "nummer": 34,
+  "zeit": "2026-12-13T07:35:37Z",
+  "datei": "portal.js",
+  "coin": "SAI 7",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "4faa438777ed75875d198287d548448ab5256cdc365c173fb8952f2a88aaf125",
+  "vorher_hash": "6d6379c091646c3a039cdf7d866fd3d6c94bb4a33d7a1d2e028c0d7b9aad20b7",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "388aaef3f869252fa9db1e66e51caaedaffbf679d468b05b30423ae991b0a2b7"
+ },
+ {
+  "nummer": 35,
+  "zeit": "2026-12-13T07:35:37Z",
+  "datei": "sai/core/api_server.py",
+  "coin": "SAI 7",
+  "art": "aenderung",
+  "vorher": "c5b42e2bd7aa62e612e238cfc2ae9df18c498147e6b14b130e8bf6754cb4a674",
+  "neu": "f25dc020d846682cba3e97ff8633b9bb174ebd8685aa33892c9dac0b12ffbed7",
+  "vorher_hash": "388aaef3f869252fa9db1e66e51caaedaffbf679d468b05b30423ae991b0a2b7",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "164e66bec3228e2b8380bc7bfa080055ced90ec96cc73edf3c1a0c9041426f8e"
+ },
+ {
+  "nummer": 36,
+  "zeit": "2026-12-13T07:35:37Z",
+  "datei": "tests/test_portal.js",
+  "coin": "SAI 7",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "e18d5d2ab3ba26be991987ef5976100721afa75fd356f74e922bd9f0d2a34288",
+  "vorher_hash": "164e66bec3228e2b8380bc7bfa080055ced90ec96cc73edf3c1a0c9041426f8e",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "372840ef124d6600b7bf17b04343abf1fd7552b98f68b1f300d98e1fe6039179"
  }
 ]

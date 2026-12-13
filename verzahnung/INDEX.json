@@ -2,19 +2,19 @@
  "README.md": {
   "s-0be8967fe646": {
    "ebene": 2,
-   "hash": "2884a5f04d9c0cc6117cee2a26d84ba11b224f7cdcdda80f3417db180921e6cc",
+   "hash": "154d3e1193e2ebb06e1ff8ee1003eb0bc66fd2a135403607a8736bc6d18e31ce",
    "status": "aktiv",
    "titel": "## 🧠 Code — SAI ausführen",
-   "updates": 8,
-   "zeile": 361
+   "updates": 9,
+   "zeile": 510
   },
   "s-171fad6278fc": {
    "ebene": 2,
-   "hash": "a87354abb100ef948cb20510d29670ad418f2ee6086e20983f0784cff8eac61e",
+   "hash": "a53a4997222f0c664d7c8f03a34d9b0762f9b65a1ba5873e9766bbf17688d257",
    "status": "aktualisiert",
    "titel": "## 👑 SAI 0 & SAI 10 — Souveränitäts-Matrix (wer was wo, schon jetzt)",
-   "updates": 23,
-   "zeile": 339
+   "updates": 25,
+   "zeile": 443
   },
   "s-2db4eb34d560": {
    "ebene": 1,
@@ -31,6 +31,14 @@
    "titel": "# Vault (privat ⟷ öffentlich)",
    "updates": 0,
    "zeile": 396
+  },
+  "s-387eb9ad6da8": {
+   "ebene": 2,
+   "hash": "67c62405c2ae60cb403a6b0cf96536102e0adf369a6a5e849af800bb11154c21",
+   "status": "aktiv",
+   "titel": "## Portal: Profil, Wallet, KI und DEX",
+   "updates": 0,
+   "zeile": 27
   },
   "s-41225c61969d": {
    "ebene": 1,
@@ -66,10 +74,10 @@
   },
   "s-85252c1cd43e": {
    "ebene": 1,
-   "hash": "d91e70b5cdd26cef88514a109a05a0432e171b4cf0e91dd14238e16578c81737",
+   "hash": "8c4f21041f975eda685a7ff42dcf14f7d38162c58d99283373e9a6c220ab671e",
    "status": "aktiv",
    "titel": "# SAI — Super Autonomous Intelligence",
-   "updates": 5,
+   "updates": 6,
    "zeile": 1
   },
   "s-8c5e1218df21": {
@@ -152,13 +160,21 @@
    "updates": 0,
    "zeile": 409
   },
+  "s-cd549be19d16": {
+   "ebene": 3,
+   "hash": "0607e722ae21d63e2ce1dbe58f435a90775857eb2dc9c3c0fb46bc58227e5e1e",
+   "status": "aktiv",
+   "titel": "### Transaktionsstatus",
+   "updates": 0,
+   "zeile": 48
+  },
   "s-d7482d295a6b": {
    "ebene": 2,
-   "hash": "737e9f371394a643f261208413d7a835ff233fb9e49bf3b815f2b8dd3d00d0a0",
+   "hash": "8f988757ec1be2884553369c2a20a9c694d02e9aabebc316f84869dff0a22672",
    "status": "aktiv",
    "titel": "## Motor-Block und CLI-Netz",
-   "updates": 0,
-   "zeile": 13
+   "updates": 1,
+   "zeile": 114
   },
   "s-d74e9b818942": {
    "ebene": 1,
@@ -477,6 +493,14 @@
    "updates": 0,
    "zeile": 310
   },
+  "s-78f328f3e4b2": {
+   "ebene": 2,
+   "hash": "5ac3a5e1c038bd2988b9b4a3fc1b74552f8f490671ff187bb80438fc0d202fda",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-13T07:35:38Z — Multi-CLI-Deploy",
+   "updates": 0,
+   "zeile": 324
+  },
   "s-7f2551c52674": {
    "ebene": 2,
    "hash": "625f61db93d4a3eb6fe9dcb716bc16e511aa137e14f09dc18da8af45a3d80181",
@@ -500,6 +524,14 @@
    "titel": "## BAUTAG 2026-12-12T13:11:54Z — Zyklus 17",
    "updates": 0,
    "zeile": 103
+  },
+  "s-85862b1dc325": {
+   "ebene": 2,
+   "hash": "6b902f4ff332c672903f2cebaae9240365b696c444fb4d5512907acccaf67972",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-13T07:35:38Z — Zyklus 65",
+   "updates": 0,
+   "zeile": 328
   },
   "s-89f64303eaf0": {
    "ebene": 2,
@@ -701,6 +733,14 @@
    "updates": 0,
    "zeile": 244
   },
+  "s-fa370b2ddcb2": {
+   "ebene": 2,
+   "hash": "5856eac9204c240550e8bb62285ff478a9ea4db99776178977b14e504860fd85",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-13T07:35:38Z — Zyklus 63",
+   "updates": 0,
+   "zeile": 319
+  },
   "s-fc06cada9789": {
    "ebene": 2,
    "hash": "f4bb68b7e49bc03c2a6667da6673f95b723d77cc92133e8e26b46a773b304ba6",
@@ -763,11 +803,11 @@
  "contracts/README.md": {
   "s-305f2b61e017": {
    "ebene": 2,
-   "hash": "51796dd440eb44a2184b4a1d887d8315c51164bcd2b67995a8ea8313d4d59201",
+   "hash": "4d959478d1968ac136e43db27e2aca73a2bcf375f90fde87c96c660714e00c91",
    "status": "aktiv",
    "titel": "## Verifikation",
-   "updates": 0,
-   "zeile": 41
+   "updates": 1,
+   "zeile": 102
   },
   "s-79a3bfd61c23": {
    "ebene": 2,
@@ -787,10 +827,10 @@
   },
   "s-9f119e2242f1": {
    "ebene": 1,
-   "hash": "f1a1bcebb267e15731fad9286e97ce5bd8a5d3e5d873a4d18be1370ca50426e7",
+   "hash": "fd0bc24f48554ae46984983a7af47b6e70a191e77eeca31a152ebb1cf4c04793",
    "status": "aktiv",
    "titel": "# Contracts — Tact (Schicht 1, fremd)",
-   "updates": 0,
+   "updates": 1,
    "zeile": 1
   }
  },
@@ -1382,10 +1422,10 @@
  "lauf_register.md": {
   "s-7946aa54bbf2": {
    "ebene": 1,
-   "hash": "76eea1da6380ea7c92edc48fa4e75d4ab12fd5b312b68cbd2076d8c13066689d",
+   "hash": "dcde3185023e79ea689326ec8888dfb4939f42760febe3b62c0a02f0cef3709d",
    "status": "aktualisiert",
    "titel": "# LAUF-REGISTER — jeder Befehl, der etwas zum Laufen gebracht hat",
-   "updates": 18,
+   "updates": 20,
    "zeile": 1
   }
  },
@@ -1626,10 +1666,10 @@
   },
   "s-d19cd1915ed1": {
    "ebene": 1,
-   "hash": "f939545fb716a28607cdb196aef7777fa16a30f1b0b0cf12430e170a2e5d24a0",
+   "hash": "502909d6c507241f963dbd574d65687fc63e552e87fb114badf11ee7d640a1f5",
    "status": "aktiv",
    "titel": "# Umsetzung — Spec ↔ Code, alles abgeglichen, nichts fehlt, nichts gelöscht",
-   "updates": 1,
+   "updates": 2,
    "zeile": 1
   },
   "s-e702d648c6cb": {
@@ -1639,6 +1679,14 @@
    "titel": "## Regel des Bauprozesses",
    "updates": 0,
    "zeile": 75
+  },
+  "s-fd036ae18620": {
+   "ebene": 2,
+   "hash": "77e2e96bd86d980ed35b3dc01814febde5517fa39b87c04dc93358125d4f4b33",
+   "status": "aktiv",
+   "titel": "## Transaktionsabgleich",
+   "updates": 0,
+   "zeile": 19
   }
  },
  "vollstaendige_sammlung.md": {

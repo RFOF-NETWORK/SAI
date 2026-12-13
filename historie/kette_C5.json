@@ -269,5 +269,65 @@
    "github": "SAI 10"
   },
   "hash": "4eb1c4baee754c5bd2b87c1c2f57275c4c4fdafa1bde1a665d4ac09516839695"
+ },
+ {
+  "nummer": 18,
+  "zeit": "2026-12-13T07:35:37Z",
+  "datei": "contracts/README.md",
+  "coin": "SAI 4",
+  "art": "aenderung",
+  "vorher": "7afb33bfb1348fbb9a20fd53cd2540a79af0dffd431639f94be365ce37b88f32",
+  "neu": "86ca9f978a09213f0fc14a50abf197f43410eaac519db82611ce67447d96109c",
+  "vorher_hash": "4eb1c4baee754c5bd2b87c1c2f57275c4c4fdafa1bde1a665d4ac09516839695",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "babe41ed3170847da3ef67f1133f8837e846f7165523838c38112e05f24bf780"
+ },
+ {
+  "nummer": 19,
+  "zeit": "2026-12-13T07:35:37Z",
+  "datei": "qr-scan.js",
+  "coin": "SAI 4",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "03a31bf9195e6392d60a056d810fa5269ea65a4338e4610b5588ed327ee9a1ef",
+  "vorher_hash": "babe41ed3170847da3ef67f1133f8837e846f7165523838c38112e05f24bf780",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "f976a06833039aeb3197b2d4797c8c6d9473466e5a43718c95a53a0ce3c02655"
+ },
+ {
+  "nummer": 20,
+  "zeit": "2026-12-13T07:35:37Z",
+  "datei": "tests/test_qr_scan.js",
+  "coin": "SAI 4",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "cbfaa4c5f680070d8f62077daf17943551620de2c369df21680e13b3990ba4aa",
+  "vorher_hash": "f976a06833039aeb3197b2d4797c8c6d9473466e5a43718c95a53a0ce3c02655",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "4eca25e20a85ee412644dfcfb6b77d859418b3bffebe5779233655eb6b330f98"
+ },
+ {
+  "nummer": 21,
+  "zeit": "2026-12-13T07:35:37Z",
+  "datei": "tests/test_tonviewer_ui.js",
+  "coin": "SAI 4",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "e6ab27c08f4ccee4218cb15130433ab636f0cacc43d0915b04cc07141b6b51c3",
+  "vorher_hash": "4eca25e20a85ee412644dfcfb6b77d859418b3bffebe5779233655eb6b330f98",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "c08784505a6ee98928390c51bb5113a4073c2fb6808b12dff7f15bb296aca623"
  }
 ]

@@ -359,5 +359,50 @@
    "github": "SAI 10"
   },
   "hash": "a2f8b7e409163503a4304fd7f0513188687f99a631a0e6960045d491c558b86b"
+ },
+ {
+  "nummer": 24,
+  "zeit": "2026-12-13T07:35:37Z",
+  "datei": ".gitignore",
+  "coin": "SAI 2",
+  "art": "aenderung",
+  "vorher": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+  "neu": "235f1fb09aff391a0d326e977a7675cafd2aee644c75928fdb3e3aa125b7998e",
+  "vorher_hash": "a2f8b7e409163503a4304fd7f0513188687f99a631a0e6960045d491c558b86b",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "1c7e89cff79ba0a14c50757516cd8e347f962df9a0702e7c068751b3343dcd65"
+ },
+ {
+  "nummer": 25,
+  "zeit": "2026-12-13T07:35:37Z",
+  "datei": "contracts/package.json",
+  "coin": "SAI 2",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "2d1e801543978611059f6701671aab7a29138bea947ffc29584272a37c8904a8",
+  "vorher_hash": "1c7e89cff79ba0a14c50757516cd8e347f962df9a0702e7c068751b3343dcd65",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "9308d33b491887c79fd19ad60cbec7c12642a9ff8bb8a02f82e7c304c2189552"
+ },
+ {
+  "nummer": 26,
+  "zeit": "2026-12-13T07:35:37Z",
+  "datei": "tests/test_chat.js",
+  "coin": "SAI 2",
+  "art": "neu",
+  "vorher": "0000000000000000000000000000000000000000000000000000000000000000",
+  "neu": "0e3ee2524acecb2ed7d7639114756335c6fe3bfa90c3342f75a921d488d727a0",
+  "vorher_hash": "9308d33b491887c79fd19ad60cbec7c12642a9ff8bb8a02f82e7c304c2189552",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "27d002e48353f9d202058f57de082460256f3425875728f7958a07cf1723ad4b"
  }
 ]
