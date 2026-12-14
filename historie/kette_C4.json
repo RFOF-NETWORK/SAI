@@ -1139,5 +1139,35 @@
    "github": "SAI 10"
   },
   "hash": "feacc4922d6fd9b5c3430442ffd3df14537f4db373b61e9c702542c75e6fb5f0"
+ },
+ {
+  "nummer": 76,
+  "zeit": "2026-12-14T03:48:09Z",
+  "datei": "verzahnung/INDEX.json",
+  "coin": "SAI 3",
+  "art": "aenderung",
+  "vorher": "969bff3a994c02bc670af642a0cf2315914e5cbea8a2b00620af3e07bdf754b7",
+  "neu": "4aca8fafb8ab964ce102626c320f3c61307c09046d67a4fbe0e2657b639e7b23",
+  "vorher_hash": "feacc4922d6fd9b5c3430442ffd3df14537f4db373b61e9c702542c75e6fb5f0",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "ad9cb723cfac84f00b3d213a83745365dbd43f4e77279acc8d73dd2d64bf048a"
+ },
+ {
+  "nummer": 77,
+  "zeit": "2026-12-14T03:48:11Z",
+  "datei": "verzahnung/INDEX.json",
+  "coin": "SAI 3",
+  "art": "aenderung",
+  "vorher": "4aca8fafb8ab964ce102626c320f3c61307c09046d67a4fbe0e2657b639e7b23",
+  "neu": "9a69805634f462379d01e78543b10c95bc0b5ba50fe137bdd6e284baced8d0b9",
+  "vorher_hash": "ad9cb723cfac84f00b3d213a83745365dbd43f4e77279acc8d73dd2d64bf048a",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "ba76e53e21e1f7b17c8ee6fed5cd04078791570305068ca14963e2ddae8a7208"
  }
 ]
