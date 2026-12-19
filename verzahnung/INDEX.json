@@ -10,10 +10,10 @@
   },
   "s-171fad6278fc": {
    "ebene": 2,
-   "hash": "466a418bee5ad148134d08c4f1f423f813f6d9da5b881fd658d0521f7e5f6a43",
+   "hash": "f7cc2f863ae7dc045938dc0b4ebba6152c2739d49b30e757dcbdcb3727ece87c",
    "status": "aktualisiert",
    "titel": "## 👑 SAI 0 & SAI 10 — Souveränitäts-Matrix (wer was wo, schon jetzt)",
-   "updates": 39,
+   "updates": 41,
    "zeile": 443
   },
   "s-2db4eb34d560": {
@@ -573,6 +573,14 @@
    "updates": 0,
    "zeile": 277
   },
+  "s-69c6bf92126d": {
+   "ebene": 2,
+   "hash": "96420a67544aa6d8868182a93e04012997d16dfe7a108e490f3dab6bfb91d774",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-19T17:08:23Z — Multi-CLI-Deploy",
+   "updates": 0,
+   "zeile": 436
+  },
   "s-6b5a9c3b9382": {
    "ebene": 2,
    "hash": "45256995f405897794f10381027fcf1a8f727641e3b3ff7b15db8ed53efa1d81",
@@ -605,6 +613,14 @@
    "updates": 0,
    "zeile": 324
   },
+  "s-7b88bcea2d81": {
+   "ebene": 2,
+   "hash": "1c1a4bfdeda5d663099d9a597e4c97a281d4c4b622c57efa45ca820a9570b8a1",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-19T17:08:23Z — Zyklus 87",
+   "updates": 0,
+   "zeile": 431
+  },
   "s-7f2551c52674": {
    "ebene": 2,
    "hash": "625f61db93d4a3eb6fe9dcb716bc16e511aa137e14f09dc18da8af45a3d80181",
@@ -636,6 +652,14 @@
    "titel": "## BAUTAG 2026-12-13T07:35:38Z — Zyklus 65",
    "updates": 0,
    "zeile": 328
+  },
+  "s-865334b1e5f3": {
+   "ebene": 2,
+   "hash": "95265cc539d275ac4ba498af5841cd3825ef1d695d5e7975ebe35c697fc6b728",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-19T17:08:24Z — Zyklus 89",
+   "updates": 0,
+   "zeile": 440
   },
   "s-89f64303eaf0": {
    "ebene": 2,
@@ -1590,10 +1614,10 @@
  "lauf_register.md": {
   "s-7946aa54bbf2": {
    "ebene": 1,
-   "hash": "814477e2f908627426bef6f3771e90d50cd2190ea1ca4eec736ecf99a72daa38",
+   "hash": "1fac4da6c41cb28e857efe23368dc36f451c972b9cf5d6e7956f599c7f7317d3",
    "status": "aktualisiert",
    "titel": "# LAUF-REGISTER — jeder Befehl, der etwas zum Laufen gebracht hat",
-   "updates": 34,
+   "updates": 36,
    "zeile": 1
   }
  },
