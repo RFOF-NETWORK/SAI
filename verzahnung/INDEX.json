@@ -10,10 +10,10 @@
   },
   "s-171fad6278fc": {
    "ebene": 2,
-   "hash": "968d5ebd54c89e658cf9f3202d21ff3d0c5e822c69b3154250f2944550e7651a",
+   "hash": "2dc4181f375f4807d7f55cdccc74a95156158408c983b1779edfb961a98bfd41",
    "status": "aktualisiert",
    "titel": "## 👑 SAI 0 & SAI 10 — Souveränitäts-Matrix (wer was wo, schon jetzt)",
-   "updates": 35,
+   "updates": 37,
    "zeile": 443
   },
   "s-2db4eb34d560": {
@@ -293,6 +293,14 @@
    "updates": 0,
    "zeile": 65
   },
+  "s-0fc26a732bf2": {
+   "ebene": 2,
+   "hash": "627601fb114b079f31fab4c9dfc5f97e5640465bcfc5ed5aa70d0c059c18f256",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-19T05:15:27Z — Zyklus 83",
+   "updates": 0,
+   "zeile": 412
+  },
   "s-100a4a838055": {
    "ebene": 2,
    "hash": "575fdf9009900b003622311c5751ef5ab23dfe208df2b80da2e9584cb92f61ea",
@@ -356,6 +364,14 @@
    "titel": "## BAUTAG 2026-12-12T15:26:28Z — Zyklus 53",
    "updates": 0,
    "zeile": 272
+  },
+  "s-30b7ec21d181": {
+   "ebene": 2,
+   "hash": "e2a8c770fc83f3fdf7a7ff5d0db544bf0e0e34869d868a54c604baa58527eb35",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-19T05:15:26Z — Zyklus 81",
+   "updates": 0,
+   "zeile": 403
   },
   "s-32355e67a2c2": {
    "ebene": 2,
@@ -868,6 +884,14 @@
    "titel": "## BAUTAG 2026-12-14T03:48:11Z — Zyklus 68",
    "updates": 0,
    "zeile": 342
+  },
+  "s-fefc7e82f9a1": {
+   "ebene": 2,
+   "hash": "b702c30b3018785e25910c7ecfd7b9ec37a545575056383e75f5025ce94bc608",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-19T05:15:26Z — Multi-CLI-Deploy",
+   "updates": 0,
+   "zeile": 408
   }
  },
  "cell_cloud.md": {
@@ -1542,10 +1566,10 @@
  "lauf_register.md": {
   "s-7946aa54bbf2": {
    "ebene": 1,
-   "hash": "f0c9a4af3695127b94889a0272ffbfd48ec79e51510f3967a7c0d167456691d3",
+   "hash": "5c68a29f02229e5d749fffe2e7c4663d18a175ae90f19f6cd9c2865d0fd2ee72",
    "status": "aktualisiert",
    "titel": "# LAUF-REGISTER — jeder Befehl, der etwas zum Laufen gebracht hat",
-   "updates": 30,
+   "updates": 32,
    "zeile": 1
   }
  },
