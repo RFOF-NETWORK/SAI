@@ -4,7 +4,7 @@
   "github"
  ],
  "ordner": {
-  ".": "6f00441f54835af2dd0dd759b8ad63515a937c5562c62c388a8fdf60affb3fb3",
+  ".": "9a0ea4fd5f67bacfe74cee1c59cc04be84270726d61c5109f8a597cec112ee0e",
   ".github": "8690dfed614e185ca05cdd6f84a341e424c9e652f3a144dee763643d713aa4ba",
   "bridge": "09e143e2082912d4823bb1d91cb9ac65066a0df438369eca7f39e5589bb8869e",
   "cli": "115fe94bd420f107717f6a7f5a3951244324e3cc1e895a17c7a42cf58a1c2124",
@@ -12,20 +12,20 @@
   "dual_abhaengigkeit": "94e204b6f2314d6763b24c88393331088b473af818416f788fc63481f37d1518",
   "fullstack": "01648c93588c9fafab8257df094744a01ba996ae086343b70f89a0c85cddcd42",
   "gesendet": "917fd5c4cd5e596b0352f5e6356569347b0230b3fa11cd89ba67106b0741f983",
-  "ki": "fe2b42a907f4d5c5f250b3502aa4e30f0fa904b43560f999a52b175466426d9c",
+  "ki": "103a91225e7ec2f41c49596727e29ba7ad16ba13adb3328ef502022371f6f117",
   "ordner": "9fbed3dfe5694b9dc607245692c3b9d4f05b8f9449b568c1ddaafe89d10a4516",
   "sai": "dbc638003a2531a89a90816b20040bd6d8e0c7b574079f1c5d1bb268cd5c97d5",
   "tests": "08b07f3c8e65693bd62638ca5c60f9b79efeab72b9cde9c408c86c3d584f105f",
   "vendor": "f9611df28d54fb4c7f8356b8144b2a12664092289b93de95c4c6b59a1bf846d6",
-  "verzahnung": "f071b1987a5b46030260423ff740609eac6fdee090d27918f9a0736d62e4b767",
+  "verzahnung": "afecd6109d3a3b46e7cc4c7cf040e46790896b8d0556b06f9f6f722f4b08ce49",
   "contracts/tests": "9c5f3d505c722f3a2b31f7ccaf243c9656126df715ae14552586508511f97113",
-  "fullstack/backend": "06a56af3c369667b1d019ce51dc1117759498a9c155f27ba50956dd1d5920b7d",
-  "fullstack/frontend": "f90a285d8316ab04530ccc04e8f37aa6406f468220a9bf9ee0384e1df2e34531",
-  ".github/workflows": "320ddaebc774db56aa56b3553e5855a7ca4ed1183620e90d763499883042ebdb",
   "sai/adapters": "749369238d5f787eec11260968946d89b0d3f8b241975806b3c41ff7309244c5",
   "sai/core": "1dfdede91f66f4e5b482feaaa2c5bb45ab7c8d6a9e19e7fe716f5f4135891aa2",
   "sai/tests": "689e3228967e99727347118b24beff7ea604292b0b08c6643d10e873f624d7b0",
-  "sai/core/kombi": "de4d730c7bcb3ea6118804723b02266aca1685653d88ca8a29ca91a4349678cc"
+  "sai/core/kombi": "de4d730c7bcb3ea6118804723b02266aca1685653d88ca8a29ca91a4349678cc",
+  "fullstack/backend": "06a56af3c369667b1d019ce51dc1117759498a9c155f27ba50956dd1d5920b7d",
+  "fullstack/frontend": "f90a285d8316ab04530ccc04e8f37aa6406f468220a9bf9ee0384e1df2e34531",
+  ".github/workflows": "320ddaebc774db56aa56b3553e5855a7ca4ed1183620e90d763499883042ebdb"
  },
  "ketten": {
   "C1": {
@@ -45,8 +45,8 @@
   },
   "C4": {
    "coin": "SAI 3",
-   "bloecke": 102,
-   "spitze": "e85fae957ec8698823f260275fe6612aeb12e8175a76cbdf72fa1bc0409b2540"
+   "bloecke": 104,
+   "spitze": "c954a5c38393778da0afff4548850a9fb085872147e9f3e77b1f61e56349c1f7"
   },
   "C5": {
    "coin": "SAI 4",
@@ -55,23 +55,23 @@
   },
   "C6": {
    "coin": "SAI 5",
-   "bloecke": 94,
-   "spitze": "aafb4ba9af325b649b113b529b33dfa66e96d88aaee72e2e197532ed53ab461e"
+   "bloecke": 96,
+   "spitze": "80c8b59933b5d3f22db5103cfe53fc11c60b4d6556b44cda5e27f93107d005cd"
   },
   "C7": {
    "coin": "SAI 6",
-   "bloecke": 86,
-   "spitze": "aa6f9f83f596c6a64821bb32511466c4a388ba58b69b773e33a6e9d4281cb753"
+   "bloecke": 88,
+   "spitze": "fab2f369009173c401446009ce9baba5d9ef8554a5cd3f88466ac8af447cbd72"
   },
   "C8": {
    "coin": "SAI 7",
-   "bloecke": 50,
-   "spitze": "1c3ce9fd411910416a1a9c86a5fe354d59891eff261eb1ac8b64abc1d749a90a"
+   "bloecke": 51,
+   "spitze": "653aa4b41080386a0a7cb7ee1a1eb3f181ccab5062c86fb647cc5fa894a0665b"
   },
   "C9": {
    "coin": "SAI 8",
-   "bloecke": 75,
-   "spitze": "7eaeb3dbfaae34b20238f0829c033c8ac16d4b593d1da7afd2bea3dc12bc1044"
+   "bloecke": 76,
+   "spitze": "49233fb5810610309a07917bd2561670b4fb0460322ca61413beb9221af17311"
   }
  }
 }

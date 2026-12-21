@@ -10,10 +10,10 @@
   },
   "s-171fad6278fc": {
    "ebene": 2,
-   "hash": "38748111afc06d800b4f77bf89aecdfb27790059e6982c4c3b04f8433523bc4f",
+   "hash": "13ffc399f73f84b24fd78d0173ecbc4599f88bd54df3ee5bd90c340e43808d96",
    "status": "aktualisiert",
    "titel": "## 👑 SAI 0 & SAI 10 — Souveränitäts-Matrix (wer was wo, schon jetzt)",
-   "updates": 51,
+   "updates": 53,
    "zeile": 443
   },
   "s-2db4eb34d560": {
@@ -420,6 +420,14 @@
    "titel": "## BAUTAG 2026-12-12T15:26:27Z — Zyklus 51",
    "updates": 0,
    "zeile": 263
+  },
+  "s-383e77ff3a7e": {
+   "ebene": 2,
+   "hash": "b391f84d8672cb037dcfc04ddeba1ea27e15902549d5ecbeacd510e78f92fd0a",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-21T15:27:29Z — Multi-CLI-Deploy",
+   "updates": 0,
+   "zeile": 520
   },
   "s-38d8c4dcfeb6": {
    "ebene": 2,
@@ -829,6 +837,14 @@
    "updates": 0,
    "zeile": 74
   },
+  "s-a35678bb9f76": {
+   "ebene": 2,
+   "hash": "e998a1568130215421fde6c802e79cdeb805cec715d0b25f91c7d8737e17f1ef",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-21T15:27:29Z — Zyklus 105",
+   "updates": 0,
+   "zeile": 515
+  },
   "s-a39a691afceb": {
    "ebene": 2,
    "hash": "929ec6f5ce32d52ba757d35574739ed89261c3824a8d1e157ae22da85383f657",
@@ -956,6 +972,14 @@
    "titel": "## BAUTAG 2026-12-14T03:48:10Z — Zyklus 66",
    "updates": 0,
    "zeile": 333
+  },
+  "s-dc6e604431b8": {
+   "ebene": 2,
+   "hash": "52146c13385cc64d4a2ace68f405e3c5d5a56dad41f585c406cdddeac30c1939",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-21T15:27:29Z — Zyklus 107",
+   "updates": 0,
+   "zeile": 524
   },
   "s-df310dac7a26": {
    "ebene": 2,
@@ -1734,10 +1758,10 @@
  "lauf_register.md": {
   "s-7946aa54bbf2": {
    "ebene": 1,
-   "hash": "b2af11cf3d827ed0073954511ca273b122f48564d4a2ae5b788cde5b320db71c",
+   "hash": "8a5aaab264d010c7a2e8a38e7ab9ed38506f6f92f8f9c0c12753ea3d43f75af7",
    "status": "aktualisiert",
    "titel": "# LAUF-REGISTER — jeder Befehl, der etwas zum Laufen gebracht hat",
-   "updates": 46,
+   "updates": 48,
    "zeile": 1
   }
  },
