@@ -1349,5 +1349,35 @@
    "github": "SAI 10"
   },
   "hash": "29102c3a320776908a1f186c93eb66bb0b7e9c3246c4c68e114a3447263672d5"
+ },
+ {
+  "nummer": 90,
+  "zeit": "2026-12-22T14:04:37Z",
+  "datei": "README.md",
+  "coin": "SAI 6",
+  "art": "aenderung",
+  "vorher": "41b79235aad8bda87b43306de5b2e75c0e9f36ebffe3005f1bca7d22f19dcf0a",
+  "neu": "1f9d6c08e36e3db68bc9d2e23f1c54f92a61cfe5aa469bc99dea1b4bfe5bb67b",
+  "vorher_hash": "29102c3a320776908a1f186c93eb66bb0b7e9c3246c4c68e114a3447263672d5",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "b76c149fb5281fec6d53d66c7dfcedfa8487338973dfaea75c223f3b94ea1c09"
+ },
+ {
+  "nummer": 91,
+  "zeit": "2026-12-22T14:04:39Z",
+  "datei": "README.md",
+  "coin": "SAI 6",
+  "art": "aenderung",
+  "vorher": "1f9d6c08e36e3db68bc9d2e23f1c54f92a61cfe5aa469bc99dea1b4bfe5bb67b",
+  "neu": "703aac37922b056ab15b367bcdff1b26858249f25f0aa269f47f60eee24bb33c",
+  "vorher_hash": "b76c149fb5281fec6d53d66c7dfcedfa8487338973dfaea75c223f3b94ea1c09",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "9637ab73abf9c838aecf1385facc85970c873c26d59a81ab580473d225f44b58"
  }
 ]
