@@ -10,10 +10,10 @@
   },
   "s-171fad6278fc": {
    "ebene": 2,
-   "hash": "94d2968da2fa718bd89c14ffc1a5105efe35a1e71f0dc0962e692e9dc7835b1a",
+   "hash": "b60ed7b821acbcf942200438bba142cf1b231555218c73cf14d31ec489e53e70",
    "status": "aktualisiert",
    "titel": "## 👑 SAI 0 & SAI 10 — Souveränitäts-Matrix (wer was wo, schon jetzt)",
-   "updates": 69,
+   "updates": 71,
    "zeile": 443
   },
   "s-2db4eb34d560": {
@@ -332,6 +332,22 @@
    "titel": "## BAUTAG 2026-12-20T05:04:08Z — Zyklus 93",
    "updates": 0,
    "zeile": 459
+  },
+  "s-16f6c607b1f3": {
+   "ebene": 2,
+   "hash": "8b7a9982b183b8d8ad6e8592f083d3906789e4ce9ed9ba716c0350fc361ca455",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-24T22:57:33Z — Multi-CLI-Deploy",
+   "updates": 0,
+   "zeile": 646
+  },
+  "s-1778b09d921b": {
+   "ebene": 2,
+   "hash": "b1be1b52639a5fc19f17df53665d924e2712ea0a5b966869bc587e787b819bfc",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-24T22:57:33Z — Zyklus 134",
+   "updates": 0,
+   "zeile": 650
   },
   "s-19adb840c040": {
    "ebene": 2,
@@ -756,6 +772,14 @@
    "titel": "## BAUTAG 2026-12-13T07:35:38Z — Multi-CLI-Deploy",
    "updates": 0,
    "zeile": 324
+  },
+  "s-79aae7b8fa5f": {
+   "ebene": 2,
+   "hash": "b266bf2babbd43b02fcc1886eaab5a19deff4d6e1f0a625df089d739ae4029f2",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-24T22:57:33Z — Zyklus 132",
+   "updates": 0,
+   "zeile": 641
   },
   "s-7b88bcea2d81": {
    "ebene": 2,
@@ -1950,10 +1974,10 @@
  "lauf_register.md": {
   "s-7946aa54bbf2": {
    "ebene": 1,
-   "hash": "1a7ab00542e488c729dd4f892bc16e330dac19773c047152531d9f1a73a90ebf",
+   "hash": "32351006657e140aa28a16339430258a172bfb7b7a6c2b522ca829c13f549da7",
    "status": "aktualisiert",
    "titel": "# LAUF-REGISTER — jeder Befehl, der etwas zum Laufen gebracht hat",
-   "updates": 64,
+   "updates": 66,
    "zeile": 1
   }
  },

@@ -884,5 +884,20 @@
    "github": "SAI 10"
   },
   "hash": "d74d264e2d7cfc74fa45624fbd0e10daf06dd72d47394f542221a5be96580fa4"
+ },
+ {
+  "nummer": 59,
+  "zeit": "2026-12-24T22:57:32Z",
+  "datei": "ki/motor-bloecke.json",
+  "coin": "SAI 7",
+  "art": "aenderung",
+  "vorher": "3a438a98d8fa6370e0db5dbe2854cecb8ad2c6e8986e15b86e69776de02e7a3b",
+  "neu": "7a518b9b6bcbbb11ce100931e1b60eb535d77d142b576571f3c7af0606b1e360",
+  "vorher_hash": "d74d264e2d7cfc74fa45624fbd0e10daf06dd72d47394f542221a5be96580fa4",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "4b330a34f24ca671192a30331b87fe8ae64241f92b4be27969b06124cdd5324a"
  }
 ]

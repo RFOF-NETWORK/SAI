@@ -1259,5 +1259,20 @@
    "github": "SAI 10"
   },
   "hash": "ff1a603eacfcff9be673ce66c516e74de2e1eb2b2e9a6cb1ee62d5300ace2905"
+ },
+ {
+  "nummer": 84,
+  "zeit": "2026-12-24T22:57:34Z",
+  "datei": "bautagebuch.md",
+  "coin": "SAI 8",
+  "art": "aenderung",
+  "vorher": "0c3f3f84663f8705f75c9ef92851e5e630459b77c44cfa57b34ab6357bce97ac",
+  "neu": "cfb5735ffd07b68392bca261585c9205a98980434c26e085f83c518028be63b7",
+  "vorher_hash": "ff1a603eacfcff9be673ce66c516e74de2e1eb2b2e9a6cb1ee62d5300ace2905",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "cf57d255fcc08ac90f4eac6cd49c5b8e547317db8c7bae5e782f3eea01a10626"
  }
 ]

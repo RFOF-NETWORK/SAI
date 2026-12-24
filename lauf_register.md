@@ -950,3 +950,28 @@ verbessern/erweitern → wieder laufen lassen, und so weiter und so fort.
 | 2026-12-24T13:55:46Z | 1 | multi_cli_deploy (`qc`) | OK | 74 | i-c3b8c09f67ce | c3b8c09f67ce4005f523328e1ec98d5ce0cb547adddfc20b1581aaa3e7e53b42 |
 | 2026-12-24T13:55:46Z | 1 | jk_takt (`qc --puls 4`) | OK | 72 | i-c30925cad779 | c30925cad7791cca0868ae7c5af70ecc3a7ce6bdaf0ae61cbc1e76ce24ecd85f |
 | 2026-12-24T13:55:46Z | 1 | manifest (`manifest`) | OK | 76 | i-ea645b4713ed | ea645b4713ed8f3fa9b6317543fd594af79e674b71186e565245804f44b8de4a |
+| 2026-12-24T22:57:25Z | 1 | durchscannen (`scan`) | OK | 132 | i-fade0578b7a7 | fade0578b7a75935ccfed9d92da24992b941836c2257aed0752663fe82be3081 |
+| 2026-12-24T22:57:31Z | 1 | tests (`/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3 -m unittest discover -s tests`) | OK | 5941 | i-635b0bcbd1b3 | 635b0bcbd1b3679f204ed3493de732c1efc15b9e50f019a069c606a6ad4a2c70 |
+| 2026-12-24T22:57:31Z | 1 | cell_cloud (`cellcloud --sperrungen 2 --mieten 4`) | OK | 90 | i-87415b877804 | 87415b877804b78850e2f0728fba817f87cf4bacc133d07b28a4f0b0a72ec2eb |
+| 2026-12-24T22:57:31Z | 1 | chain_manager (`chains`) | OK | 92 | i-c27250480d26 | c27250480d2613a7367b904e94e0cf7b4eb34053e61d874035c6fa401fef7cc0 |
+| 2026-12-24T22:57:31Z | 1 | wert_pfad (`wert`) | OK | 91 | i-462d194d6bfa | 462d194d6bfab85cbe9bf308b4fd64c6c808c0aeb17bc7c17ccfd10507825052 |
+| 2026-12-24T22:57:31Z | 1 | side_chain_bridge (`bridge`) | OK | 91 | i-a70583ddfc28 | a70583ddfc28309a71309c01d5de87a5e7f6628ad4a84f82b83b022e221747e9 |
+| 2026-12-24T22:57:31Z | 1 | bridge_kette (`bridgekette`) | OK | 93 | i-1d4f90083f83 | 1d4f90083f839f54397e00e0fd16cf85af9df6e987087ea08bf402c10fb482f0 |
+| 2026-12-24T22:57:31Z | 1 | eigentuemer (`owner`) | OK | 92 | i-6f439d380032 | 6f439d38003249a690bad25f11abc4ff4f841f2c9583cbef8ccfa3dd1ee4916a |
+| 2026-12-24T22:57:31Z | 1 | telegram_bot (`bot --trocken`) | OK | 95 | i-c23fe58e640c | c23fe58e640c718e3776bcc11ad38574b212f340a2ca0f575b95d7edee749a9f |
+| 2026-12-24T22:57:31Z | 1 | tonviewer (`tonviewer --trocken`) | OK | 95 | i-9f591f4a82da | 9f591f4a82daea216595522ec6fc946569f8ba2afc5bf396414b66b9f60c6541 |
+| 2026-12-24T22:57:32Z | 1 | historie (`historie`) | OK | 146 | i-4bd39cc93bd6 | 4bd39cc93bd6807c998fdca14063cfdac4ba065cf0f84c4a128126c2cbbc18aa |
+| 2026-12-24T22:57:32Z | 1 | verzahnung (`verzahnung`) | OK | 119 | i-60d301a790dd | 60d301a790dda7b997925321f718079629465d66418908f2dbc7eb670a003610 |
+| 2026-12-24T22:57:32Z | 1 | seiten_status (`seiten`) | OK | 91 | i-127df0655c8b | 127df0655c8b7e43d9ec4472afced0dbbb5e8d5eac56248d3c6d3368bd2a3e9a |
+| 2026-12-24T22:57:32Z | 1 | jettons (`jettons`) | OK | 90 | i-4a287e1b3809 | 4a287e1b3809fc7b7cc37c69b9ae9830992f8920cc2c2f38710f17fca0da5ad4 |
+| 2026-12-24T22:57:32Z | 1 | cell_kette (`kette`) | OK | 91 | i-adb45bae5157 | adb45bae5157c5555c1e0d45312d8ca3a761198d0b31f31b17f45ab1e177b878 |
+| 2026-12-24T22:57:32Z | 1 | frontend (`ui alle`) | OK | 90 | i-dcc61269c7d3 | dcc61269c7d36f8229160ac421c97fb81aad0eba2029b9482945c30f1b0b065b |
+| 2026-12-24T22:57:32Z | 1 | charts (`charts`) | OK | 92 | i-9dda38a8a473 | 9dda38a8a473aa488fe447677012cb650995c078487e926838a1faed949b8d66 |
+| 2026-12-24T22:57:32Z | 1 | tesserakt (`tesserakt`) | OK | 92 | i-36f31536ce58 | 36f31536ce581f83069e25a37493f735deacc885a2873cb4beff00af8c2211a6 |
+| 2026-12-24T22:57:32Z | 1 | autopilot_plan (`auto --trocken`) | OK | 91 | i-e909f33ee1f6 | e909f33ee1f67fd3975fc2c48186facdead174b79dc57391e2b86084c9a62472 |
+| 2026-12-24T22:57:33Z | 1 | autopilot_bau (`auto`) | OK | 218 | i-956c03439737 | 956c03439737a45d58464927f726d7ff9f681906d98dcf5703980836bbde8239 |
+| 2026-12-24T22:57:33Z | 1 | qc_sektionen (`qc --trocken`) | OK | 92 | i-ea7c16aeaa73 | ea7c16aeaa730c1e32ff622efcc1d6659b28c35aed66f6c610e0a2b3882b344e |
+| 2026-12-24T22:57:33Z | 1 | qc_papier_roh (`qc --papier-roh`) | OK | 123 | i-7d32cf82c868 | 7d32cf82c868b989a7f103ddff21a67009868d460ea349398832d290d82c56a2 |
+| 2026-12-24T22:57:33Z | 1 | multi_cli_deploy (`qc`) | OK | 94 | i-987b372bf5a5 | 987b372bf5a5fd7c2f64ea9b068fe142a8f89f254dfa6c08bdbba6cb63a9c4f7 |
+| 2026-12-24T22:57:33Z | 1 | jk_takt (`qc --puls 4`) | OK | 92 | i-c4eca1fd53ef | c4eca1fd53efaf6f401117f9e2af0238bd50319893103f6d5da80cdba741fb5e |
+| 2026-12-24T22:57:33Z | 1 | manifest (`manifest`) | OK | 93 | i-089a168e7a21 | 089a168e7a21ce8d33e468346ba60dc1f20533ef4b604f914352f8e07fa1d1d2 |
