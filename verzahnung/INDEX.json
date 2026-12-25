@@ -10,10 +10,10 @@
   },
   "s-171fad6278fc": {
    "ebene": 2,
-   "hash": "2d9f6e7d2660267de899ba4eed941c30e143e3bbbc2a8d306c3b5a1fd08fa37b",
+   "hash": "1a453ee5dbfe957b743093423946de9c408d42f433db1affb0aec0bd85270740",
    "status": "aktualisiert",
    "titel": "## 👑 SAI 0 & SAI 10 — Souveränitäts-Matrix (wer was wo, schon jetzt)",
-   "updates": 73,
+   "updates": 75,
    "zeile": 443
   },
   "s-2db4eb34d560": {
@@ -845,6 +845,14 @@
    "updates": 0,
    "zeile": 440
   },
+  "s-887b9dcf0b0e": {
+   "ebene": 2,
+   "hash": "a95e0f03ec8a6eb8d0006db6d1ae07a3704aafaa5d0bd008a0871f30b0c882f5",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-25T13:50:17Z — Zyklus 140",
+   "updates": 0,
+   "zeile": 678
+  },
   "s-89f64303eaf0": {
    "ebene": 2,
    "hash": "6a3e74e64a87fb3e7f742fd256ccb92981e10f0b99bedb33a8fced441ab41acb",
@@ -1036,6 +1044,14 @@
    "titel": "## BAUTAG 2026-12-12T14:20:06Z — Zyklus 42",
    "updates": 0,
    "zeile": 221
+  },
+  "s-bd9795291205": {
+   "ebene": 2,
+   "hash": "9bc204d0433de80400f0a88377b90705b34217640870869c9d9ef1b7ae70147f",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-25T13:50:17Z — Zyklus 138",
+   "updates": 0,
+   "zeile": 669
   },
   "s-c142ce825925": {
    "ebene": 2,
@@ -1260,6 +1276,14 @@
    "titel": "## BAUTAG 2026-12-12T17:42:57Z — Zyklus 62",
    "updates": 0,
    "zeile": 314
+  },
+  "s-f30aabe8f712": {
+   "ebene": 2,
+   "hash": "c6344dbbb935a8432666e2c1ed88cc64c882d06177ff012cde3b7738257c4157",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-25T13:50:17Z — Multi-CLI-Deploy",
+   "updates": 0,
+   "zeile": 674
   },
   "s-f38168465e21": {
    "ebene": 2,
@@ -1998,10 +2022,10 @@
  "lauf_register.md": {
   "s-7946aa54bbf2": {
    "ebene": 1,
-   "hash": "63d838af98b04a226a0294aed04e49ae1f1899fa20fec8b00be37db694defefd",
+   "hash": "bf372e16385209b4be001a535ccf49c3cc64b650d9b717b23486b82dfb27e2af",
    "status": "aktualisiert",
    "titel": "# LAUF-REGISTER — jeder Befehl, der etwas zum Laufen gebracht hat",
-   "updates": 68,
+   "updates": 70,
    "zeile": 1
   }
  },
