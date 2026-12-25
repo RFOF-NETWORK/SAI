@@ -10,10 +10,10 @@
   },
   "s-171fad6278fc": {
    "ebene": 2,
-   "hash": "b60ed7b821acbcf942200438bba142cf1b231555218c73cf14d31ec489e53e70",
+   "hash": "2d9f6e7d2660267de899ba4eed941c30e143e3bbbc2a8d306c3b5a1fd08fa37b",
    "status": "aktualisiert",
    "titel": "## 👑 SAI 0 & SAI 10 — Souveränitäts-Matrix (wer was wo, schon jetzt)",
-   "updates": 71,
+   "updates": 73,
    "zeile": 443
   },
   "s-2db4eb34d560": {
@@ -597,6 +597,14 @@
    "updates": 0,
    "zeile": 608
   },
+  "s-536beb02300e": {
+   "ebene": 2,
+   "hash": "d9d92a2ca2ef8a57b59f02f224b14a8cd6fa55475fa5f25db7af6db187cee196",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-25T06:03:38Z — Multi-CLI-Deploy",
+   "updates": 0,
+   "zeile": 660
+  },
   "s-539145f8cf66": {
    "ebene": 2,
    "hash": "63543e10db52384e90a1c0a357177bf8cfc344bf933744ace09ed2dc4fc99600",
@@ -692,6 +700,14 @@
    "titel": "## BAUTAG 2026-12-12T13:05:37Z — Zyklus 12",
    "updates": 0,
    "zeile": 79
+  },
+  "s-6595f85b12ce": {
+   "ebene": 2,
+   "hash": "6fa07531b5959cb93e0bfdb04b3a83bc55fb1796a37424d2bf218811b540c3e5",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-25T06:03:38Z — Zyklus 135",
+   "updates": 0,
+   "zeile": 655
   },
   "s-65d668ae0b79": {
    "ebene": 2,
@@ -1244,6 +1260,14 @@
    "titel": "## BAUTAG 2026-12-12T17:42:57Z — Zyklus 62",
    "updates": 0,
    "zeile": 314
+  },
+  "s-f38168465e21": {
+   "ebene": 2,
+   "hash": "05ae8bdb4f0fab66d2e8681384989af20275d291eff2fac8e060f9239f38e4fd",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-25T06:03:39Z — Zyklus 137",
+   "updates": 0,
+   "zeile": 664
   },
   "s-f6afcba91d06": {
    "ebene": 2,
@@ -1974,10 +1998,10 @@
  "lauf_register.md": {
   "s-7946aa54bbf2": {
    "ebene": 1,
-   "hash": "32351006657e140aa28a16339430258a172bfb7b7a6c2b522ca829c13f549da7",
+   "hash": "63d838af98b04a226a0294aed04e49ae1f1899fa20fec8b00be37db694defefd",
    "status": "aktualisiert",
    "titel": "# LAUF-REGISTER — jeder Befehl, der etwas zum Laufen gebracht hat",
-   "updates": 66,
+   "updates": 68,
    "zeile": 1
   }
  },
