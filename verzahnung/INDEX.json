@@ -10,10 +10,10 @@
   },
   "s-171fad6278fc": {
    "ebene": 2,
-   "hash": "09a07826ccf92e93d4c942ae17f657c04207b0fffd43d231cc994e9f530aa450",
+   "hash": "018f7f883f93457e008afffbcb9d420738392a89bbe23046c64b1b704d8e8259",
    "status": "aktualisiert",
    "titel": "## 👑 SAI 0 & SAI 10 — Souveränitäts-Matrix (wer was wo, schon jetzt)",
-   "updates": 77,
+   "updates": 79,
    "zeile": 443
   },
   "s-2db4eb34d560": {
@@ -613,6 +613,14 @@
    "updates": 0,
    "zeile": 608
   },
+  "s-516fea3c5890": {
+   "ebene": 2,
+   "hash": "69f328ab015a501385ac26b54cd4ec61ba484fb4923ad12005641342fd9aa25d",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-26T05:55:56Z — Zyklus 144",
+   "updates": 0,
+   "zeile": 697
+  },
   "s-536beb02300e": {
    "ebene": 2,
    "hash": "d9d92a2ca2ef8a57b59f02f224b14a8cd6fa55475fa5f25db7af6db187cee196",
@@ -685,6 +693,14 @@
    "updates": 0,
    "zeile": 184
   },
+  "s-5c622a375411": {
+   "ebene": 2,
+   "hash": "1a2c9ff4aa7f6336d798a84febb5f372bce26e8758328929bf2240c867c7820f",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-26T05:55:56Z — Zyklus 146",
+   "updates": 0,
+   "zeile": 706
+  },
   "s-5f654bf3118f": {
    "ebene": 2,
    "hash": "35c3961dcec30b03fa22246f19441fd12c0b2644e012c5b9403c65b46291b593",
@@ -700,6 +716,14 @@
    "titel": "## BAUTAG 2026-12-18T22:00:46Z — Zyklus 78",
    "updates": 0,
    "zeile": 389
+  },
+  "s-61022a69c606": {
+   "ebene": 2,
+   "hash": "4d7d8943a485c3725fd435c72a193f29476aa93c5c5f096b96db274e659e878e",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-26T05:55:56Z — Multi-CLI-Deploy",
+   "updates": 0,
+   "zeile": 702
   },
   "s-6245e5b2d62e": {
    "ebene": 2,
@@ -2046,10 +2070,10 @@
  "lauf_register.md": {
   "s-7946aa54bbf2": {
    "ebene": 1,
-   "hash": "cf1a2748f8ed93ef1f15a75016fa174a8c0cca93c7c55b4f65145a26452ca0c8",
+   "hash": "c18f1cc341b1fff83f2660cb178c80ecf95a2b24308c365110fca1615f6edc3c",
    "status": "aktualisiert",
    "titel": "# LAUF-REGISTER — jeder Befehl, der etwas zum Laufen gebracht hat",
-   "updates": 72,
+   "updates": 74,
    "zeile": 1
   }
  },
