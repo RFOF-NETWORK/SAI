@@ -10,10 +10,10 @@
   },
   "s-171fad6278fc": {
    "ebene": 2,
-   "hash": "8024b316fd1748e5db0dde620a030d5c0ed2402902219e7abd6f18606a37df34",
+   "hash": "188ea1440150fc99e1e763a8f4b644e7782565422943faa7af2675d6c2aed9e0",
    "status": "aktualisiert",
    "titel": "## 👑 SAI 0 & SAI 10 — Souveränitäts-Matrix (wer was wo, schon jetzt)",
-   "updates": 85,
+   "updates": 87,
    "zeile": 443
   },
   "s-2db4eb34d560": {
@@ -709,6 +709,14 @@
    "updates": 0,
    "zeile": 706
   },
+  "s-5d137bb2f14c": {
+   "ebene": 2,
+   "hash": "0616b13f2bb1d52697e1c99968f1bd582b4a9b2385ef3bfc43495df7a56cc30f",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-27T13:21:09Z — Zyklus 156",
+   "updates": 0,
+   "zeile": 753
+  },
   "s-5f654bf3118f": {
    "ebene": 2,
    "hash": "35c3961dcec30b03fa22246f19441fd12c0b2644e012c5b9403c65b46291b593",
@@ -868,6 +876,14 @@
    "titel": "## BAUTAG 2026-12-19T17:08:23Z — Zyklus 87",
    "updates": 0,
    "zeile": 431
+  },
+  "s-7e92c746cbf4": {
+   "ebene": 2,
+   "hash": "0d7d3700a7d9a02434a106aa6e3d3ddc38cf3c038a37e397d2350e533f807024",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-27T13:21:10Z — Multi-CLI-Deploy",
+   "updates": 0,
+   "zeile": 758
   },
   "s-7f2551c52674": {
    "ebene": 2,
@@ -1196,6 +1212,14 @@
    "titel": "## BAUTAG 2026-12-24T06:08:38Z — Multi-CLI-Deploy",
    "updates": 0,
    "zeile": 618
+  },
+  "s-c83494cffdb4": {
+   "ebene": 2,
+   "hash": "45018fa6e55bf3404877e3faf7ddcb85e4e6752c19664553da81314f83b1f369",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-27T13:21:10Z — Zyklus 158",
+   "updates": 0,
+   "zeile": 762
   },
   "s-c83ded97cb01": {
    "ebene": 2,
@@ -2142,10 +2166,10 @@
  "lauf_register.md": {
   "s-7946aa54bbf2": {
    "ebene": 1,
-   "hash": "9446231aeed1924d095923ebcdb75cf3c3cb088d83a115619c21c8c6d877b014",
+   "hash": "d2f1984e6a6f5029f8e46ef7d4919375235a84c69bb1f64bc0d30d9d5348a973",
    "status": "aktualisiert",
    "titel": "# LAUF-REGISTER — jeder Befehl, der etwas zum Laufen gebracht hat",
-   "updates": 80,
+   "updates": 82,
    "zeile": 1
   }
  },
