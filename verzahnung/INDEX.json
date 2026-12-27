@@ -10,10 +10,10 @@
   },
   "s-171fad6278fc": {
    "ebene": 2,
-   "hash": "e3d1e95883d483c73ce5ae666298b4c50078cf618a559e9e83ddd666d427093f",
+   "hash": "8024b316fd1748e5db0dde620a030d5c0ed2402902219e7abd6f18606a37df34",
    "status": "aktualisiert",
    "titel": "## 👑 SAI 0 & SAI 10 — Souveränitäts-Matrix (wer was wo, schon jetzt)",
-   "updates": 83,
+   "updates": 85,
    "zeile": 443
   },
   "s-2db4eb34d560": {
@@ -573,6 +573,14 @@
    "updates": 0,
    "zeile": 268
   },
+  "s-4871a58bf924": {
+   "ebene": 2,
+   "hash": "c0f655e10574dbf5f31c233a489d9cb58f1a9bfaf3aa209420c12424db2ae1af",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-27T05:48:25Z — Zyklus 153",
+   "updates": 0,
+   "zeile": 739
+  },
   "s-4a1e7d861284": {
    "ebene": 2,
    "hash": "b69a7661b358d1c0a36381a4eef2712f7ee64aa32b8964422dbfcec01ce3bc3b",
@@ -941,6 +949,14 @@
    "updates": 0,
    "zeile": 160
   },
+  "s-8c9118fc1f40": {
+   "ebene": 2,
+   "hash": "9746efb87b70a80aaa9b6bcdc8ce063a3cbcee19e334e7cf2c294bc5708478fe",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-27T05:48:25Z — Multi-CLI-Deploy",
+   "updates": 0,
+   "zeile": 744
+  },
   "s-8ce6a9275e25": {
    "ebene": 2,
    "hash": "8a197d44b8308f4cb9523e375990325a2f18d5f5b698b0dd702b90e42adee8c5",
@@ -1012,6 +1028,14 @@
    "titel": "## BAUTAG 2026-12-12T15:48:12Z — Zyklus 57",
    "updates": 0,
    "zeile": 291
+  },
+  "s-91e4fb128307": {
+   "ebene": 2,
+   "hash": "a69ead5ed669cb8ea1bbb7c0cb4bd575a931bd8c26ff397e7643440c8ae3c05b",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2026-12-27T05:48:25Z — Zyklus 155",
+   "updates": 0,
+   "zeile": 748
   },
   "s-91ee97b340fe": {
    "ebene": 2,
@@ -2118,10 +2142,10 @@
  "lauf_register.md": {
   "s-7946aa54bbf2": {
    "ebene": 1,
-   "hash": "d3efe6f6fb86b55eeda1595eb2805c92b86ef2c5b4cb491f5fbf8dfbe3145bf0",
+   "hash": "9446231aeed1924d095923ebcdb75cf3c3cb088d83a115619c21c8c6d877b014",
    "status": "aktualisiert",
    "titel": "# LAUF-REGISTER — jeder Befehl, der etwas zum Laufen gebracht hat",
-   "updates": 78,
+   "updates": 80,
    "zeile": 1
   }
  },
