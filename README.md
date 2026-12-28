@@ -449,16 +449,16 @@ LIVE-Matrix beider Ebenen — SAI 0 (Root, C1–C9, Coins SAI 0–8) und SAI 10 
 | SAI 0 | C1 | SAI 0 | 28 | 29u | LP(SAI 0/USDT) · LP(SAI 0/GRAM) | LÄUFT |
 | SAI 0 | C2 | SAI 1 | 35 | 36u | LP(SAI 1/USDT) · LP(SAI 1/GRAM) | LÄUFT |
 | SAI 0 | C3 | SAI 2 | 27 | 28u | LP(SAI 2/USDT) · LP(SAI 2/GRAM) | LÄUFT |
-| SAI 0 | C4 | SAI 3 | 141 | 142u | LP(SAI 3/USDT) · LP(SAI 3/GRAM) | LÄUFT |
+| SAI 0 | C4 | SAI 3 | 143 | 144u | LP(SAI 3/USDT) · LP(SAI 3/GRAM) | LÄUFT |
 | SAI 0 | C5 | SAI 4 | 22 | 23u | LP(SAI 4/USDT) · LP(SAI 4/GRAM) | LÄUFT |
-| SAI 0 | C6 | SAI 5 | 133 | 134u | LP(SAI 5/USDT) · LP(SAI 5/GRAM) | LÄUFT |
-| SAI 0 | C7 | SAI 6 | 125 | 126u | LP(SAI 6/USDT) · LP(SAI 6/GRAM) | LÄUFT |
-| SAI 0 | C8 | SAI 7 | 70 | 71u | LP(SAI 7/USDT) · LP(SAI 7/GRAM) | LÄUFT |
-| SAI 0 | C9 | SAI 8 | 94 | 95u | LP(SAI 8/USDT) · LP(SAI 8/GRAM) | LÄUFT |
+| SAI 0 | C6 | SAI 5 | 135 | 136u | LP(SAI 5/USDT) · LP(SAI 5/GRAM) | LÄUFT |
+| SAI 0 | C7 | SAI 6 | 127 | 128u | LP(SAI 6/USDT) · LP(SAI 6/GRAM) | LÄUFT |
+| SAI 0 | C8 | SAI 7 | 71 | 72u | LP(SAI 7/USDT) · LP(SAI 7/GRAM) | LÄUFT |
+| SAI 0 | C9 | SAI 8 | 95 | 96u | LP(SAI 8/USDT) · LP(SAI 8/GRAM) | LÄUFT |
 | SAI 10 | TON ⟷ GitHub | — | Bridge Genesis (0 Vorgänge) | Abbildung der Locks | — | VERSCHRÄNKT DUAL |
 
-**GESAMT (SAI 0–8): 675 Blöcke · 171u · USDT 1,71e-42 · EUR 1,57e-42** · SAI 9 und SAI 10 werden **nicht** gepaart.
-**Zuletzt verankert:** 2026-12-28T06:39:59Z (UTC) · echte Block-Zeit aus C1–C9 · nur `sai historie` schreibt sie neu
+**GESAMT (SAI 0–8): 683 Blöcke · 173u · USDT 1,73e-42 · EUR 1,59e-42** · SAI 9 und SAI 10 werden **nicht** gepaart.
+**Zuletzt verankert:** 2026-12-28T22:30:06Z (UTC) · echte Block-Zeit aus C1–C9 · nur `sai historie` schreibt sie neu
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -487,14 +487,14 @@ LIVE-Matrix beider Ebenen — SAI 0 (Root, C1–C9, Coins SAI 0–8) und SAI 10 
   C1 SAI 0 │████████████████████████████ 28
   C2 SAI 1 │███████████████████████████████████ 35
   C3 SAI 2 │███████████████████████████ 27
-  C4 SAI 3 │█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████ 141
+  C4 SAI 3 │███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████ 143
   C5 SAI 4 │██████████████████████ 22
-  C6 SAI 5 │█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████ 133
-  C7 SAI 6 │█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████ 125
-  C8 SAI 7 │██████████████████████████████████████████████████████████████████████ 70
-  C9 SAI 8 │██████████████████████████████████████████████████████████████████████████████████████████████ 94
+  C6 SAI 5 │███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████ 135
+  C7 SAI 6 │███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████ 127
+  C8 SAI 7 │███████████████████████████████████████████████████████████████████████ 71
+  C9 SAI 8 │███████████████████████████████████████████████████████████████████████████████████████████████ 95
            └──────────────────────────────
-            9 Genesis (1u) + 666 Änderungs-/Neu-Blöcke = 675
+            9 Genesis (1u) + 674 Änderungs-/Neu-Blöcke = 683
 ```
 
 **Wer ist schon souverän — und womit genau:**
