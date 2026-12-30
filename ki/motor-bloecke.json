@@ -2449,5 +2449,62 @@
     "status": "OK",
     "vorher_hash": "0d5a484a7a8c8f7e3bb85efadd75cf9e646c91684f2b26bd63d0fcddf33ec201",
     "hash": "a4fc5c4b8dfae2a6a58100de34bb37c051282e52774db3d4da31e4a7074d9b12"
+  },
+  {
+    "t": 44,
+    "lauf_id": "github:52824647741",
+    "reward": {
+      "basis": 9,
+      "exponent": 44
+    },
+    "menge_u": {
+      "basis": 9,
+      "exponent": 990
+    },
+    "clis": [
+      {
+        "name": "tonne",
+        "sha256": "94db2c8a75ac1d05992b8536961db0b4af86cc60815eb186f9014b53dd5915e5",
+        "status": "OK"
+      },
+      {
+        "name": "ueber",
+        "sha256": "0b735da90dcf96dae8ae045ccd7815e298f56c70728e5d1f9a87a9e51ed6cfc3",
+        "status": "OK"
+      },
+      {
+        "name": "crossover_t_star",
+        "sha256": "7486c40a6a37f530716443a843b330fe6a0512dacfc8eedf574c369e715bd520",
+        "status": "OK"
+      },
+      {
+        "name": "dualer_motor",
+        "sha256": "e2be0ceb7b1cc2ad7e9592e09417426bc7d1ac6fee97bd66f4576dc3dcd40a5f",
+        "status": "OK"
+      },
+      {
+        "name": "genesis_9_chains",
+        "sha256": "1ef4ef202da43a45a0254d3db4860aea2febd7e9dc3c7e669f7b9f0b243584db",
+        "status": "OK"
+      },
+      {
+        "name": "heilung_ci_cd",
+        "sha256": "f4b80459414e08bd0d0abba210bfe0a371a6f0ac3fc92711f2702cb91e7f1c1f",
+        "status": "OK"
+      },
+      {
+        "name": "kern",
+        "sha256": "75a07670e998a75a5817d552d59feed86c1e442bcc3986a9150ee74362fbc323",
+        "status": "OK"
+      },
+      {
+        "name": "ki_system",
+        "sha256": "a626a8fe357717176149467ca4f3472cecda5fd11961cfdddf0701775b174057",
+        "status": "OK"
+      }
+    ],
+    "status": "OK",
+    "vorher_hash": "a4fc5c4b8dfae2a6a58100de34bb37c051282e52774db3d4da31e4a7074d9b12",
+    "hash": "41d028d23709412a88cc8f1e7aa1d45c3464b6a37a18fe2e96ba1e2310170988"
   }
 ]
