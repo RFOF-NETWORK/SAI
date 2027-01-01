@@ -7,7 +7,8 @@
              /api/rewards · /api/rewards/pow · /api/rewards/pos ·
              /api/crossover · /api/ki · /api/ki/rate · /api/ki/acceleration ·
              /api/charts · /api/charts/single|pairs|lp · /api/genesis · /api/tonne ·
-             /api/user · POST /api/user/mode
+             /api/user · POST /api/user/mode · /api/tonconnect ·
+             POST /api/tonconnect/proof (ton_proof offline prüfen)
   Unbekannte Pfade → 404. Bounded Body (max. 4096 Bytes).
 """
 
@@ -126,7 +127,7 @@ def ki_daten() -> dict[str, object]:
 
 
 class SaiApiHandler(BaseHTTPRequestHandler):
-    """Nur Loopback. GET-Endpoints + POST /api/user/mode."""
+    """Nur Loopback. GET-Endpoints + POST /api/user/mode + POST /api/tonconnect/proof."""
 
     server_version = "SAI/1"
 
@@ -187,6 +188,14 @@ class SaiApiHandler(BaseHTTPRequestHandler):
             self._senden(200, [{"chain": k, "genesis": "1u"} for k in range(1, 10)])
         elif teile == ["api", "tonne"]:
             self._senden(200, {"tonne": str(TONNE), "regel": "9u = 1 Tonne = 1 Genesis-Ganzes", "u": str(U)})
+        elif teile == ["api", "tonconnect"]:
+            self._senden(200, {
+                "endpoint": "POST /api/tonconnect/proof",
+                "beschreibung": "ton_proof nach dem TonConnect-Protokoll offline prüfen (sai/core/ton_proof.py)",
+                "koerper": {"proof": "{timestamp, domain, signature, payload}", "publicKey": "hex",
+                            "address": "verbundene Adresse", "erwarteteAdresse": "optional",
+                            "erwarteteDomain": "optional"},
+            })
         elif teile == ["api", "user"]:
             self._senden(200, {"modus": getattr(self.server, "user_modus", USER_MODI[0]), "modi": USER_MODI})
         else:
@@ -208,6 +217,22 @@ class SaiApiHandler(BaseHTTPRequestHandler):
                 return
             self.server.user_modus = modus
             self._senden(200, {"modus": modus, "ok": True})
+        elif teile == ["api", "tonconnect", "proof"]:
+            laenge = min(int(self.headers.get("Content-Length", "0") or 0), 4096)
+            try:
+                anfrage = json.loads(self.rfile.read(laenge) or b"{}")
+            except json.JSONDecodeError:
+                self._senden(400, {"fehler": "ungültiges JSON"})
+                return
+            from sai.core import ton_proof as tp
+            ergebnis = tp.proof_pruefen(
+                anfrage.get("proof", {}),
+                str(anfrage.get("publicKey", "")),
+                wallet_adresse=str(anfrage.get("address", "")),
+                erwartete_adresse=str(anfrage.get("erwarteteAdresse", "")),
+                erwartete_domain=str(anfrage.get("erwarteteDomain", "")),
+            )
+            self._senden(200, ergebnis)
         elif len(teile) == 5 and teile[:2] == ["api", "coins"] and teile[2].isdigit() and teile[3] == "lock" and teile[4] == "unite":
             self._senden(200, lock_unite(int(teile[2])))
         elif len(teile) == 4 and teile[:2] == ["api", "coins"] and teile[2].isdigit() and teile[3] == "rent":

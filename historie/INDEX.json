@@ -4,7 +4,7 @@
   "github"
  ],
  "ordner": {
-  ".": "cc7159bf9dbe77c810eb043adcc7106d12ab3b9cc7812106c7aef04d67b17b29",
+  ".": "bb7b360b13f5978bac99a3eee5c4ee36229f6ec7a9c152d620132f0a74fbfcd7",
   ".github": "8690dfed614e185ca05cdd6f84a341e424c9e652f3a144dee763643d713aa4ba",
   "bridge": "09e143e2082912d4823bb1d91cb9ac65066a0df438369eca7f39e5589bb8869e",
   "cli": "115fe94bd420f107717f6a7f5a3951244324e3cc1e895a17c7a42cf58a1c2124",
@@ -14,18 +14,18 @@
   "gesendet": "917fd5c4cd5e596b0352f5e6356569347b0230b3fa11cd89ba67106b0741f983",
   "ki": "5cab8790c8875111d612a9457b0cb327d29593fdc1f70badf0663745d7524bec",
   "ordner": "9fbed3dfe5694b9dc607245692c3b9d4f05b8f9449b568c1ddaafe89d10a4516",
-  "sai": "dbc638003a2531a89a90816b20040bd6d8e0c7b574079f1c5d1bb268cd5c97d5",
-  "tests": "08b07f3c8e65693bd62638ca5c60f9b79efeab72b9cde9c408c86c3d584f105f",
+  "sai": "229460f437acf057ef07a71a9246ca28f4afa0b20642a34ee43e8400596cd89a",
+  "tests": "60dc30111c7dc6b1bf18361689e7513030bcf53fff9f9041a7b12a419246bf06",
   "vendor": "f9611df28d54fb4c7f8356b8144b2a12664092289b93de95c4c6b59a1bf846d6",
-  "verzahnung": "d6638d0427e3370461fda3335cdf723b9fd830015e206cd48b05807e1a92de11",
+  "verzahnung": "eb54f17a02ca2ca7facc28bf514e7d08f8e49c2bff7d15edb3d98fd7b850e3b0",
   "fullstack/backend": "06a56af3c369667b1d019ce51dc1117759498a9c155f27ba50956dd1d5920b7d",
   "fullstack/frontend": "f90a285d8316ab04530ccc04e8f37aa6406f468220a9bf9ee0384e1df2e34531",
-  "sai/adapters": "749369238d5f787eec11260968946d89b0d3f8b241975806b3c41ff7309244c5",
-  "sai/core": "1dfdede91f66f4e5b482feaaa2c5bb45ab7c8d6a9e19e7fe716f5f4135891aa2",
-  "sai/tests": "689e3228967e99727347118b24beff7ea604292b0b08c6643d10e873f624d7b0",
-  "sai/core/kombi": "de4d730c7bcb3ea6118804723b02266aca1685653d88ca8a29ca91a4349678cc",
+  "contracts/tests": "9c5f3d505c722f3a2b31f7ccaf243c9656126df715ae14552586508511f97113",
   ".github/workflows": "320ddaebc774db56aa56b3553e5855a7ca4ed1183620e90d763499883042ebdb",
-  "contracts/tests": "9c5f3d505c722f3a2b31f7ccaf243c9656126df715ae14552586508511f97113"
+  "sai/adapters": "749369238d5f787eec11260968946d89b0d3f8b241975806b3c41ff7309244c5",
+  "sai/core": "50dc23efebe630bf3908c20abb2dbe334a6c2f7f094444eda3be4cbb74b27c30",
+  "sai/tests": "689e3228967e99727347118b24beff7ea604292b0b08c6643d10e873f624d7b0",
+  "sai/core/kombi": "de4d730c7bcb3ea6118804723b02266aca1685653d88ca8a29ca91a4349678cc"
  },
  "ketten": {
   "C1": {
@@ -35,8 +35,8 @@
   },
   "C2": {
    "coin": "SAI 1",
-   "bloecke": 35,
-   "spitze": "d5d64df3b98db4c94e90402c70c4e0cd0f50ecfaf1bc0677f75a53a95d5386ee"
+   "bloecke": 37,
+   "spitze": "331ec833c3dbd2f5bfd74e4bb9d00dc552a2819a889b7e95686be1bd79727157"
   },
   "C3": {
    "coin": "SAI 2",
@@ -45,33 +45,33 @@
   },
   "C4": {
    "coin": "SAI 3",
-   "bloecke": 158,
-   "spitze": "b72585bd36d9dcc1bc3d5ff4bfc015fde13715514cba8cd55f3beeb7bda7d903"
+   "bloecke": 163,
+   "spitze": "d33d27be6247204a2e47ee02b16c806672eb038d46d421d8ec5e569e43d9e980"
   },
   "C5": {
    "coin": "SAI 4",
-   "bloecke": 22,
-   "spitze": "c08784505a6ee98928390c51bb5113a4073c2fb6808b12dff7f15bb296aca623"
+   "bloecke": 23,
+   "spitze": "eae5e12a47b8421934f89ae353bd9b695837cd3dea9195ee8c6fd08f839fb4ce"
   },
   "C6": {
    "coin": "SAI 5",
-   "bloecke": 150,
-   "spitze": "ebfb34c78cff9bb884ba0c94ece3c6f1face72148103e0403876c4a1a0118508"
+   "bloecke": 151,
+   "spitze": "5b79f14ed411728a1041390c74455a127e204d02de19421c9cb1c1584c892a86"
   },
   "C7": {
    "coin": "SAI 6",
-   "bloecke": 142,
-   "spitze": "d84903bf4c2faed2daa4a573f7adb245143aa233ab0710f56797d6c7c888852a"
+   "bloecke": 145,
+   "spitze": "bb128b10ab64a6fd7161638112b55406ac2acb3038666c5a447e3a6a7f96eb87"
   },
   "C8": {
    "coin": "SAI 7",
-   "bloecke": 78,
-   "spitze": "0a905293b7d9ccf7647f4cf3ead5e31f1a66de6cba63cbe254699e86c8b367b2"
+   "bloecke": 79,
+   "spitze": "dae1cfd7b576d396338658e061773f7075c63deaf3bafca3f14d4007b5b5e678"
   },
   "C9": {
    "coin": "SAI 8",
-   "bloecke": 103,
-   "spitze": "20898c7187b5ce99a85aff9ffb6e04e71f2f1478473a2992ce267504cdf7a573"
+   "bloecke": 105,
+   "spitze": "5f9ac3596c3297dc4f1a9d35b1d84214a70af243add747d06e677c9c7eb9bad1"
   }
  }
 }

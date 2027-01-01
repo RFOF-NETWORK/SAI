@@ -213,6 +213,67 @@ class ApiServerTest(unittest.TestCase):
             self._post("/api/user/mode", {"modus": "HACKER"})
         self.assertEqual(cm.exception.code, 400)
 
+    def test_tonconnect_info(self):
+        code, daten = self._get("/api/tonconnect")
+        self.assertEqual(code, 200)
+        self.assertIn("POST /api/tonconnect/proof", daten["endpoint"])
+
+    def test_tonconnect_proof_gueltig(self):
+        import base64
+        import os
+        import time
+        from sai.core import ed25519
+        from sai.core import ton_proof
+        seed = os.urandom(32)
+        pub = ed25519.publikumsschluessel(seed)
+        ts = int(time.time())
+        nachricht = ton_proof.nachricht_bauen(ts, "sai-portal.ton", "api-test")
+        code, daten = self._post("/api/tonconnect/proof", {
+            "proof": {
+                "timestamp": str(ts),
+                "domain": {"value": "sai-portal.ton"},
+                "signature": base64.b64encode(ed25519.sign(seed, nachricht)).decode(),
+                "payload": "api-test",
+            },
+            "publicKey": pub.hex(),
+            "address": "",
+            "erwarteteDomain": "sai-portal.ton",
+        })
+        self.assertEqual(code, 200)
+        self.assertTrue(daten["ok"], daten["grund"])
+
+    def test_tonconnect_proof_gefaelscht(self):
+        import base64
+        import os
+        import time
+        from sai.core import ed25519
+        from sai.core import ton_proof
+        seed = os.urandom(32)
+        pub = ed25519.publikumsschluessel(seed)
+        ts = int(time.time())
+        nachricht = ton_proof.nachricht_bauen(ts, "sai-portal.ton", "api-test")
+        code, daten = self._post("/api/tonconnect/proof", {
+            "proof": {
+                "timestamp": str(ts),
+                "domain": {"value": "sai-portal.ton"},
+                "signature": base64.b64encode(ed25519.sign(seed, nachricht)).decode(),
+                "payload": "GEFAELSCHT",
+            },
+            "publicKey": pub.hex(),
+        })
+        self.assertEqual(code, 200)
+        self.assertFalse(daten["ok"])
+
+    def test_tonconnect_proof_ungueltiges_json(self):
+        anfrage = urllib.request.Request(
+            self.thread_url + "/api/tonconnect/proof",
+            data=b"kein json",
+            method="POST",
+        )
+        with self.assertRaises(urllib.error.HTTPError) as cm:
+            urllib.request.urlopen(anfrage, timeout=5)
+        self.assertEqual(cm.exception.code, 400)
+
     def test_unbekannter_pfad_404(self):
         with self.assertRaises(urllib.error.HTTPError) as cm:
             self._get("/api/geheim")

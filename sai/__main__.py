@@ -479,6 +479,29 @@ def cmd_admin(args) -> int:
     return 0
 
 
+def cmd_tonconnect(args) -> int:
+    """ton_proof-Datei (JSON aus dem Connect-Ergebnis) offline prüfen."""
+    import json as _json
+    from sai.core import ton_proof as tp
+    if not args.proof_pruefe:
+        print("Nichts getan — nutze --proof-pruefe DATEI (JSON: proof, publicKey, address)")
+        return 0
+    try:
+        daten = _json.loads(Path(args.proof_pruefe).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as fehler:
+        print(f"Proof-Datei unlesbar: {fehler}")
+        return 1
+    ergebnis = tp.proof_pruefen(
+        daten.get("proof", {}),
+        str(daten.get("publicKey", "")),
+        wallet_adresse=str(daten.get("address", "")),
+        erwartete_adresse=str(daten.get("erwarteteAdresse", "")),
+        erwartete_domain=str(daten.get("erwarteteDomain", "")),
+    )
+    print(_json.dumps(ergebnis, ensure_ascii=False, sort_keys=True))
+    return 0 if ergebnis["ok"] else 1
+
+
 def cmd_wallet(args) -> int:
     from sai.core import ki_wallet
     print("KI-Wallet — SAI signiert SELBST, ohne Dritte (ed25519, RFC 8032, pure Python)")
@@ -698,6 +721,9 @@ def main(argv=None) -> int:
     p_adm.add_argument("--schluessel", default="", help="Veraltete Option, nicht als Nachweis verwendbar")
     p_adm.add_argument("--token", default="", help="Veraltete Option, wird nicht akzeptiert")
     p_adm.set_defaults(func=cmd_admin)
+    p_tc = unter.add_parser("tonconnect", help="ton_proof nach dem TonConnect-Protokoll offline prüfen (echter Wallet-Besitznachweis)")
+    p_tc.add_argument("--proof-pruefe", metavar="DATEI", help="JSON-Datei: {proof, publicKey, address, erwarteteAdresse?, erwarteteDomain?}")
+    p_tc.set_defaults(func=cmd_tonconnect)
     p_wallet = unter.add_parser("wallet", help="KI-Wallet: SAI signiert SELBST (ed25519, pure Python, keine Dritte) + 2-von-2-Multisig Admin⟷KI")
     p_wallet.add_argument("--text", default="Website setzen: https://rfof-network.github.io/SAI/", help="Zu signierendes Payload")
     p_wallet.add_argument("--seed", default="", help="32-Byte-Seed als Hex (ohne: Demo-Seed, nur zur Laufzeit)")

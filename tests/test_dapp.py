@@ -81,6 +81,18 @@ class ConnectGateTest(unittest.TestCase):
         self.assertNotIn('id="admPruefen"', self.html)
         self.assertNotIn("lokal freigeschaltet", self.skript)
 
+    def test_verbindung_fordert_ton_proof_an(self):
+        self.assertIn("setConnectRequestParameters", self.skript)
+        self.assertIn("{ tonProof: \"sai-portal-\"", self.skript)
+
+    def test_ton_proof_export_fuer_cli_pruefer(self):
+        self.assertIn('id="proofKnopf"', self.html)
+        self.assertIn("function proofDatenErzeugen()", self.skript)
+        self.assertIn("sai tonconnect --proof-pruefe sai_ton_proof.json", self.skript)
+        for schluessel in ("proof:", "publicKey:", "address:", "erwarteteDomain:"):
+            self.assertIn(schluessel, self.skript)
+        self.assertIn("keinen ton_proof", self.skript)
+
     def test_admin_rollen_getrennt(self):
         self.assertIn('rolle: "admin"', self.skript)
         self.assertIn('rolle: "ki"', self.skript)
