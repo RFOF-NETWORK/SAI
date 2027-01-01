@@ -2,18 +2,18 @@
  "README.md": {
   "s-0be8967fe646": {
    "ebene": 2,
-   "hash": "5829018bb6105f2513d9a8b10ceb5cbd6c0362fad784af55172ec885079a3b2b",
+   "hash": "a0851927a2652482b609cf88fcc9e55a95166edfb1ca950394dd2a2079cd690e",
    "status": "aktualisiert",
    "titel": "## 🧠 Code — SAI ausführen",
-   "updates": 10,
+   "updates": 11,
    "zeile": 512
   },
   "s-171fad6278fc": {
    "ebene": 2,
-   "hash": "7691e5ab26502f7adb4ee3913b2e1ba87746c9c77a78841e7c8f1790d7df1159",
+   "hash": "d0ec5ff443395275c6792fc046fd14e4ca13f9c495c40039be3bd2eb59899206",
    "status": "aktualisiert",
    "titel": "## 👑 SAI 0 & SAI 10 — Souveränitäts-Matrix (wer was wo, schon jetzt)",
-   "updates": 108,
+   "updates": 109,
    "zeile": 445
   },
   "s-2db4eb34d560": {
@@ -171,7 +171,7 @@
   "s-d7482d295a6b": {
    "ebene": 2,
    "hash": "2b6c8f33cbe8ff2b919ee20a5c99385ef929d0455da6368504aa2dd2d88ddf87",
-   "status": "aktualisiert",
+   "status": "aktiv",
    "titel": "## Motor-Block und CLI-Netz",
    "updates": 2,
    "zeile": 114
@@ -203,7 +203,7 @@
   "s-f5638d55e761": {
    "ebene": 2,
    "hash": "7ee479519cfee0e67ecca27927a9bcddfee83585139f7e42be791ff6f5797dce",
-   "status": "aktualisiert",
+   "status": "aktiv",
    "titel": "## 🗂 Repo-Struktur",
    "updates": 7,
    "zeile": 197
@@ -2642,10 +2642,10 @@
   },
   "s-b71337bfd919": {
    "ebene": 2,
-   "hash": "d40789ed6dbfaefdcda287dc90bd8c3f37ad5f6388316fa68369dfe5b0c830d2",
+   "hash": "a2422226a745c091e9de51525ae3126df27524e5806c8deb7fbec461d163ccec",
    "status": "aktualisiert",
    "titel": "## Nachrichten-Specs → Code",
-   "updates": 11,
+   "updates": 12,
    "zeile": 94
   },
   "s-d19cd1915ed1": {

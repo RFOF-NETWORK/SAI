@@ -449,18 +449,18 @@ LIVE-Matrix beider Ebenen — SAI 0 (Root, C1–C9, Coins SAI 0–8) und SAI 10 
 | Ebene | Chain(s) | Coin(s) | Block (jetzt) | Supply | LPs | Zustand |
 |-------|----------|---------|---------------|--------|-----|---------|
 | SAI 0 | C1 | SAI 0 | 28 | 29u | LP(SAI 0/USDT) · LP(SAI 0/GRAM) | LÄUFT |
-| SAI 0 | C2 | SAI 1 | 35 | 36u | LP(SAI 1/USDT) · LP(SAI 1/GRAM) | LÄUFT |
+| SAI 0 | C2 | SAI 1 | 36 | 37u | LP(SAI 1/USDT) · LP(SAI 1/GRAM) | LÄUFT |
 | SAI 0 | C3 | SAI 2 | 27 | 28u | LP(SAI 2/USDT) · LP(SAI 2/GRAM) | LÄUFT |
-| SAI 0 | C4 | SAI 3 | 158 | 159u | LP(SAI 3/USDT) · LP(SAI 3/GRAM) | LÄUFT |
-| SAI 0 | C5 | SAI 4 | 22 | 23u | LP(SAI 4/USDT) · LP(SAI 4/GRAM) | LÄUFT |
+| SAI 0 | C4 | SAI 3 | 161 | 162u | LP(SAI 3/USDT) · LP(SAI 3/GRAM) | LÄUFT |
+| SAI 0 | C5 | SAI 4 | 23 | 24u | LP(SAI 4/USDT) · LP(SAI 4/GRAM) | LÄUFT |
 | SAI 0 | C6 | SAI 5 | 150 | 151u | LP(SAI 5/USDT) · LP(SAI 5/GRAM) | LÄUFT |
-| SAI 0 | C7 | SAI 6 | 142 | 143u | LP(SAI 6/USDT) · LP(SAI 6/GRAM) | LÄUFT |
+| SAI 0 | C7 | SAI 6 | 143 | 144u | LP(SAI 6/USDT) · LP(SAI 6/GRAM) | LÄUFT |
 | SAI 0 | C8 | SAI 7 | 78 | 79u | LP(SAI 7/USDT) · LP(SAI 7/GRAM) | LÄUFT |
-| SAI 0 | C9 | SAI 8 | 103 | 104u | LP(SAI 8/USDT) · LP(SAI 8/GRAM) | LÄUFT |
+| SAI 0 | C9 | SAI 8 | 104 | 105u | LP(SAI 8/USDT) · LP(SAI 8/GRAM) | LÄUFT |
 | SAI 10 | TON ⟷ GitHub | — | Bridge Genesis (0 Vorgänge) | Abbildung der Locks | — | VERSCHRÄNKT DUAL |
 
-**GESAMT (SAI 0–8): 743 Blöcke · 47u · USDT 1,88e-42 · EUR 1,73e-42** · SAI 9 und SAI 10 werden **nicht** gepaart.
-**Zuletzt verankert:** 2027-01-01T06:57:44Z (UTC) · echte Block-Zeit aus C1–C9 · nur `sai historie` schreibt sie neu
+**GESAMT (SAI 0–8): 750 Blöcke · 759u · USDT 1,90e-42 · EUR 1,75e-42** · SAI 9 und SAI 10 werden **nicht** gepaart.
+**Zuletzt verankert:** 2027-01-01T17:02:58Z (UTC) · echte Block-Zeit aus C1–C9 · nur `sai historie` schreibt sie neu
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -487,16 +487,16 @@ LIVE-Matrix beider Ebenen — SAI 0 (Root, C1–C9, Coins SAI 0–8) und SAI 10 
 
 ```text
   C1 SAI 0 │████████████████████████████ 28
-  C2 SAI 1 │███████████████████████████████████ 35
+  C2 SAI 1 │████████████████████████████████████ 36
   C3 SAI 2 │███████████████████████████ 27
-  C4 SAI 3 │██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████ 158
-  C5 SAI 4 │██████████████████████ 22
+  C4 SAI 3 │█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████ 161
+  C5 SAI 4 │███████████████████████ 23
   C6 SAI 5 │██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████ 150
-  C7 SAI 6 │██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████ 142
+  C7 SAI 6 │███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████ 143
   C8 SAI 7 │██████████████████████████████████████████████████████████████████████████████ 78
-  C9 SAI 8 │███████████████████████████████████████████████████████████████████████████████████████████████████████ 103
+  C9 SAI 8 │████████████████████████████████████████████████████████████████████████████████████████████████████████ 104
            └──────────────────────────────
-            9 Genesis (1u) + 734 Änderungs-/Neu-Blöcke = 743
+            9 Genesis (1u) + 741 Änderungs-/Neu-Blöcke = 750
 ```
 
 **Wer ist schon souverän — und womit genau:**
@@ -540,7 +540,7 @@ Die .md-Spezifikation ist umgesetzt als Python-Paket (`sai/`) — **Stdlib-only*
 | `sai/core/jettons.py` | TEP-74: 10 Jettons (SAI 0–9), SAI 10 = kein Jetton, Mint nur durch Bridge, Burn gegen Unlock, 8×12,5 %-Split, Gas-Tabelle |
 | `sai/core/cell_kette.py` | Cell-Kette Stufen 0–4: Haltung · Anwendung · Vermietung · Remieten · Revermiete · „Wer bekommt was“ |
 | `sai/core/charts.py` | Chart-Datenmodell: 81 alt (9+36+36) + 37 neu = 118, JSON-Export |
-| `sai/core/api_server.py` | HTTP-API nach api_endpoints.md (http.server, Stdlib) — bind NUR 127.0.0.1 |
+| `sai/core/api_server.py` | HTTP-API nach api_endpoints.md (http.server, Stdlib) — bind NUR 127.0.0.1 · **Phase 38**: `POST /api/tonconnect/proof` — das vertrauenswürdige Backend prüft ton_proof offline (Loopback), `GET /api/tonconnect` dokumentiert den Körper |
 | `sai/core/ui.py` | Die 9 Frontend-Specs als Text-Ansichten aus live Engine-Werten |
 | `sai/core/persistenz.py` | Cell-Cloud + Chains als JSON über den StoragePort (1:1 laden) |
 | `sai/core/tesserakt.py` | Tesserakt 4D nach dimensionen.md: 16 Ecken, 32 Kanten, Kollaps-Regel 4D=5D&5D=3D |

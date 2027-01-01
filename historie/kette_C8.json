@@ -1169,5 +1169,20 @@
    "github": "SAI 10"
   },
   "hash": "0a905293b7d9ccf7647f4cf3ead5e31f1a66de6cba63cbe254699e86c8b367b2"
+ },
+ {
+  "nummer": 78,
+  "zeit": "2027-01-01T18:59:06Z",
+  "datei": "sai/core/api_server.py",
+  "coin": "SAI 7",
+  "art": "aenderung",
+  "vorher": "f25dc020d846682cba3e97ff8633b9bb174ebd8685aa33892c9dac0b12ffbed7",
+  "neu": "ed79f20baa5265448e250b91991a1646cdc18f0d72f0bc4703ecc47e0fe80a1a",
+  "vorher_hash": "0a905293b7d9ccf7647f4cf3ead5e31f1a66de6cba63cbe254699e86c8b367b2",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "dae1cfd7b576d396338658e061773f7075c63deaf3bafca3f14d4007b5b5e678"
  }
 ]

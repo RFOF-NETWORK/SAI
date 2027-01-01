@@ -84,6 +84,7 @@
   <div class="unter">dApp: das System als echte Funktionen, nicht als Text · Eigentümer festcodiert · Admin nur Owner · SAI-Gesetze so oder so — kein Konflikt möglich</div>
   <div class="zeile" id="verbundenZeile" style="margin-top:.6rem; display:none">
     <span class="status">Wallet verbunden: <code id="verbundenAnzeige"></code> <span class="unter">(Identität nicht verifiziert)</span></span>
+    <button id="proofKnopf">ton_proof speichern</button>
     <button id="trennenKnopf">Trennen</button>
   </div>
   <div class="zeile" style="margin-top:.75rem">
@@ -411,6 +412,7 @@ function tonviewerUrl(a) { return "https://tonviewer.com/" + a; }
 
 /* ══════════════ TONCONNECT — Verbindung ist keine Authentifizierung ══════════════ */
 var verbundeneAdresse = null;
+var verbundenesWallet = null;
 var tonConnect = null;
 
 function walletStatus(wallet) {
@@ -418,6 +420,7 @@ function walletStatus(wallet) {
   var adresse = wallet && wallet.account && wallet.account.address;
   if (!adresse || !/^(?:0|-1):[0-9a-f]{64}$/i.test(adresse)) {
     verbundeneAdresse = null;
+    verbundenesWallet = null;
     document.getElementById("gate").style.display = "";
     document.getElementById("app").hidden = true;
     document.getElementById("verbundenZeile").style.display = "none";
@@ -427,6 +430,7 @@ function walletStatus(wallet) {
     return;
   }
   verbundeneAdresse = adresse;
+  verbundenesWallet = wallet;
   document.getElementById("verbundenAnzeige").textContent = adresse;
   document.getElementById("gate").style.display = "none";
   document.getElementById("app").hidden = false;
@@ -435,9 +439,44 @@ function walletStatus(wallet) {
 }
 async function verbinden() {
   try {
+    if (typeof tonConnect.setConnectRequestParameters === "function") {
+      tonConnect.setConnectRequestParameters({ value: { tonProof: "sai-portal-" + new Date().toISOString() } });
+    }
     await tonConnect.openModal();
   } catch (e) {
     document.getElementById("gateStatus").textContent = "TonConnect konnte nicht geöffnet werden: " + e.message;
+  }
+}
+function proofDatenErzeugen() {
+  var w = verbundenesWallet;
+  var proof = w && w.connectItems && w.connectItems.tonProof;
+  if (!proof) { return null; }
+  return {
+    proof: proof,
+    publicKey: w.account && w.account.publicKey ? w.account.publicKey : "",
+    address: verbundeneAdresse,
+    erwarteteDomain: typeof location !== "undefined" && location.hostname ? location.hostname : "",
+  };
+}
+function proofExportieren() {
+  var st = document.getElementById("sichtStatus");
+  var daten = proofDatenErzeugen();
+  if (!daten) {
+    st.textContent = "Diese Verbindung enthält keinen ton_proof (beim Verbinden angefordert; Wallet hat ihn nicht geliefert). Neu verbinden und erneut versuchen.";
+    return;
+  }
+  var json = JSON.stringify(daten, null, 2);
+  try {
+    var blob = new Blob([json], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "sai_ton_proof.json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    st.textContent = "sai_ton_proof.json gespeichert — prüfen mit: sai tonconnect --proof-pruefe sai_ton_proof.json";
+  } catch (e) {
+    st.textContent = "Download fehlgeschlagen: " + e.message;
   }
 }
 async function trennen() {
@@ -756,6 +795,7 @@ document.getElementById("tvScan").addEventListener("click", function () {
 });
 
 document.getElementById("gateVerbinden").addEventListener("click", verbinden);
+document.getElementById("proofKnopf").addEventListener("click", proofExportieren);
 document.getElementById("trennenKnopf").addEventListener("click", trennen);
 if (typeof TON_CONNECT_UI === "undefined") {
   document.getElementById("gateStatus").textContent = "TonConnect konnte nicht geladen werden. Bitte Seite erneut laden.";

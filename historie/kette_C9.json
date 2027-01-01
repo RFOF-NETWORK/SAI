@@ -1559,5 +1559,20 @@
    "github": "SAI 10"
   },
   "hash": "04e765f80e9738abaf96c6911783c58ca92df7a3c8318e8488bcfc338136248e"
+ },
+ {
+  "nummer": 104,
+  "zeit": "2027-01-01T18:59:06Z",
+  "datei": "umsetzung.md",
+  "coin": "SAI 8",
+  "art": "aenderung",
+  "vorher": "88fda6b1e02b3187d2ca88f356c08e385a71e0a1344c09bea22a8cb87427e4ed",
+  "neu": "8385d026fec3ee1bc2f4b1bb29e100ee29e2af8db11bec4ef95720b2789bb947",
+  "vorher_hash": "04e765f80e9738abaf96c6911783c58ca92df7a3c8318e8488bcfc338136248e",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "5f9ac3596c3297dc4f1a9d35b1d84214a70af243add747d06e677c9c7eb9bad1"
  }
 ]

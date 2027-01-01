@@ -16,7 +16,7 @@ const startup = script.slice(script.indexOf('document.getElementById("gateVerbin
 
 function setup(options = {}) {
   const elements = {};
-  for (const id of ["gate", "app", "gateStatus", "gateVerbinden", "trennenKnopf", "verbundenAnzeige", "verbundenZeile", "sichtStatus"]) {
+  for (const id of ["gate", "app", "gateStatus", "gateVerbinden", "proofKnopf", "trennenKnopf", "verbundenAnzeige", "verbundenZeile", "sichtStatus"]) {
     elements[id] = { style: {}, hidden: id === "app", disabled: id === "gateVerbinden", textContent: "",
       addEventListener(event, callback) { this[event] = callback; } };
   }
@@ -31,6 +31,7 @@ function setup(options = {}) {
         ? Promise.reject(new Error("offline")) : Promise.resolve(false);
     }
     onStatusChange(callback) { statusCallback = callback; }
+    setConnectRequestParameters(parameter) { this.proofAnfrage = parameter; }
     async openModal() {
       if (options.modalError) { throw new Error("offline"); }
       opened++;
@@ -93,4 +94,36 @@ test("Fehler beim Wiederherstellen verhindern einen neuen Verbindungsversuch nic
   assert.match(env.elements.gateStatus.textContent, /offline/);
   await env.elements.gateVerbinden.click();
   assert.equal(env.counts().opened, 1);
+});
+
+test("Verbindung fordert einen tonProof an (setConnectRequestParameters)", async () => {
+  const env = setup();
+  await Promise.resolve();
+  await env.elements.gateVerbinden.click();
+  const stub = env.context.tonConnect;
+  assert.ok(stub.proofAnfrage);
+  assert.match(stub.proofAnfrage.value.tonProof, /^sai-portal-/);
+});
+
+test("ton_proof-Export baut die CLI-kompatible Proof-Datei", async () => {
+  const env = setup();
+  await Promise.resolve();
+  const address = "0:" + "b".repeat(64);
+  env.status({
+    account: { address, publicKey: "ab".repeat(32) },
+    connectItems: { tonProof: { timestamp: "1700000000", domain: { value: "sai.ton" }, signature: "AAEC", payload: "sai" } },
+  });
+  const daten = env.context.proofDatenErzeugen();
+  assert.ok(daten);
+  assert.deepEqual(Object.keys(daten).sort(), ["address", "erwarteteDomain", "proof", "publicKey"]);
+  assert.equal(daten.address, address);
+  assert.equal(daten.publicKey, "ab".repeat(32));
+  assert.equal(daten.proof.payload, "sai");
+});
+
+test("Verbindung ohne ton_proof liefert keine Proof-Daten (ehrlich)", async () => {
+  const env = setup();
+  await Promise.resolve();
+  env.status({ account: { address: "0:" + "c".repeat(64) } });
+  assert.equal(env.context.proofDatenErzeugen(), null);
 });

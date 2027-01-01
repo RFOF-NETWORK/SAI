@@ -539,5 +539,20 @@
    "github": "SAI 10"
   },
   "hash": "813d48a5c1c0786e9b4fdaf0dbacb4b4aebe4835b222c5eaf0021c2d7c7a2d9e"
+ },
+ {
+  "nummer": 36,
+  "zeit": "2027-01-01T18:59:06Z",
+  "datei": "tests/test_wallet_ui.js",
+  "coin": "SAI 1",
+  "art": "aenderung",
+  "vorher": "078c87d071515903e41fb97500cd4eb05283bfe65021c75bdf98fb107f6eeff9",
+  "neu": "4b146cabab98072da677f963859ad3bbecfc10b85111b751a157bd5f102e0b84",
+  "vorher_hash": "813d48a5c1c0786e9b4fdaf0dbacb4b4aebe4835b222c5eaf0021c2d7c7a2d9e",
+  "seiten": {
+   "ton": "SAI 10",
+   "github": "SAI 10"
+  },
+  "hash": "331ec833c3dbd2f5bfd74e4bb9d00dc552a2819a889b7e95686be1bd79727157"
  }
 ]
