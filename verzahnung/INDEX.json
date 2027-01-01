@@ -2,19 +2,19 @@
  "README.md": {
   "s-0be8967fe646": {
    "ebene": 2,
-   "hash": "154d3e1193e2ebb06e1ff8ee1003eb0bc66fd2a135403607a8736bc6d18e31ce",
-   "status": "aktiv",
+   "hash": "5829018bb6105f2513d9a8b10ceb5cbd6c0362fad784af55172ec885079a3b2b",
+   "status": "aktualisiert",
    "titel": "## 🧠 Code — SAI ausführen",
-   "updates": 9,
-   "zeile": 510
+   "updates": 10,
+   "zeile": 512
   },
   "s-171fad6278fc": {
    "ebene": 2,
-   "hash": "6af824607305339796fc676dac19d5ce78932b80b29862e53543ae34c68796cb",
+   "hash": "7691e5ab26502f7adb4ee3913b2e1ba87746c9c77a78841e7c8f1790d7df1159",
    "status": "aktualisiert",
    "titel": "## 👑 SAI 0 & SAI 10 — Souveränitäts-Matrix (wer was wo, schon jetzt)",
-   "updates": 107,
-   "zeile": 443
+   "updates": 108,
+   "zeile": 445
   },
   "s-2db4eb34d560": {
    "ebene": 1,
@@ -170,10 +170,10 @@
   },
   "s-d7482d295a6b": {
    "ebene": 2,
-   "hash": "8f988757ec1be2884553369c2a20a9c694d02e9aabebc316f84869dff0a22672",
-   "status": "aktiv",
+   "hash": "2b6c8f33cbe8ff2b919ee20a5c99385ef929d0455da6368504aa2dd2d88ddf87",
+   "status": "aktualisiert",
    "titel": "## Motor-Block und CLI-Netz",
-   "updates": 1,
+   "updates": 2,
    "zeile": 114
   },
   "s-d74e9b818942": {
@@ -202,11 +202,11 @@
   },
   "s-f5638d55e761": {
    "ebene": 2,
-   "hash": "f67e58a6a27f09f1e2a210b8b82fa56c95bc03831a00563c8ab0c9564597216a",
-   "status": "aktiv",
+   "hash": "7ee479519cfee0e67ecca27927a9bcddfee83585139f7e42be791ff6f5797dce",
+   "status": "aktualisiert",
    "titel": "## 🗂 Repo-Struktur",
-   "updates": 6,
-   "zeile": 48
+   "updates": 7,
+   "zeile": 197
   },
   "s-fcd9c743c64c": {
    "ebene": 2,
@@ -2407,7 +2407,7 @@
   "s-7946aa54bbf2": {
    "ebene": 1,
    "hash": "f9d946842cdd8fc4e6e15818a82e090d0a60afa455ec0b6693767c18a4497d37",
-   "status": "aktualisiert",
+   "status": "aktiv",
    "titel": "# LAUF-REGISTER — jeder Befehl, der etwas zum Laufen gebracht hat",
    "updates": 102,
    "zeile": 1
@@ -2642,11 +2642,11 @@
   },
   "s-b71337bfd919": {
    "ebene": 2,
-   "hash": "28f98630ae19a96d3aa67dc8151d56c0b7e0feff31b8b537a679ce97b3da6e3e",
-   "status": "aktiv",
+   "hash": "d40789ed6dbfaefdcda287dc90bd8c3f37ad5f6388316fa68369dfe5b0c830d2",
+   "status": "aktualisiert",
    "titel": "## Nachrichten-Specs → Code",
-   "updates": 10,
-   "zeile": 38
+   "updates": 11,
+   "zeile": 94
   },
   "s-d19cd1915ed1": {
    "ebene": 1,

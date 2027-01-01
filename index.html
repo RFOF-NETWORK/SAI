@@ -73,7 +73,7 @@
       <button id="gateVerbinden" disabled>Wallet verbinden</button>
     </div>
     <div class="status" id="gateStatus" role="status" style="margin-top:.6rem">TonConnect wird geladen …</div>
-    <p class="unter" style="margin-bottom:0">Die Verbindung ist kein verifizierter Identitätsnachweis. Admin-Anmeldung ist deaktiviert, bis ein vertrauenswürdiges Backend ton_proof prüft. Niemals Seed-Phrase oder privaten Schlüssel eingeben.</p>
+    <p class="unter" style="margin-bottom:0">Die Verbindung ist kein verifizierter Identitätsnachweis. Admin-Anmeldung ist deaktiviert — den echten Nachweis (ton_proof) prüft SAI jetzt offline selbst: sai tonconnect --proof-pruefe · Niemals Seed-Phrase oder privaten Schlüssel eingeben.</p>
   </div>
 </div>
 
@@ -336,7 +336,7 @@
     <tr><td>Dauerlauf</td><td>autonom, Cron alle 6 h — du kannst jederzeit parallel bauen; die Sicht-Kette hier bleibt dual: USER ⟷ ADMIN</td></tr>
     <tr><td>Owner-Verwaltung</td><td>nur Ansicht — Änderungen ausschließlich über die hash-anchored Gesetze (gesetz_10_admin)</td></tr>
   </table>
-  <div class="status" id="admStatus" style="margin-top:.5rem">Admin-Anmeldung deaktiviert — kein Besitznachweis verfügbar.</div>
+  <div class="status" id="admStatus" style="margin-top:.5rem">Admin-Anmeldung deaktiviert — ton_proof-Prüfer vorhanden (sai tonconnect --proof-pruefe), Backend-Session auf der statischen Seite nicht verfügbar.</div>
 </section>
 
 <div data-admin-anchor style="display:none"></div>

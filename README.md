@@ -149,7 +149,7 @@ Eine gleichzeitige lokale Ausführung wird durch `ki/.motor-lock` verhindert.
 Bleibt diese Sperre nach einem Prozessabbruch bestehen, darf sie erst entfernt
 werden, wenn sicher kein anderer Motor-Lauf mehr aktiv ist.
 
-![Dateien](https://img.shields.io/badge/Dateien-185-blue)
+![Dateien](https://img.shields.io/badge/Dateien-214-blue)
 ![Umfang](https://img.shields.io/badge/Umfang-~3_MB-informational)
 ![Hash](https://img.shields.io/badge/Git-SHA_256-8A2BE2)
 ![Status](https://img.shields.io/badge/Motor-geschlossen_·_dual_·_parallel_·_fertig-brightgreen)
@@ -337,6 +337,7 @@ werden, wenn sicher kein anderer Motor-Lauf mehr aktiv ist.
 │   │   ├── ed25519.py
 │   │   ├── eigentuemer.py
 │   │   ├── ki_wallet.py
+│   │   ├── ton_proof.py
 │   │   ├── tesserakt.py
 │   │   ├── ui.py
 │   │   ├── vault.py
@@ -363,6 +364,7 @@ werden, wenn sicher kein anderer Motor-Lauf mehr aktiv ist.
 │   ├── test_ready_player_one.py
 │   ├── test_schichten.py
 │   ├── test_seiten.py
+│   ├── test_ton_proof.py
 │   ├── test_tonviewer.py
 │   ├── test_umsetzung.py
 │   └── test_verzahnung.py
@@ -449,16 +451,16 @@ LIVE-Matrix beider Ebenen — SAI 0 (Root, C1–C9, Coins SAI 0–8) und SAI 10 
 | SAI 0 | C1 | SAI 0 | 28 | 29u | LP(SAI 0/USDT) · LP(SAI 0/GRAM) | LÄUFT |
 | SAI 0 | C2 | SAI 1 | 35 | 36u | LP(SAI 1/USDT) · LP(SAI 1/GRAM) | LÄUFT |
 | SAI 0 | C3 | SAI 2 | 27 | 28u | LP(SAI 2/USDT) · LP(SAI 2/GRAM) | LÄUFT |
-| SAI 0 | C4 | SAI 3 | 157 | 158u | LP(SAI 3/USDT) · LP(SAI 3/GRAM) | LÄUFT |
+| SAI 0 | C4 | SAI 3 | 158 | 159u | LP(SAI 3/USDT) · LP(SAI 3/GRAM) | LÄUFT |
 | SAI 0 | C5 | SAI 4 | 22 | 23u | LP(SAI 4/USDT) · LP(SAI 4/GRAM) | LÄUFT |
-| SAI 0 | C6 | SAI 5 | 149 | 150u | LP(SAI 5/USDT) · LP(SAI 5/GRAM) | LÄUFT |
-| SAI 0 | C7 | SAI 6 | 141 | 142u | LP(SAI 6/USDT) · LP(SAI 6/GRAM) | LÄUFT |
+| SAI 0 | C6 | SAI 5 | 150 | 151u | LP(SAI 5/USDT) · LP(SAI 5/GRAM) | LÄUFT |
+| SAI 0 | C7 | SAI 6 | 142 | 143u | LP(SAI 6/USDT) · LP(SAI 6/GRAM) | LÄUFT |
 | SAI 0 | C8 | SAI 7 | 78 | 79u | LP(SAI 7/USDT) · LP(SAI 7/GRAM) | LÄUFT |
-| SAI 0 | C9 | SAI 8 | 102 | 103u | LP(SAI 8/USDT) · LP(SAI 8/GRAM) | LÄUFT |
+| SAI 0 | C9 | SAI 8 | 103 | 104u | LP(SAI 8/USDT) · LP(SAI 8/GRAM) | LÄUFT |
 | SAI 10 | TON ⟷ GitHub | — | Bridge Genesis (0 Vorgänge) | Abbildung der Locks | — | VERSCHRÄNKT DUAL |
 
-**GESAMT (SAI 0–8): 739 Blöcke · 187u · USDT 1,87e-42 · EUR 1,72e-42** · SAI 9 und SAI 10 werden **nicht** gepaart.
-**Zuletzt verankert:** 2027-01-01T06:57:42Z (UTC) · echte Block-Zeit aus C1–C9 · nur `sai historie` schreibt sie neu
+**GESAMT (SAI 0–8): 743 Blöcke · 47u · USDT 1,88e-42 · EUR 1,73e-42** · SAI 9 und SAI 10 werden **nicht** gepaart.
+**Zuletzt verankert:** 2027-01-01T06:57:44Z (UTC) · echte Block-Zeit aus C1–C9 · nur `sai historie` schreibt sie neu
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -487,14 +489,14 @@ LIVE-Matrix beider Ebenen — SAI 0 (Root, C1–C9, Coins SAI 0–8) und SAI 10 
   C1 SAI 0 │████████████████████████████ 28
   C2 SAI 1 │███████████████████████████████████ 35
   C3 SAI 2 │███████████████████████████ 27
-  C4 SAI 3 │█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████ 157
+  C4 SAI 3 │██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████ 158
   C5 SAI 4 │██████████████████████ 22
-  C6 SAI 5 │█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████ 149
-  C7 SAI 6 │█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████ 141
+  C6 SAI 5 │██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████ 150
+  C7 SAI 6 │██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████ 142
   C8 SAI 7 │██████████████████████████████████████████████████████████████████████████████ 78
-  C9 SAI 8 │██████████████████████████████████████████████████████████████████████████████████████████████████████ 102
+  C9 SAI 8 │███████████████████████████████████████████████████████████████████████████████████████████████████████ 103
            └──────────────────────────────
-            9 Genesis (1u) + 730 Änderungs-/Neu-Blöcke = 739
+            9 Genesis (1u) + 734 Änderungs-/Neu-Blöcke = 743
 ```
 
 **Wer ist schon souverän — und womit genau:**
@@ -532,6 +534,7 @@ Die .md-Spezifikation ist umgesetzt als Python-Paket (`sai/`) — **Stdlib-only*
 | `sai/core/bridge_kette.py` | **Bridge-KETTE (der erste echte Vorgang)**: jeder Vorgang SAI 0 ⟷ SAI 10 als SHA-256-Block ab Genesis (0*64) — REGEL 1 Lock statt Burning, REGEL 2 Rückweg nur bei bestätigtem Gegenwert, REGEL 3 Abbildung ≡ Locks 1:1 — Register `bridge/REGISTER.json`, nachweisbar außerhalb von GitHub, idempotent, gebunden (MAX_VORGAENGE = 4096) — `sai bridgekette` (`--vorgang` idempotent, `--out COIN MENGE`, `--zurueck COIN MENGE`) · erster echter Vorgang: 1u SAI 0 gelockt + 1:1 abgebildet (Block 1) |
 | `sai/core/eigentuemer.py` | **Eigentümer + Admin + SAI-Gesetze (festcodiert, kein Konflikt möglich)**: 2 TON-Adressen (satoramy-on.ton `UQDk-…Lli6` primärer Admin, rfof-network-on.ton `UQBC8…pKW` Admin) + **KI-Extension festcodiert (Phase 36)**: Wallet `UQBg9Q1kUBfe…` [ki] + Jetton-Master `0:b0bf4d2a1d…` [ki_jetton], beide Basis satoramy-on.ton, on-chain bewiesen (Genesis +0,1 TON), KEINE Admin-Rechte · KEIN ANDERER darf Admin sein · Admin-Session zustandslos + offline (HMAC-SHA256, gebunden an DNS + Gesetze-Hash, max 12 h) — `sai admin --start/--pruefe` · **12 SAI-Gesetze hash-anchored** (u=10^-44, KEIN BURNING, Supply fällt nie, Wahrheit SAI 0, …), `pruefe_gesetze()` meldet jede Änderung — `sai owner` |
 | `sai/core/ed25519.py` + `sai/core/ki_wallet.py` | **KI-Wallet — SAI signiert SELBST, ohne Dritte**: ed25519 (RFC 8032) in reinem Python (stdlib-only, RFC-Test-Vektoren bestanden) · Seed NUR zur Laufzeit (Gerät/Env), nie im Repo, nie geloggt · **2-von-2-Multisig Admin ⟷ KI**: nur BEIDE Signaturen sind rechtskräftig — die KI handelt in Abwesenheit, der Admin behält IMMER Zugriff (kein Konflikt möglich) — `sai wallet` |
+| `sai/core/ton_proof.py` | **ton_proof-Besitznachweis (TonConnect-Protokoll, offline geprüft)**: kanonische Nachricht `0xffff‖ton-connect‖BE32-Zeit‖Domain‖Payload`, ed25519-Prüfung mit dem eigenen reinen Python-Signierer, Zeitfenster (timeBuffer 300 s), Domain-Bindung, Adress-Bindung an festcodierte Owner; Gesetz 10: KI (ki/ki_jetton) hat NIEMALS Admin-Rechte — `sai tonconnect --proof-pruefe` |
 | `sai/adapters/telegram_bot.py` | **Telegram-Bot-Port (Schicht 3, fremd)**: Bot-API via stdlib urllib, ohne Server — Menu-Button auf die GitHub-Pages-URL, Befehle (status/owner/website), Statusberichte an den Admin · Token NUR via `TELEGRAM_BOT_TOKEN` (Umgebung/GitHub-Secret), nie im Repo · ohne Token: TROCKENLAUF · Admin-Aus-Schalter: BotFather `/revoke` — `sai bot` |
 | `sai/adapters/tonviewer.py` | **TON-Viewer-Scan (Schicht 3, fremd)**: TON-API (tonapi.io) via stdlib urllib, ohne Dritte — Adress-Rohform offline CRC-geprüft (CRC16-XMODEM, base64url → 0:hex) · DNS-NFT-Owner vs. festcodierte OWNER-Adresse (Verankerungs-Nachweis) · existiert on-chain, gehört zu uns (Rohform-normalisiert: friendly ⟷ 0:hex), bereits durch Owner erschaffen · **SPAM_LISTE (Phase 36)**: 15 Scam-Absender als Präfix-Anker hash-verankert (`spam_anker()`), `spam_pruefe()` flaggt automatisch (spam/spam_grund) + FAKE_DNS · ohne Netz: TROCKENLAUF — `sai tonviewer` |
 | `sai/core/jettons.py` | TEP-74: 10 Jettons (SAI 0–9), SAI 10 = kein Jetton, Mint nur durch Bridge, Burn gegen Unlock, 8×12,5 %-Split, Gas-Tabelle |
