@@ -3,17 +3,17 @@
   "s-0be8967fe646": {
    "ebene": 2,
    "hash": "a0851927a2652482b609cf88fcc9e55a95166edfb1ca950394dd2a2079cd690e",
-   "status": "aktualisiert",
+   "status": "aktiv",
    "titel": "## 🧠 Code — SAI ausführen",
    "updates": 11,
    "zeile": 512
   },
   "s-171fad6278fc": {
    "ebene": 2,
-   "hash": "d0ec5ff443395275c6792fc046fd14e4ca13f9c495c40039be3bd2eb59899206",
+   "hash": "882b359362c86536b50cd38eaa2cff7a26bbe3d4875d4c7609b5ba657aefa428",
    "status": "aktualisiert",
    "titel": "## 👑 SAI 0 & SAI 10 — Souveränitäts-Matrix (wer was wo, schon jetzt)",
-   "updates": 109,
+   "updates": 111,
    "zeile": 445
   },
   "s-2db4eb34d560": {
@@ -356,6 +356,14 @@
    "titel": "## BAUTAG 2026-12-24T22:57:33Z — Multi-CLI-Deploy",
    "updates": 0,
    "zeile": 646
+  },
+  "s-173eea2e99d9": {
+   "ebene": 2,
+   "hash": "ed9cc3410c8bb7e51edf0ddef1f57676317e2dd8acb2661b5d4be9ff44046dd9",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2027-01-02T06:21:47Z — Zyklus 189",
+   "updates": 0,
+   "zeile": 907
   },
   "s-1778b09d921b": {
    "ebene": 2,
@@ -981,6 +989,14 @@
    "updates": 0,
    "zeile": 431
   },
+  "s-7cfb554b085f": {
+   "ebene": 2,
+   "hash": "a8c721da4b6988ffd44a90a9cc48ec9c54a6404b0c665d4ad3b606bcbc5eeada",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2027-01-02T06:21:47Z — Multi-CLI-Deploy",
+   "updates": 0,
+   "zeile": 912
+  },
   "s-7e92c746cbf4": {
    "ebene": 2,
    "hash": "0d7d3700a7d9a02434a106aa6e3d3ddc38cf3c038a37e397d2350e533f807024",
@@ -1428,6 +1444,14 @@
    "titel": "## BAUTAG 2026-12-12T13:33:55Z — Zyklus 30",
    "updates": 0,
    "zeile": 165
+  },
+  "s-d1b7b6e71d5c": {
+   "ebene": 2,
+   "hash": "c5c78de7d432abb337b993441b12c062bdc078f217e329dc60c67657c4ec1f4c",
+   "status": "aktiv",
+   "titel": "## BAUTAG 2027-01-02T06:21:47Z — Zyklus 191",
+   "updates": 0,
+   "zeile": 916
   },
   "s-d26596fa5079": {
    "ebene": 2,
@@ -2406,10 +2430,10 @@
  "lauf_register.md": {
   "s-7946aa54bbf2": {
    "ebene": 1,
-   "hash": "f9d946842cdd8fc4e6e15818a82e090d0a60afa455ec0b6693767c18a4497d37",
-   "status": "aktiv",
+   "hash": "4224e148ff5143bcb9dfb3c0f0bd072982fc468d806b9ae2f801cf3b15333497",
+   "status": "aktualisiert",
    "titel": "# LAUF-REGISTER — jeder Befehl, der etwas zum Laufen gebracht hat",
-   "updates": 102,
+   "updates": 104,
    "zeile": 1
   }
  },
@@ -2643,7 +2667,7 @@
   "s-b71337bfd919": {
    "ebene": 2,
    "hash": "a2422226a745c091e9de51525ae3126df27524e5806c8deb7fbec461d163ccec",
-   "status": "aktualisiert",
+   "status": "aktiv",
    "titel": "## Nachrichten-Specs → Code",
    "updates": 12,
    "zeile": 94
